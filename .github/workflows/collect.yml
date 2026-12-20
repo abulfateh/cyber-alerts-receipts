@@ -2,8 +2,14 @@ name: Collect source receipts
 
 on:
   schedule:
-    - cron: "11,31,51 * * * *"
+    - cron: "13,33,53 * * * *"
   workflow_dispatch:
+    inputs:
+      trigger:
+        description: "Label of the caller, for example hourly-dispatcher"
+        required: false
+        default: "manual"
+        type: string
 
 permissions:
   contents: write
@@ -25,6 +31,8 @@ jobs:
       - name: Offline tests
         run: python3 -I -B -m unittest discover -s collector -p "test_*.py"
       - name: Collect
+        env:
+          DISPATCH_TRIGGER: ${{ inputs.trigger }}
         run: python3 -I -B collector/collect.py
       - name: Commit receipts
         run: |
