@@ -1,37 +1,358 @@
 {
- "collector_version": "1.0.1",
- "run_started_at": "2026-12-20T12:36:31.328Z",
- "github_run_id": "50625980031",
- "github_sha": "92744c5f686d2d47d39538bea89835c2678cd016",
+ "collector_version": "1.0.4",
+ "run_started_at": "2026-12-20T18:32:48.943Z",
+ "github_run_id": "50663721590",
+ "github_sha": "af1d3783a8a19067914fde075d7ea76119f856ee",
+ "github_event_name": "push",
+ "dispatch_trigger": "push-test",
+ "github_actor": "abulfateh",
+ "tick_requested_at": "2026-12-20T18:32:29.685Z",
  "lookback_hours": 48,
  "sources": [
   {
    "id": "fortinet_psirt_rss",
    "check": "fortinet_psirt",
-   "route": "https://www.fortiguard.com/rss/ir.xml",
-   "scope_note": "Official FortiGuard PSIRT RSS. Publication axis only: revisions of older advisories are not proven by this feed.",
+   "route": "https://fortiguard.fortinet.com/rss/ir.xml",
+   "scope_note": "Official FortiGuard PSIRT RSS as listed on the PSIRT policy page (302 to filestore.fortinet.com/fortiguard/rss/ir.xml). Publication axis only: revisions of older advisories are not proven by this feed.",
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-20T12:36:31.611Z",
+     "head_retrieved_at": "2026-12-20T18:32:51.849Z",
      "oldest_proven": null,
      "rows_in_chain": 0,
      "pages_in_chain": 0,
-     "blocker": "ValueError: redirect leaves authorized feed scope"
+     "blocker": "not_ordered_by_published"
     }
    },
    "pages": [
     {
-     "request_url": "https://www.fortiguard.com/rss/ir.xml",
-     "requested_at": "2026-12-20T12:36:31.328Z",
-     "status": null,
-     "error": "ValueError: redirect leaves authorized feed scope",
-     "retrieved_at": "2026-12-20T12:36:31.611Z",
-     "bytes": 0,
-     "sha256": null
+     "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
+     "requested_at": "2026-12-20T18:32:48.943Z",
+     "redirects": [
+      {
+       "status": 302,
+       "target": "https://filestore.fortinet.com/fortiguard/rss/ir.xml"
+      }
+     ],
+     "status": 200,
+     "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+     "date_header": "Sun, 20 Dec 2026 18:32:51 GMT",
+     "last_modified": "Sun, 20 Dec 2026 18:30:11 GMT",
+     "etag": "\"6b281eb3-c46d\"",
+     "content_type": "text/xml",
+     "retrieved_at": "2026-12-20T18:32:51.849Z",
+     "bytes": 50285,
+     "sha256": "678f44e42d7504a14596a22fdbf86c1f3e0b9a15b368bccb1d0e35d0a7210095",
+     "kind": "rss",
+     "next": null,
+     "rows": [
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+       "title": "Path confusion vulnerability in GUI",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
+       "title": "Concurrent execution using shared resource with improper synchronization in httpd",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
+       "title": "SSHole password authentication bypass (CVE-2026-123158)",
+       "published": "2026-12-14T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
+       "title": "Incorrect comparison in clusterd",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
+       "title": "Missing release of memory after effective lifetime in iked",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
+       "title": "Out-of-bound write",
+       "published": "2026-12-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+       "title": "Authentication bypass in administrative interface",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-288",
+       "title": "Denial of service in the SSLVPN",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-163",
+       "title": "HTTP/2 Bomb CVE-2026-49975",
+       "published": "2026-08-12T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-294",
+       "title": "Improper authentication in OFTP",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-286",
+       "title": "Improper input validation in Windows Agent Templates",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295",
+       "title": "Improper limitation of a pathname to a restricted directory in clusterd",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-283",
+       "title": "Multiple Improper Access Control vulnerabilities inside API endpoints",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-284",
+       "title": "OS command injection in SNMP Trap",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-289",
+       "title": "Out of Bound Write in capwap",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-287",
+       "title": "Session Hijacking via Global Scope Override in SSLVPN Portal JavaScript",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-285",
+       "title": "Stored XSS in administrative interface",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-282",
+       "title": "Unauthenticated resource exhaustion in GUI",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-296",
+       "title": "Weak password recovery mechanism for forgotten password",
+       "published": "2026-12-09T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-278",
+       "title": "Java4Shell Vulnerability - CVE-2026-114938",
+       "published": "2026-11-18T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-182",
+       "title": "Double free in signal handler",
+       "published": "2026-10-13T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-279",
+       "title": "NGINX vulnerabilities",
+       "published": "2026-11-20T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-247",
+       "title": "Improper certificate validation in RADIUS protocol",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-225",
+       "title": "Improper neutralization of special elements used in a template engine i",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-246",
+       "title": "Improper neutralization of special elements used in an OS command",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-221",
+       "title": "Improper neutralization of special elements used in an SQL command",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-188",
+       "title": "Linux kernel RCE CVE-2026-98432",
+       "published": "2026-11-02T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-187",
+       "title": "Node2Shell CVEs",
+       "published": "2026-10-26T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-25-122",
+       "title": "Pre-authentication Denial of Service attack in OpenSSH - CVE-2025-26466",
+       "published": "2025-03-11T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-273",
+       "title": "Unauthenticated adjacent command execution via HA",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-268",
+       "title": "Numeric truncation error",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-193",
+       "title": "SSLVPN Improper Certificate Validation",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-258",
+       "title": "Allocation of resources without limits or throttling in fastapi",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-190",
+       "title": "Arbitrary file write and delete in JSON API",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-271",
+       "title": "Authentication bypass",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-267",
+       "title": "Authentication bypass by primary weakness",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-229",
+       "title": "Authentication bypass by spoofing",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-235",
+       "title": "Authorization bypass through user-controlled key",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-208",
+       "title": "Authorization bypass through user-controlled key",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-204",
+       "title": "Authorization bypass through user-controlled key",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-211",
+       "title": "Authorization bypass through user-controlled key",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-228",
+       "title": "Authorization bypass through user-controlled key in GUI",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-244",
+       "title": "Authorization bypass through user-controlled key in dmserver",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-195",
+       "title": "Broken Access Control in Two-Factor-Authentication",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-275",
+       "title": "FGFM elevation before registration password is verified",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-232",
+       "title": "Heap-based buffer overflow",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-223",
+       "title": "Heap-based buffer overflow",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-212",
+       "title": "Improper authentication in releasecontrol",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-230",
+       "title": "Improper control of generation of code",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      },
+      {
+       "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-227",
+       "title": "Improper control of generation of code in GUI",
+       "published": "2026-11-10T07:00:00Z",
+       "updated": null
+      }
+     ],
+     "first_id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+     "last_id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-227"
     }
    ],
-   "declared_end": false
+   "stopped_reason": "no_next_link",
+   "declared_end": true
   },
   {
    "id": "chrome_releases_atom",
@@ -41,7 +362,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-20T12:36:31.856Z",
+     "head_retrieved_at": "2026-12-20T18:32:52.119Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -51,14 +372,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-20T12:36:31.611Z",
+     "requested_at": "2026-12-20T18:32:51.851Z",
+     "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Sun, 20 Dec 2026 12:36:31 GMT",
+     "date_header": "Sun, 20 Dec 2026 18:32:52 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-20T12:36:31.856Z",
+     "retrieved_at": "2026-12-20T18:32:52.119Z",
      "bytes": 682871,
      "sha256": "0841a620c449de45b33c6cb769d266e1886ee69a64701ef62d73571a743f0d4d",
      "kind": "atom",
@@ -219,6 +541,7 @@
      "last_id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229"
     }
    ],
+   "stopped_reason": "lookback_reached",
    "declared_end": false
   },
   {
@@ -229,7 +552,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-20T12:36:32.259Z",
+     "head_retrieved_at": "2026-12-20T18:32:52.387Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -239,14 +562,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-20T12:36:31.861Z",
+     "requested_at": "2026-12-20T18:32:52.127Z",
+     "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Sun, 20 Dec 2026 12:36:31 GMT",
+     "date_header": "Sun, 20 Dec 2026 18:32:52 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-20T12:36:32.259Z",
+     "retrieved_at": "2026-12-20T18:32:52.387Z",
      "bytes": 682911,
      "sha256": "6f0adbd1bf57c1987c5d5fc90d6f91329d5882f04f43535804eb3b7437bf5610",
      "kind": "atom",
@@ -407,8 +731,9 @@
      "last_id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229"
     }
    ],
+   "stopped_reason": "lookback_reached",
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-20T12:36:32.263Z"
+ "run_finished_at": "2026-12-20T18:32:52.394Z"
 }
