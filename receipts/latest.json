@@ -1,0 +1,414 @@
+{
+ "collector_version": "1.0.1",
+ "run_started_at": "2026-12-20T12:36:31.328Z",
+ "github_run_id": "50625980031",
+ "github_sha": "92744c5f686d2d47d39538bea89835c2678cd016",
+ "lookback_hours": 48,
+ "sources": [
+  {
+   "id": "fortinet_psirt_rss",
+   "check": "fortinet_psirt",
+   "route": "https://www.fortiguard.com/rss/ir.xml",
+   "scope_note": "Official FortiGuard PSIRT RSS. Publication axis only: revisions of older advisories are not proven by this feed.",
+   "axes": {
+    "published": {
+     "axis": "published",
+     "head_retrieved_at": "2026-12-20T12:36:31.611Z",
+     "oldest_proven": null,
+     "rows_in_chain": 0,
+     "pages_in_chain": 0,
+     "blocker": "ValueError: redirect leaves authorized feed scope"
+    }
+   },
+   "pages": [
+    {
+     "request_url": "https://www.fortiguard.com/rss/ir.xml",
+     "requested_at": "2026-12-20T12:36:31.328Z",
+     "status": null,
+     "error": "ValueError: redirect leaves authorized feed scope",
+     "retrieved_at": "2026-12-20T12:36:31.611Z",
+     "bytes": 0,
+     "sha256": null
+    }
+   ],
+   "declared_end": false
+  },
+  {
+   "id": "chrome_releases_atom",
+   "check": "chrome_releases",
+   "route": "https://chromereleases.googleblog.com/feeds/posts/default",
+   "scope_note": "Official Chrome Releases Atom feed (Blogger). Publication axis from default order.",
+   "axes": {
+    "published": {
+     "axis": "published",
+     "head_retrieved_at": "2026-12-20T12:36:31.856Z",
+     "oldest_proven": "2026-12-09T19:43:32Z",
+     "rows_in_chain": 25,
+     "pages_in_chain": 1,
+     "blocker": null
+    }
+   },
+   "pages": [
+    {
+     "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
+     "requested_at": "2026-12-20T12:36:31.611Z",
+     "status": 200,
+     "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
+     "date_header": "Sun, 20 Dec 2026 12:36:31 GMT",
+     "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
+     "etag": null,
+     "content_type": "application/atom+xml; charset=UTF-8",
+     "retrieved_at": "2026-12-20T12:36:31.856Z",
+     "bytes": 682871,
+     "sha256": "0841a620c449de45b33c6cb769d266e1886ee69a64701ef62d73571a743f0d4d",
+     "kind": "atom",
+     "next": "https://www.blogger.com/feeds/8982037438137564684/posts/default?start-index=26&max-results=25&redirect=false",
+     "rows": [
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2136661106186226590",
+       "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "published": "2026-12-18T20:33:17Z",
+       "updated": "2026-12-18T20:38:37Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1681908346769730086",
+       "title": "Chrome Dev for Desktop Update",
+       "published": "2026-12-18T16:58:32Z",
+       "updated": "2026-12-18T16:58:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-9218180636501086502",
+       "title": "Chrome Dev for Android Update",
+       "published": "2026-12-18T14:13:32Z",
+       "updated": "2026-12-18T14:13:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939434661094546185",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-18T01:40:52Z",
+       "updated": "2026-12-18T01:40:52Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2163647071603084532",
+       "title": "Extended Stable Update for Desktop",
+       "published": "2026-12-17T19:39:45Z",
+       "updated": "2026-12-17T20:03:14Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1799192272816335091",
+       "title": "Stable Channel Update for Desktop",
+       "published": "2026-12-17T19:38:19Z",
+       "updated": "2026-12-17T19:56:24Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-353400856022139884",
+       "title": "Long Term Support Channel Update for ChromeOS",
+       "published": "2026-12-17T19:23:17Z",
+       "updated": "2026-12-17T19:23:17Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7903994301370423792",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-16T19:12:47Z",
+       "updated": "2026-12-16T19:12:47Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4185942069378111590",
+       "title": "Early Stable Update for Desktop",
+       "published": "2026-12-16T18:51:41Z",
+       "updated": "2026-12-16T18:51:41Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7771225569435337899",
+       "title": "Chrome Beta for Desktop Update",
+       "published": "2026-12-16T17:58:32Z",
+       "updated": "2026-12-16T17:58:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3433423757944050698",
+       "title": "Chrome Beta for iOS Update",
+       "published": "2026-12-16T14:13:32Z",
+       "updated": "2026-12-16T14:13:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8301675738242160565",
+       "title": "Chrome Beta for Android Update",
+       "published": "2026-12-16T13:58:32Z",
+       "updated": "2026-12-16T13:58:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2898494817124971754",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-15T23:00:00Z",
+       "updated": "2026-12-15T23:00:00Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1471806830592693755",
+       "title": "Extended Stable Update for Desktop",
+       "published": "2026-12-15T21:49:57Z",
+       "updated": "2026-12-15T22:09:31Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3592588248282332827",
+       "title": "Stable Channel Update for Desktop",
+       "published": "2026-12-15T21:49:52Z",
+       "updated": "2026-12-15T22:39:45Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939647826862663768",
+       "title": "Chrome Stable for iOS Update",
+       "published": "2026-12-15T20:13:32Z",
+       "updated": "2026-12-15T20:13:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-5347709737696258440",
+       "title": "Chrome Dev for Android Update",
+       "published": "2026-12-15T11:43:32Z",
+       "updated": "2026-12-15T11:43:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3156486502285327912",
+       "title": "Chrome Dev for Desktop Update",
+       "published": "2026-12-11T18:43:32Z",
+       "updated": "2026-12-11T18:43:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1180216168250365106",
+       "title": "Chrome Dev for Android Update",
+       "published": "2026-12-11T12:28:32Z",
+       "updated": "2026-12-11T12:28:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7325290541204347152",
+       "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "published": "2026-12-09T21:05:20Z",
+       "updated": "2026-12-11T18:57:35Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6554731258189207202",
+       "title": "Early Stable Update for Desktop",
+       "published": "2026-12-09T20:52:29Z",
+       "updated": "2026-12-09T20:52:29Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4654578599710418365",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-09T19:56:56Z",
+       "updated": "2026-12-09T19:56:56Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8684401034360111623",
+       "title": "Chrome Beta for Desktop Update",
+       "published": "2026-12-09T19:43:35Z",
+       "updated": "2026-12-09T19:43:35Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2886924484949344143",
+       "title": "Chrome Beta for iOS Update",
+       "published": "2026-12-09T19:43:33Z",
+       "updated": "2026-12-09T19:43:33Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229",
+       "title": "Chrome Beta for Android Update",
+       "published": "2026-12-09T19:43:32Z",
+       "updated": "2026-12-09T19:43:32Z"
+      }
+     ],
+     "first_id": "tag:blogger.com,1999:blog-8982037438137564684.post-2136661106186226590",
+     "last_id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229"
+    }
+   ],
+   "declared_end": false
+  },
+  {
+   "id": "chrome_releases_atom_by_updated",
+   "check": "chrome_releases",
+   "route": "https://chromereleases.googleblog.com/feeds/posts/default?orderby=updated",
+   "scope_note": "Same feed requested in updated order. The updated axis counts only if the collector verifies the rows are ordered by updated.",
+   "axes": {
+    "updated": {
+     "axis": "updated",
+     "head_retrieved_at": "2026-12-20T12:36:32.259Z",
+     "oldest_proven": "2026-12-09T19:43:32Z",
+     "rows_in_chain": 25,
+     "pages_in_chain": 1,
+     "blocker": null
+    }
+   },
+   "pages": [
+    {
+     "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
+     "requested_at": "2026-12-20T12:36:31.861Z",
+     "status": 200,
+     "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
+     "date_header": "Sun, 20 Dec 2026 12:36:31 GMT",
+     "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
+     "etag": null,
+     "content_type": "application/atom+xml; charset=UTF-8",
+     "retrieved_at": "2026-12-20T12:36:32.259Z",
+     "bytes": 682911,
+     "sha256": "6f0adbd1bf57c1987c5d5fc90d6f91329d5882f04f43535804eb3b7437bf5610",
+     "kind": "atom",
+     "next": "https://www.blogger.com/feeds/8982037438137564684/posts/default?start-index=26&max-results=25&redirect=false&orderby=updated",
+     "rows": [
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2136661106186226590",
+       "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "published": "2026-12-18T20:33:17Z",
+       "updated": "2026-12-18T20:38:37Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1681908346769730086",
+       "title": "Chrome Dev for Desktop Update",
+       "published": "2026-12-18T16:58:32Z",
+       "updated": "2026-12-18T16:58:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-9218180636501086502",
+       "title": "Chrome Dev for Android Update",
+       "published": "2026-12-18T14:13:32Z",
+       "updated": "2026-12-18T14:13:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939434661094546185",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-18T01:40:52Z",
+       "updated": "2026-12-18T01:40:52Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2163647071603084532",
+       "title": "Extended Stable Update for Desktop",
+       "published": "2026-12-17T19:39:45Z",
+       "updated": "2026-12-17T20:03:14Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1799192272816335091",
+       "title": "Stable Channel Update for Desktop",
+       "published": "2026-12-17T19:38:19Z",
+       "updated": "2026-12-17T19:56:24Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-353400856022139884",
+       "title": "Long Term Support Channel Update for ChromeOS",
+       "published": "2026-12-17T19:23:17Z",
+       "updated": "2026-12-17T19:23:17Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7903994301370423792",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-16T19:12:47Z",
+       "updated": "2026-12-16T19:12:47Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4185942069378111590",
+       "title": "Early Stable Update for Desktop",
+       "published": "2026-12-16T18:51:41Z",
+       "updated": "2026-12-16T18:51:41Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7771225569435337899",
+       "title": "Chrome Beta for Desktop Update",
+       "published": "2026-12-16T17:58:32Z",
+       "updated": "2026-12-16T17:58:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3433423757944050698",
+       "title": "Chrome Beta for iOS Update",
+       "published": "2026-12-16T14:13:32Z",
+       "updated": "2026-12-16T14:13:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8301675738242160565",
+       "title": "Chrome Beta for Android Update",
+       "published": "2026-12-16T13:58:32Z",
+       "updated": "2026-12-16T13:58:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2898494817124971754",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-15T23:00:00Z",
+       "updated": "2026-12-15T23:00:00Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3592588248282332827",
+       "title": "Stable Channel Update for Desktop",
+       "published": "2026-12-15T21:49:52Z",
+       "updated": "2026-12-15T22:39:45Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1471806830592693755",
+       "title": "Extended Stable Update for Desktop",
+       "published": "2026-12-15T21:49:57Z",
+       "updated": "2026-12-15T22:09:31Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939647826862663768",
+       "title": "Chrome Stable for iOS Update",
+       "published": "2026-12-15T20:13:32Z",
+       "updated": "2026-12-15T20:13:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-5347709737696258440",
+       "title": "Chrome Dev for Android Update",
+       "published": "2026-12-15T11:43:32Z",
+       "updated": "2026-12-15T11:43:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7325290541204347152",
+       "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "published": "2026-12-09T21:05:20Z",
+       "updated": "2026-12-11T18:57:35Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3156486502285327912",
+       "title": "Chrome Dev for Desktop Update",
+       "published": "2026-12-11T18:43:32Z",
+       "updated": "2026-12-11T18:43:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1180216168250365106",
+       "title": "Chrome Dev for Android Update",
+       "published": "2026-12-11T12:28:32Z",
+       "updated": "2026-12-11T12:28:32Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6554731258189207202",
+       "title": "Early Stable Update for Desktop",
+       "published": "2026-12-09T20:52:29Z",
+       "updated": "2026-12-09T20:52:29Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4654578599710418365",
+       "title": "Chrome for Android Update",
+       "published": "2026-12-09T19:56:56Z",
+       "updated": "2026-12-09T19:56:56Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8684401034360111623",
+       "title": "Chrome Beta for Desktop Update",
+       "published": "2026-12-09T19:43:35Z",
+       "updated": "2026-12-09T19:43:35Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2886924484949344143",
+       "title": "Chrome Beta for iOS Update",
+       "published": "2026-12-09T19:43:33Z",
+       "updated": "2026-12-09T19:43:33Z"
+      },
+      {
+       "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229",
+       "title": "Chrome Beta for Android Update",
+       "published": "2026-12-09T19:43:32Z",
+       "updated": "2026-12-09T19:43:32Z"
+      }
+     ],
+     "first_id": "tag:blogger.com,1999:blog-8982037438137564684.post-2136661106186226590",
+     "last_id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229"
+    }
+   ],
+   "declared_end": false
+  }
+ ],
+ "run_finished_at": "2026-12-20T12:36:32.263Z"
+}
