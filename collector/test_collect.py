@@ -22,11 +22,33 @@ def page(body, at="2026-12-20T10:00:00.000Z"):
 
 class T(unittest.TestCase):
     def test_urls_stay_in_official_feed_scope(self):
-        self.assertTrue(C.allowed_feed_url("https://www.fortiguard.com/rss/ir.xml"))
+        self.assertTrue(C.allowed_feed_url("https://fortiguard.fortinet.com/rss/ir.xml"))
+        self.assertTrue(C.allowed_feed_url("https://filestore.fortinet.com/fortiguard/rss/ir.xml"))
         self.assertTrue(C.allowed_feed_url("https://feeds.feedburner.com/GoogleChromeReleases"))
-        self.assertFalse(C.allowed_feed_url("https://www.fortiguard.com/other"))
-        self.assertFalse(C.allowed_feed_url("http://www.fortiguard.com/rss/ir.xml"))
-        self.assertFalse(C.allowed_feed_url("https://www.fortiguard.com/rss/ir.xml", {"feeds.feedburner.com"}))
+        self.assertTrue(C.allowed_feed_url("https://www.blogger.com/feeds/8982037438137564684/posts/default?start-index=26&max-results=25"))
+        for bad in ["https://www.fortiguard.com/rss/ir.xml",                 # old host, redirect target unknown
+                    "https://fortiguard.fortinet.com/other",                 # other path
+                    "http://fortiguard.fortinet.com/rss/ir.xml",             # downgrade
+                    "https://user:pw@filestore.fortinet.com/fortiguard/rss/ir.xml",
+                    "https://filestore.fortinet.com:8443/fortiguard/rss/ir.xml",
+                    "https://www.blogger.com/feeds/1111/posts/default",      # another blog
+                    "https://evil.example/fortiguard/rss/ir.xml"]:
+            self.assertFalse(C.allowed_feed_url(bad), bad)
+        self.assertFalse(C.allowed_feed_url("https://filestore.fortinet.com/fortiguard/rss/ir.xml", C.CHROME_HOSTS))
+
+    def test_redirect_guard_records_and_refuses(self):
+        h = C.FeedRedirect()
+        req = C.urllib.request.Request("https://fortiguard.fortinet.com/rss/ir.xml"); req.hops = []
+        ok = h.redirect_request(req, None, 302, "Found", {}, "https://filestore.fortinet.com/fortiguard/rss/ir.xml")
+        self.assertEqual(ok.full_url, "https://filestore.fortinet.com/fortiguard/rss/ir.xml")
+        self.assertEqual(req.hops, [{"status": 302, "target": "https://filestore.fortinet.com/fortiguard/rss/ir.xml"}])
+        for target in ["https://evil.example/x?token=secret", "http://filestore.fortinet.com/fortiguard/rss/ir.xml",
+                       "https://www.blogger.com/feeds/8982037438137564684/posts/default"]:
+            req2 = C.urllib.request.Request("https://fortiguard.fortinet.com/rss/ir.xml"); req2.hops = []
+            with self.assertRaises(C.ScopeRedirect) as cm:
+                h.redirect_request(req2, None, 301, "Moved", {}, target)
+            self.assertEqual(cm.exception.code, 301)
+            self.assertNotIn("secret", cm.exception.target)          # query never recorded
 
     def test_empty_continuation_and_missing_id_are_blockers(self):
         b = atom([("a", "2026-12-20T09:00:00Z", "2026-12-20T09:00:00Z")], nxt="p2")
@@ -98,6 +120,7 @@ class T(unittest.TestCase):
         finally:
             C.fetch, C.time.sleep = orig, orig_sleep
         self.assertEqual(calls, ["u1", "u2"])                 # stopped once a row older than 48 h was seen
+        self.assertEqual(rec["stopped_reason"], "lookback_reached")
         self.assertEqual(rec["axes"]["published"]["oldest_proven"], "2026-12-17T12:00:00Z")
         self.assertEqual(len(raws), 2)
         self.assertTrue(all(hashlib.sha256(b).hexdigest() == s for s, b in raws))
