@@ -1,0 +1,107 @@
+"""Offline tests: no network. Synthetic Atom and RSS documents."""
+import hashlib, sys, unittest, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import collect as C
+
+
+def atom(entries, nxt=None):
+    links = f'<link rel="next" href="{nxt}"/>' if nxt else ""
+    es = "".join(f"<entry><id>{i}</id><title>t{i}</title><published>{p}</published><updated>{u}</updated></entry>" for i, p, u in entries)
+    return f'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">{links}{es}</feed>'.encode()
+
+
+def rss(items):
+    its = "".join(f"<item><guid>{g}</guid><title>x</title><pubDate>{d}</pubDate></item>" for g, d in items)
+    return f'<?xml version="1.0"?><rss version="2.0"><channel>{its}</channel></rss>'.encode()
+
+
+def page(body, at="2026-12-20T10:00:00.000Z"):
+    p = C.parse_feed(body)
+    return {"retrieved_at": at, "sha256": hashlib.sha256(body).hexdigest(), "rows": p["rows"], "next": p["next"]}
+
+
+class T(unittest.TestCase):
+    def test_urls_stay_in_official_feed_scope(self):
+        self.assertTrue(C.allowed_feed_url("https://www.fortiguard.com/rss/ir.xml"))
+        self.assertTrue(C.allowed_feed_url("https://feeds.feedburner.com/GoogleChromeReleases"))
+        self.assertFalse(C.allowed_feed_url("https://www.fortiguard.com/other"))
+        self.assertFalse(C.allowed_feed_url("http://www.fortiguard.com/rss/ir.xml"))
+        self.assertFalse(C.allowed_feed_url("https://www.fortiguard.com/rss/ir.xml", {"feeds.feedburner.com"}))
+
+    def test_empty_continuation_and_missing_id_are_blockers(self):
+        b = atom([("a", "2026-12-20T09:00:00Z", "2026-12-20T09:00:00Z")], nxt="p2")
+        for tail in [atom([]), atom([("", "2026-12-19T09:00:00Z", "2026-12-19T09:00:00Z")])]:
+            self.assertEqual(C.axis_chain([page(b), page(tail)], "published")["blocker"],
+                             "empty_page_or_missing_row_id")
+
+    def test_rss_parsing_and_utc(self):
+        p = C.parse_feed(rss([("g1", "Sat, 20 Dec 2026 09:00:00 +0300"), ("g2", "Fri, 19 Dec 2026 10:00:00 GMT")]))
+        self.assertEqual(p["rows"][0]["published"], "2026-12-20T06:00:00Z")
+        self.assertEqual(p["kind"], "rss")
+
+    def test_time_without_zone_is_unknown(self):
+        self.assertIsNone(C.parse_time("2026-12-20T09:00:00"))
+
+    def test_doctype_refused(self):
+        with self.assertRaises(ValueError):
+            C.parse_feed(b'<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><rss/>')
+
+    def test_chain_with_shared_id_reaches_older_rows(self):
+        p1 = page(atom([("a", "2026-12-20T09:00:00Z", "2026-12-20T09:00:00Z"), ("b", "2026-12-19T09:00:00Z", "2026-12-19T09:00:00Z")], nxt="p2"))
+        p2 = page(atom([("b", "2026-12-19T09:00:00Z", "2026-12-19T09:00:00Z"), ("c", "2026-12-17T09:00:00Z", "2026-12-17T09:00:00Z")]))
+        r = C.axis_chain([p1, p2], "published")
+        self.assertEqual((r["blocker"], r["oldest_proven"], r["rows_in_chain"]), (None, "2026-12-17T09:00:00Z", 3))
+
+    def test_equal_timestamp_boundary_is_gap(self):
+        p1 = page(atom([("a", "2026-12-20T09:00:00Z", "2026-12-20T09:00:00Z"), ("b", "2026-12-19T09:00:00Z", "2026-12-19T09:00:00Z")], nxt="p2"))
+        p2 = page(atom([("c", "2026-12-19T09:00:00Z", "2026-12-19T09:00:00Z")]))
+        r = C.axis_chain([p1, p2], "published")
+        self.assertEqual((r["blocker"], r["oldest_proven"]), ("equal_timestamp_boundary", "2026-12-19T09:00:00Z"))
+
+    def test_repeated_page_stops_chain(self):
+        b = atom([("a", "2026-12-20T09:00:00Z", "2026-12-20T09:00:00Z")], nxt="p2")
+        r = C.axis_chain([page(b), page(b)], "published")
+        self.assertEqual(r["blocker"], "repeated_page")
+        self.assertEqual(r["pages_in_chain"], 1)
+
+    def test_unordered_axis_does_not_count(self):
+        p = page(atom([("a", "2026-12-20T09:00:00Z", "2026-12-18T09:00:00Z"), ("b", "2026-12-19T09:00:00Z", "2026-12-20T08:00:00Z")]))
+        self.assertEqual(C.axis_chain([p], "updated")["blocker"], "not_ordered_by_updated")
+        self.assertIsNone(C.axis_chain([p], "published")["blocker"])
+
+    def test_rss_has_no_updated_axis(self):
+        p = page(rss([("g1", "Sat, 20 Dec 2026 09:00:00 GMT")]))
+        self.assertEqual(C.axis_chain([p], "updated")["blocker"], "rows_without_updated_time")
+
+    def test_error_head_is_blocker(self):
+        r = C.axis_chain([{"retrieved_at": "x", "error": "HTTP 403", "rows": []}], "published")
+        self.assertEqual(r["blocker"], "HTTP 403")
+
+    def test_collect_source_follows_next_until_lookback(self):
+        docs = {
+            "u1": atom([("a", "2026-12-20T09:00:00Z", "2026-12-20T09:00:00Z"), ("b", "2026-12-19T12:00:00Z", "2026-12-19T12:00:00Z")], nxt="u2"),
+            "u2": atom([("b", "2026-12-19T12:00:00Z", "2026-12-19T12:00:00Z"), ("c", "2026-12-17T12:00:00Z", "2026-12-17T12:00:00Z")], nxt="u3"),
+            "u3": atom([("d", "2026-12-10T12:00:00Z", "2026-12-10T12:00:00Z")]),
+        }
+        calls = []
+
+        def fake(url):
+            calls.append(url)
+            b = docs[url]
+            return {"request_url": url, "status": 200, "final_url": url, "retrieved_at": "2026-12-20T10:00:00.000Z",
+                    "bytes": len(b), "sha256": hashlib.sha256(b).hexdigest(), "_body": b}
+        orig, orig_sleep = C.fetch, C.time.sleep
+        C.fetch, C.time.sleep = fake, (lambda s: None)
+        try:
+            rec, raws = C.collect_source({"id": "x", "check": "c", "route": "r", "scope_note": "s", "url": "u1",
+                                          "axes": ["published"], "max_pages": 6}, 48)
+        finally:
+            C.fetch, C.time.sleep = orig, orig_sleep
+        self.assertEqual(calls, ["u1", "u2"])                 # stopped once a row older than 48 h was seen
+        self.assertEqual(rec["axes"]["published"]["oldest_proven"], "2026-12-17T12:00:00Z")
+        self.assertEqual(len(raws), 2)
+        self.assertTrue(all(hashlib.sha256(b).hexdigest() == s for s, b in raws))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

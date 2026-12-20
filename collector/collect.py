@@ -1,0 +1,262 @@
+"""Cyber Alerts receipts collector (read-only evidence for the monitoring task).
+
+Reads official feeds directly, records exactly what was served and when, follows
+pagination, and states per axis how far back a contiguous chain from a fresh head
+was proven. It never decides publication and never touches the app repository.
+
+Python standard library only. Run: python3 -I -B collector/collect.py
+"""
+from __future__ import annotations
+import datetime as dt
+import email.utils
+import hashlib
+import json
+import os
+import pathlib
+import time
+import urllib.error
+import urllib.request
+from urllib.parse import urljoin, urlsplit
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-receipts)"
+MAX_BYTES = 5 * 1024 * 1024
+RAW_KEEP_MAX = 2 * 1024 * 1024
+ATOM = "{http://www.w3.org/2005/Atom}"
+COLLECTOR_VERSION = "1.0.1"
+FEED_PATHS = {
+    "www.fortiguard.com": {"/rss/ir.xml"},
+    "chromereleases.googleblog.com": {"/feeds/posts/default"},
+    "feeds.feedburner.com": {"/GoogleChromeReleases"},
+}
+
+def allowed_feed_url(url: str, hosts=None) -> bool:
+    try:
+        u = urlsplit(url)
+        return (u.scheme == "https" and u.hostname in FEED_PATHS
+                and (hosts is None or u.hostname in hosts)
+                and u.path in FEED_PATHS[u.hostname] and u.port in (None, 443)
+                and not u.username and not u.password and not u.fragment)
+    except (ValueError, TypeError):
+        return False
+
+def source_hosts(url: str) -> set[str]:
+    if urlsplit(url).hostname == "www.fortiguard.com":
+        return {"www.fortiguard.com"}
+    return {"chromereleases.googleblog.com", "feeds.feedburner.com"}
+
+class FeedRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not allowed_feed_url(newurl, source_hosts(req.full_url)):
+            raise ValueError("redirect leaves authorized feed scope")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+OPENER = urllib.request.build_opener(FeedRedirect())
+
+
+def utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+def iso(d: dt.datetime | None) -> str | None:
+    if d is None:
+        return None
+    return d.astimezone(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def parse_time(text: str | None) -> dt.datetime | None:
+    if not text:
+        return None
+    text = text.strip()
+    try:
+        d = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            d = email.utils.parsedate_to_datetime(text)
+        except (TypeError, ValueError):
+            return None
+    if d.tzinfo is None:
+        return None                       # a time without a zone cannot be placed in UTC
+    return d
+
+
+# ---------------- fetch ----------------
+def fetch(url: str) -> dict:
+    """One GET. Returns the evidence for this response, including the raw bytes (not serialized)."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/atom+xml, application/rss+xml, application/xml;q=0.9, */*;q=0.1"})
+    started = utc_now()
+    out = {"request_url": url, "requested_at": started}
+    try:
+        if not allowed_feed_url(url):
+            raise ValueError("request leaves authorized feed scope")
+        with OPENER.open(req, timeout=25) as resp:
+            body = resp.read(MAX_BYTES + 1)
+            out.update(status=resp.status, final_url=resp.geturl(),
+                       date_header=resp.headers.get("Date"), last_modified=resp.headers.get("Last-Modified"),
+                       etag=resp.headers.get("ETag"), content_type=resp.headers.get("Content-Type"))
+    except urllib.error.HTTPError as e:
+        out.update(status=e.code, final_url=e.geturl(), date_header=e.headers.get("Date") if e.headers else None,
+                   retry_after=e.headers.get("Retry-After") if e.headers else None, error=f"HTTP {e.code}")
+        body = b""
+    except Exception as e:                # network, TLS, timeout: record, never guess
+        out.update(status=None, error=f"{type(e).__name__}: {e}"[:300])
+        body = b""
+    out["retrieved_at"] = utc_now()
+    if len(body) > MAX_BYTES:
+        out["error"] = "response larger than 5 MB, not parsed"
+        body = b""
+    out["bytes"] = len(body)
+    out["sha256"] = hashlib.sha256(body).hexdigest() if body else None
+    out["_body"] = body
+    return out
+
+
+# ---------------- parse ----------------
+def parse_feed(body: bytes) -> dict:
+    upper = body.upper()
+    if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper or b"\x00" in body:
+        raise ValueError("document type declarations are refused")
+    root = ET.fromstring(body)
+    rows, nxt = [], None
+    if root.tag == ATOM + "feed":
+        for link in root.findall(ATOM + "link"):
+            if link.get("rel") == "next":
+                nxt = link.get("href")
+        for e in root.findall(ATOM + "entry"):
+            rows.append({"id": (e.findtext(ATOM + "id") or "").strip(),
+                         "title": (e.findtext(ATOM + "title") or "").strip()[:200],
+                         "published": iso(parse_time(e.findtext(ATOM + "published"))),
+                         "updated": iso(parse_time(e.findtext(ATOM + "updated")))})
+        kind = "atom"
+    elif root.tag == "rss":
+        ch = root.find("channel")
+        for it in (ch.findall("item") if ch is not None else []):
+            ident = (it.findtext("guid") or it.findtext("link") or "").strip()
+            rows.append({"id": ident, "title": (it.findtext("title") or "").strip()[:200],
+                         "published": iso(parse_time(it.findtext("pubDate"))), "updated": None})
+        kind = "rss"
+    else:
+        raise ValueError(f"not an RSS or Atom document: {root.tag[:80]}")
+    return {"kind": kind, "rows": rows, "next": nxt}
+
+
+# ---------------- coverage per axis ----------------
+def axis_chain(pages: list[dict], axis: str) -> dict:
+    """How far back a contiguous, ordered chain from the head is proven on one axis.
+
+    Rules (same as coverage_ledger.py): rows must be newest-first on the axis; consecutive
+    pages must share an ID or be strictly older; an equal timestamp at a page boundary
+    without a shared ID is a gap; a repeated page is a blocker. The chain is reported as
+    [oldest_proven, head_retrieved_at]. The monitoring task decides whether that closes
+    its own window."""
+    res = {"axis": axis, "head_retrieved_at": pages[0]["retrieved_at"] if pages else None,
+           "oldest_proven": None, "rows_in_chain": 0, "pages_in_chain": 0, "blocker": None}
+    if not pages or pages[0].get("error") or not pages[0].get("rows"):
+        res["blocker"] = (pages[0].get("error") if pages else None) or "no_rows_at_head"
+        return res
+    seen, seen_hashes, prev = set(), set(), None
+    for p in pages:
+        if p.get("error"):
+            res["blocker"] = f"page_error: {p['error']}"
+            break
+        vals = [r.get(axis) for r in p["rows"]]
+        if not vals or any(not r.get("id") for r in p["rows"]):
+            res["blocker"] = "empty_page_or_missing_row_id"
+            break
+        if p["sha256"] in seen_hashes:
+            res["blocker"] = "repeated_page"
+            break
+        if any(v is None for v in vals):
+            res["blocker"] = f"rows_without_{axis}_time"
+            break
+        if any(a < b for a, b in zip(vals, vals[1:])):       # ISO UTC strings compare in time order
+            res["blocker"] = f"not_ordered_by_{axis}"
+            break
+        if prev is not None:
+            ids_prev = {r["id"] for r in prev["rows"]}
+            if not ids_prev & {r["id"] for r in p["rows"]}:
+                oldest_prev, newest_cur = min(r[axis] for r in prev["rows"]), max(vals)
+                if newest_cur == oldest_prev:
+                    res["blocker"] = "equal_timestamp_boundary"
+                    break
+                if newest_cur > oldest_prev:
+                    res["blocker"] = "page_not_older_than_previous"
+                    break
+        new = {r["id"] for r in p["rows"] if r["id"] not in seen}
+        seen.update(new)
+        seen_hashes.add(p["sha256"])
+        res["rows_in_chain"] += len(new)
+        res["pages_in_chain"] += 1
+        res["oldest_proven"] = min(vals) if res["oldest_proven"] is None else min(res["oldest_proven"], min(vals))
+        prev = p
+    return res
+
+
+def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    pages, raws, url = [], [], src["url"]
+    boundary = None
+    for _ in range(src.get("max_pages", 1)):
+        ev = fetch(url)
+        body = ev.pop("_body")
+        if body and ev.get("status") == 200:
+            try:
+                parsed = parse_feed(body)
+                ev.update(kind=parsed["kind"], next=parsed["next"], rows=parsed["rows"])
+                ev["first_id"] = parsed["rows"][0]["id"] if parsed["rows"] else None
+                ev["last_id"] = parsed["rows"][-1]["id"] if parsed["rows"] else None
+                if len(body) <= RAW_KEEP_MAX:
+                    raws.append((ev["sha256"], body))
+            except (ET.ParseError, ValueError) as e:
+                ev["error"] = f"parse: {e}"[:300]
+        elif not ev.get("error"):
+            ev["error"] = f"HTTP {ev.get('status')}"
+        pages.append(ev)
+        if ev.get("error") or not ev.get("next"):
+            break
+        if boundary is None:
+            boundary = iso(parse_time(ev["retrieved_at"]) - dt.timedelta(hours=lookback_hours))
+        axis = src["axes"][0]
+        if any((r.get(axis) or "9") < boundary for r in ev["rows"]):
+            break                                          # reached the lookback boundary
+        url = urljoin(ev["final_url"], ev["next"])
+        if allowed_feed_url(src["url"]) and not allowed_feed_url(url, source_hosts(src["url"])):
+            ev["continuation_blocker"] = "continuation_leaves_authorized_feed_scope"
+            break
+        time.sleep(1)
+    axes = {a: axis_chain(pages, a) for a in src["axes"]}
+    continuation_blocker = pages[-1].get("continuation_blocker") if pages else None
+    if continuation_blocker:
+        for result in axes.values():
+            result["blocker"] = result["blocker"] or continuation_blocker
+    return {"id": src["id"], "check": src["check"], "route": src["route"], "scope_note": src["scope_note"],
+            "axes": axes, "pages": pages,
+            "declared_end": bool(pages) and not pages[-1].get("error") and not pages[-1].get("next")}, raws
+
+
+def main() -> int:
+    cfg = json.loads((ROOT / "collector" / "sources.json").read_text())
+    run = {"collector_version": COLLECTOR_VERSION, "run_started_at": utc_now(),
+           "github_run_id": os.environ.get("GITHUB_RUN_ID"), "github_sha": os.environ.get("GITHUB_SHA"),
+           "lookback_hours": cfg["lookback_hours"], "sources": []}
+    raw_dir = ROOT / "raw"
+    raw_dir.mkdir(exist_ok=True)
+    for src in cfg["sources"]:
+        if not src.get("enabled"):
+            continue
+        rec, raws = collect_source(src, cfg["lookback_hours"])
+        for sha, body in raws:
+            f = raw_dir / f"{sha}.xml"
+            if not f.exists():
+                f.write_bytes(body)
+        run["sources"].append(rec)
+    run["run_finished_at"] = utc_now()
+    out = ROOT / "receipts" / "latest.json"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(run, ensure_ascii=False, indent=1) + "\n")
+    print(json.dumps({s["id"]: {a: (v["oldest_proven"], v["blocker"]) for a, v in s["axes"].items()} for s in run["sources"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

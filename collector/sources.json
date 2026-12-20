@@ -1,0 +1,35 @@
+{
+ "lookback_hours": 48,
+ "sources": [
+  {
+   "id": "fortinet_psirt_rss",
+   "check": "fortinet_psirt",
+   "route": "https://www.fortiguard.com/rss/ir.xml",
+   "url": "https://www.fortiguard.com/rss/ir.xml",
+   "scope_note": "Official FortiGuard PSIRT RSS. Publication axis only: revisions of older advisories are not proven by this feed.",
+   "axes": ["published"],
+   "max_pages": 1,
+   "enabled": true
+  },
+  {
+   "id": "chrome_releases_atom",
+   "check": "chrome_releases",
+   "route": "https://chromereleases.googleblog.com/feeds/posts/default",
+   "url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
+   "scope_note": "Official Chrome Releases Atom feed (Blogger). Publication axis from default order.",
+   "axes": ["published"],
+   "max_pages": 6,
+   "enabled": true
+  },
+  {
+   "id": "chrome_releases_atom_by_updated",
+   "check": "chrome_releases",
+   "route": "https://chromereleases.googleblog.com/feeds/posts/default?orderby=updated",
+   "url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
+   "scope_note": "Same feed requested in updated order. The updated axis counts only if the collector verifies the rows are ordered by updated.",
+   "axes": ["updated"],
+   "max_pages": 6,
+   "enabled": true
+  }
+ ]
+}

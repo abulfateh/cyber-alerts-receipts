@@ -1,0 +1,37 @@
+name: Collect source receipts
+
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'abulfateh/cyber-alerts-receipts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out this evidence repository only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Offline tests
+        run: python3 -I -B -m unittest discover -s collector -p "test_*.py"
+      - name: Collect
+        run: python3 -I -B collector/collect.py
+      - name: Commit receipts
+        run: |
+          git config user.name "cyber-alerts-receipts"
+          git config user.email "receipts@users.noreply.github.com"
+          git add receipts raw
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Receipts $(date -u +%Y-%m-%dT%H:%M:%SZ) run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
