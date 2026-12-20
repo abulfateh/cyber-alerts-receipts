@@ -3,6 +3,9 @@ name: Collect source receipts
 on:
   schedule:
     - cron: "13,33,53 * * * *"
+  push:
+    branches: [main]
+    paths: ["ticks/tick.json"]
   workflow_dispatch:
     inputs:
       trigger:
