@@ -1,12 +1,12 @@
 {
  "collector_version": "1.0.4",
- "run_started_at": "2026-12-20T18:32:48.943Z",
- "github_run_id": "50663721590",
- "github_sha": "af1d3783a8a19067914fde075d7ea76119f856ee",
+ "run_started_at": "2026-12-20T18:41:10.613Z",
+ "github_run_id": "50664616733",
+ "github_sha": "a46b3c8d890aec889d60adcaf846b6f78ecf7632",
  "github_event_name": "push",
- "dispatch_trigger": "push-test",
+ "dispatch_trigger": "hourly-dispatcher",
  "github_actor": "abulfateh",
- "tick_requested_at": "2026-12-20T18:32:29.685Z",
+ "tick_requested_at": "2026-12-20T18:40:51.493Z",
  "lookback_hours": 48,
  "sources": [
   {
@@ -17,7 +17,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-20T18:32:51.849Z",
+     "head_retrieved_at": "2026-12-20T18:41:12.214Z",
      "oldest_proven": null,
      "rows_in_chain": 0,
      "pages_in_chain": 0,
@@ -27,7 +27,7 @@
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-20T18:32:48.943Z",
+     "requested_at": "2026-12-20T18:41:10.613Z",
      "redirects": [
       {
        "status": 302,
@@ -36,11 +36,11 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Sun, 20 Dec 2026 18:32:51 GMT",
+     "date_header": "Sun, 20 Dec 2026 18:41:12 GMT",
      "last_modified": "Sun, 20 Dec 2026 18:30:11 GMT",
      "etag": "\"6b281eb3-c46d\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-20T18:32:51.849Z",
+     "retrieved_at": "2026-12-20T18:41:12.214Z",
      "bytes": 50285,
      "sha256": "678f44e42d7504a14596a22fdbf86c1f3e0b9a15b368bccb1d0e35d0a7210095",
      "kind": "rss",
@@ -362,7 +362,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-20T18:32:52.119Z",
+     "head_retrieved_at": "2026-12-20T18:41:12.463Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -372,15 +372,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-20T18:32:51.851Z",
+     "requested_at": "2026-12-20T18:41:12.215Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Sun, 20 Dec 2026 18:32:52 GMT",
+     "date_header": "Sun, 20 Dec 2026 18:41:12 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-20T18:32:52.119Z",
+     "retrieved_at": "2026-12-20T18:41:12.463Z",
      "bytes": 682871,
      "sha256": "0841a620c449de45b33c6cb769d266e1886ee69a64701ef62d73571a743f0d4d",
      "kind": "atom",
@@ -552,7 +552,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-20T18:32:52.387Z",
+     "head_retrieved_at": "2026-12-20T18:41:12.693Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -562,15 +562,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-20T18:32:52.127Z",
+     "requested_at": "2026-12-20T18:41:12.470Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Sun, 20 Dec 2026 18:32:52 GMT",
+     "date_header": "Sun, 20 Dec 2026 18:41:12 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-20T18:32:52.387Z",
+     "retrieved_at": "2026-12-20T18:41:12.693Z",
      "bytes": 682911,
      "sha256": "6f0adbd1bf57c1987c5d5fc90d6f91329d5882f04f43535804eb3b7437bf5610",
      "kind": "atom",
@@ -735,5 +735,5 @@
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-20T18:32:52.394Z"
+ "run_finished_at": "2026-12-20T18:41:12.701Z"
 }
