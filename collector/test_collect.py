@@ -45,6 +45,26 @@ class T(unittest.TestCase):
         os.environ.pop("DISPATCH_TRIGGER", None)
         self.assertIsNone(C.dispatch_trigger())
 
+    def test_push_runs_take_the_label_from_the_tick_file(self):
+        import os, tempfile, pathlib as pl
+        old_root = C.ROOT
+        try:
+            C.ROOT = pl.Path(tempfile.mkdtemp())
+            (C.ROOT / "ticks").mkdir()
+            (C.ROOT / "ticks" / "tick.json").write_text('{"trigger": "hourly-dispatcher", "requested_at": "2026-12-20T18:40:00Z"}')
+            os.environ["GITHUB_EVENT_NAME"] = "push"; os.environ["DISPATCH_TRIGGER"] = "ignored"
+            self.assertEqual(C.dispatch_trigger(), "hourly-dispatcher")
+            os.environ["GITHUB_EVENT_NAME"] = "schedule"; os.environ.pop("DISPATCH_TRIGGER")
+            self.assertIsNone(C.dispatch_trigger())                 # tick file ignored when not a push run
+            os.environ["GITHUB_EVENT_NAME"] = "push"
+            (C.ROOT / "ticks" / "tick.json").write_text('{"trigger": "$(id)"}')
+            self.assertIsNone(C.dispatch_trigger())
+            (C.ROOT / "ticks" / "tick.json").write_text('not json')
+            self.assertIsNone(C.dispatch_trigger())
+        finally:
+            C.ROOT = old_root
+            os.environ.pop("GITHUB_EVENT_NAME", None); os.environ.pop("DISPATCH_TRIGGER", None)
+
     def test_redirect_guard_records_and_refuses(self):
         h = C.FeedRedirect()
         req = C.urllib.request.Request("https://fortiguard.fortinet.com/rss/ir.xml"); req.hops = []
