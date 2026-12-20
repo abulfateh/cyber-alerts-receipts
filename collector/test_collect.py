@@ -36,8 +36,21 @@ class T(unittest.TestCase):
             self.assertFalse(C.allowed_feed_url(bad), bad)
         self.assertFalse(C.allowed_feed_url("https://filestore.fortinet.com/fortiguard/rss/ir.xml", C.CHROME_HOSTS))
 
+    def setUp(self):
+        import os
+        self._env = {k: os.environ.get(k) for k in ("GITHUB_EVENT_NAME", "DISPATCH_TRIGGER")}
+
+    def tearDown(self):
+        import os
+        for k, v in self._env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
     def test_dispatch_trigger_label_is_sanitized(self):
         import os
+        os.environ["GITHUB_EVENT_NAME"] = "workflow_dispatch"   # independent of the event running the tests
         for raw, want in [("hourly-dispatcher", "hourly-dispatcher"), ("Hourly-Dispatcher", "hourly-dispatcher"),
                           ("", None), ("a b", None), ("$(id)", None), ("x" * 60, "x" * 40), ("hourlyé", None)]:
             os.environ["DISPATCH_TRIGGER"] = raw
@@ -63,7 +76,6 @@ class T(unittest.TestCase):
             self.assertIsNone(C.dispatch_trigger())
         finally:
             C.ROOT = old_root
-            os.environ.pop("GITHUB_EVENT_NAME", None); os.environ.pop("DISPATCH_TRIGGER", None)
 
     def test_redirect_guard_records_and_refuses(self):
         h = C.FeedRedirect()
