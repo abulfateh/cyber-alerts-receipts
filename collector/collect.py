@@ -24,7 +24,7 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.0.3"
+COLLECTOR_VERSION = "1.0.4"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -86,10 +86,26 @@ class FeedRedirect(urllib.request.HTTPRedirectHandler):
 OPENER = urllib.request.build_opener(FeedRedirect())
 
 
-def dispatch_trigger() -> str | None:
-    """Label given by whoever dispatched the run (workflow_dispatch input). Lowercase letters, digits and '-' only."""
-    v = (os.environ.get("DISPATCH_TRIGGER") or "").strip().lower()[:40]
+def clean_label(value) -> str | None:
+    v = (value if isinstance(value, str) else "").strip().lower()[:40]
     return v if v and v.isascii() and all(c.isalnum() or c == "-" for c in v) else None
+
+
+def read_tick() -> dict:
+    """ticks/tick.json, written by the hourly dispatcher task. Used only for push-triggered runs."""
+    try:
+        d = json.loads((ROOT / "ticks" / "tick.json").read_text())
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def dispatch_trigger() -> str | None:
+    """Who started the run: the workflow_dispatch input, or the tick file for a push run.
+    Lowercase ASCII letters, digits and '-' only."""
+    if os.environ.get("GITHUB_EVENT_NAME") == "push":
+        return clean_label(read_tick().get("trigger"))
+    return clean_label(os.environ.get("DISPATCH_TRIGGER"))
 
 
 def utc_now() -> str:
@@ -289,6 +305,8 @@ def main() -> int:
            "github_run_id": os.environ.get("GITHUB_RUN_ID"), "github_sha": os.environ.get("GITHUB_SHA"),
            "github_event_name": os.environ.get("GITHUB_EVENT_NAME"),
            "dispatch_trigger": dispatch_trigger(),
+           "github_actor": os.environ.get("GITHUB_ACTOR"),
+           "tick_requested_at": (read_tick().get("requested_at") if os.environ.get("GITHUB_EVENT_NAME") == "push" else None),
            "lookback_hours": cfg["lookback_hours"], "sources": []}
     raw_dir = ROOT / "raw"
     raw_dir.mkdir(exist_ok=True)
