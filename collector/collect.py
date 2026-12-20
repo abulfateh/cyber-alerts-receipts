@@ -24,7 +24,7 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.0.2"
+COLLECTOR_VERSION = "1.0.3"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -84,6 +84,12 @@ class FeedRedirect(urllib.request.HTTPRedirectHandler):
         return new
 
 OPENER = urllib.request.build_opener(FeedRedirect())
+
+
+def dispatch_trigger() -> str | None:
+    """Label given by whoever dispatched the run (workflow_dispatch input). Lowercase letters, digits and '-' only."""
+    v = (os.environ.get("DISPATCH_TRIGGER") or "").strip().lower()[:40]
+    return v if v and v.isascii() and all(c.isalnum() or c == "-" for c in v) else None
 
 
 def utc_now() -> str:
@@ -282,6 +288,7 @@ def main() -> int:
     run = {"collector_version": COLLECTOR_VERSION, "run_started_at": utc_now(),
            "github_run_id": os.environ.get("GITHUB_RUN_ID"), "github_sha": os.environ.get("GITHUB_SHA"),
            "github_event_name": os.environ.get("GITHUB_EVENT_NAME"),
+           "dispatch_trigger": dispatch_trigger(),
            "lookback_hours": cfg["lookback_hours"], "sources": []}
     raw_dir = ROOT / "raw"
     raw_dir.mkdir(exist_ok=True)
