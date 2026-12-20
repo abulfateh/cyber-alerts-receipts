@@ -24,12 +24,19 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.0.1"
+COLLECTOR_VERSION = "1.0.2"
 FEED_PATHS = {
-    "www.fortiguard.com": {"/rss/ir.xml"},
+    # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
+    # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
+    "fortiguard.fortinet.com": {"/rss/ir.xml"},
+    "filestore.fortinet.com": {"/fortiguard/rss/ir.xml"},
     "chromereleases.googleblog.com": {"/feeds/posts/default"},
     "feeds.feedburner.com": {"/GoogleChromeReleases"},
+    # Blogger pagination for the Chrome Releases blog only (blog ID bound).
+    "www.blogger.com": {"/feeds/8982037438137564684/posts/default"},
 }
+FORTINET_HOSTS = {"fortiguard.fortinet.com", "filestore.fortinet.com"}
+CHROME_HOSTS = {"chromereleases.googleblog.com", "feeds.feedburner.com", "www.blogger.com"}
 
 def allowed_feed_url(url: str, hosts=None) -> bool:
     try:
@@ -42,15 +49,39 @@ def allowed_feed_url(url: str, hosts=None) -> bool:
         return False
 
 def source_hosts(url: str) -> set[str]:
-    if urlsplit(url).hostname == "www.fortiguard.com":
-        return {"www.fortiguard.com"}
-    return {"chromereleases.googleblog.com", "feeds.feedburner.com"}
+    host = urlsplit(url).hostname
+    if host in FORTINET_HOSTS:
+        return FORTINET_HOSTS
+    if host in CHROME_HOSTS:
+        return CHROME_HOSTS
+    return set()
+
+
+def sanitized(url: str) -> str:
+    """Scheme, host and path only: no query, credentials or fragment are recorded."""
+    try:
+        u = urlsplit(url)
+        return f"{u.scheme}://{u.hostname}{u.path}"
+    except (ValueError, TypeError):
+        return "unparseable"
+
+
+class ScopeRedirect(ValueError):
+    def __init__(self, code: int, target: str):
+        super().__init__("redirect leaves authorized feed scope")
+        self.code, self.target = code, target
+
 
 class FeedRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        hops = getattr(req, "hops", [])
+        hops.append({"status": code, "target": sanitized(newurl)})
         if not allowed_feed_url(newurl, source_hosts(req.full_url)):
-            raise ValueError("redirect leaves authorized feed scope")
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+            raise ScopeRedirect(code, sanitized(newurl))      # recorded, never followed
+        new = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new is not None:
+            new.hops = hops
+        return new
 
 OPENER = urllib.request.build_opener(FeedRedirect())
 
@@ -85,8 +116,9 @@ def parse_time(text: str | None) -> dt.datetime | None:
 def fetch(url: str) -> dict:
     """One GET. Returns the evidence for this response, including the raw bytes (not serialized)."""
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/atom+xml, application/rss+xml, application/xml;q=0.9, */*;q=0.1"})
+    req.hops = []
     started = utc_now()
-    out = {"request_url": url, "requested_at": started}
+    out = {"request_url": url, "requested_at": started, "redirects": req.hops}
     try:
         if not allowed_feed_url(url):
             raise ValueError("request leaves authorized feed scope")
@@ -98,6 +130,9 @@ def fetch(url: str) -> dict:
     except urllib.error.HTTPError as e:
         out.update(status=e.code, final_url=e.geturl(), date_header=e.headers.get("Date") if e.headers else None,
                    retry_after=e.headers.get("Retry-After") if e.headers else None, error=f"HTTP {e.code}")
+        body = b""
+    except ScopeRedirect as e:
+        out.update(status=None, redirect_status=e.code, redirect_target=e.target, error=f"ScopeRedirect: {e}")
         body = b""
     except Exception as e:                # network, TLS, timeout: record, never guess
         out.update(status=None, error=f"{type(e).__name__}: {e}"[:300])
@@ -195,6 +230,7 @@ def axis_chain(pages: list[dict], axis: str) -> dict:
 
 def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
     pages, raws, url = [], [], src["url"]
+    stopped = "max_pages"
     boundary = None
     for _ in range(src.get("max_pages", 1)):
         ev = fetch(url)
@@ -212,16 +248,23 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
         elif not ev.get("error"):
             ev["error"] = f"HTTP {ev.get('status')}"
         pages.append(ev)
-        if ev.get("error") or not ev.get("next"):
+        if ev.get("error"):
+            stopped = "page_error"
+            break
+        if not ev.get("next"):
+            stopped = "no_next_link"
             break
         if boundary is None:
             boundary = iso(parse_time(ev["retrieved_at"]) - dt.timedelta(hours=lookback_hours))
         axis = src["axes"][0]
         if any((r.get(axis) or "9") < boundary for r in ev["rows"]):
-            break                                          # reached the lookback boundary
+            stopped = "lookback_reached"
+            break
         url = urljoin(ev["final_url"], ev["next"])
         if allowed_feed_url(src["url"]) and not allowed_feed_url(url, source_hosts(src["url"])):
             ev["continuation_blocker"] = "continuation_leaves_authorized_feed_scope"
+            ev["continuation_target"] = sanitized(url)
+            stopped = "continuation_not_authorized"
             break
         time.sleep(1)
     axes = {a: axis_chain(pages, a) for a in src["axes"]}
@@ -230,7 +273,7 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
         for result in axes.values():
             result["blocker"] = result["blocker"] or continuation_blocker
     return {"id": src["id"], "check": src["check"], "route": src["route"], "scope_note": src["scope_note"],
-            "axes": axes, "pages": pages,
+            "axes": axes, "pages": pages, "stopped_reason": stopped,
             "declared_end": bool(pages) and not pages[-1].get("error") and not pages[-1].get("next")}, raws
 
 
@@ -238,6 +281,7 @@ def main() -> int:
     cfg = json.loads((ROOT / "collector" / "sources.json").read_text())
     run = {"collector_version": COLLECTOR_VERSION, "run_started_at": utc_now(),
            "github_run_id": os.environ.get("GITHUB_RUN_ID"), "github_sha": os.environ.get("GITHUB_SHA"),
+           "github_event_name": os.environ.get("GITHUB_EVENT_NAME"),
            "lookback_hours": cfg["lookback_hours"], "sources": []}
     raw_dir = ROOT / "raw"
     raw_dir.mkdir(exist_ok=True)
