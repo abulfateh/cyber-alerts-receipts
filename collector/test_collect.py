@@ -36,6 +36,15 @@ class T(unittest.TestCase):
             self.assertFalse(C.allowed_feed_url(bad), bad)
         self.assertFalse(C.allowed_feed_url("https://filestore.fortinet.com/fortiguard/rss/ir.xml", C.CHROME_HOSTS))
 
+    def test_dispatch_trigger_label_is_sanitized(self):
+        import os
+        for raw, want in [("hourly-dispatcher", "hourly-dispatcher"), ("Hourly-Dispatcher", "hourly-dispatcher"),
+                          ("", None), ("a b", None), ("$(id)", None), ("x" * 60, "x" * 40), ("hourlyé", None)]:
+            os.environ["DISPATCH_TRIGGER"] = raw
+            self.assertEqual(C.dispatch_trigger(), want, raw)
+        os.environ.pop("DISPATCH_TRIGGER", None)
+        self.assertIsNone(C.dispatch_trigger())
+
     def test_redirect_guard_records_and_refuses(self):
         h = C.FeedRedirect()
         req = C.urllib.request.Request("https://fortiguard.fortinet.com/rss/ir.xml"); req.hops = []
