@@ -387,3 +387,93 @@ class MsrcIndex(unittest.TestCase):
         self.assertEqual(C.slack_time_axes([{"retrieved_at": "x", "rows": bad}], ["revised"], 0)["revised"]["blocker"], "not_ordered_by_time")
         with self.assertRaises(ValueError):
             C.csv_index_excerpt(b'"a","b","c"\n', "2026-12-21T02:00:00.000Z", 48)
+
+
+
+class LatestChangeAndSitemap(unittest.TestCase):
+    def test_cert_eu_latest_version_order_proves_both_axes(self):
+        b = rss([("a", "Mon, 21 Dec 2026 16:48:57 CET"), ("b", "Thu, 17 Dec 2026 11:31:02 CET"), ("c", "Thu, 12 Nov 2026 18:20:53 CET")])
+        a = C.latest_change_axes([page(b, "2026-12-21T16:10:00.000Z")], ["published", "revised"])
+        self.assertEqual((a["published"]["oldest_proven"], a["revised"]["oldest_proven"]), ("2026-11-12T17:20:53Z", "2026-11-12T17:20:53Z"))
+        self.assertIsNone(a["revised"]["blocker"])
+
+    def test_cert_eu_blockers(self):
+        unordered = rss([("a", "Thu, 17 Dec 2026 11:31:02 CET"), ("b", "Mon, 21 Dec 2026 16:48:57 CET")])
+        self.assertEqual(C.latest_change_axes([page(unordered)], ["revised"])["revised"]["blocker"], "not_ordered_by_time")
+        dup = rss([("a", "Mon, 21 Dec 2026 16:48:57 CET"), ("a", "Thu, 17 Dec 2026 11:31:02 CET")])
+        self.assertEqual(C.latest_change_axes([page(dup)], ["revised"])["revised"]["blocker"], "missing_or_duplicate_row_id")
+        nozone = rss([("a", "2026-12-21 16:48:57")])
+        self.assertEqual(C.latest_change_axes([page(nozone)], ["revised"])["revised"]["blocker"], "rows_without_time")
+
+    def sm_fetch(self, docs, lm="Mon, 21 Dec 2026 16:00:01 GMT"):
+        def fake(url):
+            body = docs[url]
+            return {"request_url": url, "status": 200, "final_url": url, "retrieved_at": "2026-12-21T16:14:00.000Z",
+                    "last_modified": lm if not isinstance(lm, dict) else lm.get(url),
+                    "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "_body": body}
+        return fake
+
+    SRC = {"id": "n", "check": "ncsc_uk", "route": "r", "scope_note": "s", "url": "https://www.ncsc.gov.uk/sitemap.xml",
+           "axes": ["published", "revised"], "mode": "sitemap_lastmod", "path_prefix": "/news/", "max_pages": 10}
+    IDX = (b'<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           b'<sitemap><loc>https://www.ncsc.gov.uk/sitemap.xml?page=1</loc></sitemap></sitemapindex>')
+
+    def urlset(self, urls):
+        us = "".join(f"<url><loc>{l}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for l, m in urls)
+        return f'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{us}</urlset>'.encode()
+
+    def run_sm(self, docs, lm="Mon, 21 Dec 2026 16:00:01 GMT"):
+        orig, sleep = C.fetch, C.time.sleep
+        C.fetch, C.time.sleep = self.sm_fetch(docs, lm), (lambda s: None)
+        try:
+            return C.collect_source(dict(self.SRC), 48)
+        finally:
+            C.fetch, C.time.sleep = orig, sleep
+
+    def test_sitemap_head_is_generation_time_and_scope_is_kept(self):
+        docs = {self.SRC["url"]: self.IDX, "https://www.ncsc.gov.uk/sitemap.xml?page=1": self.urlset([
+            ("https://www.ncsc.gov.uk/news/a", "2026-12-10T15:35:28+00:00"),
+            ("https://www.ncsc.gov.uk/blogs/b", "2026-12-16T14:13:34+00:00"),
+            ("https://www.ncsc.gov.uk/news/c", "2025-07-22T09:44:33+01:00")])}
+        rec, raws = self.run_sm(docs)
+        a = rec["axes"]["revised"]
+        self.assertEqual((a["head_retrieved_at"], a["oldest_proven"], a["blocker"], a["rows_in_chain"]),
+                         ("2026-12-21T16:00:01Z", "2026-12-19T16:00:01Z", None, 2))
+        self.assertEqual(rec["pages"][1]["rows"][1]["lastmod"], "2025-07-22T08:44:33Z")
+        self.assertEqual(rec["pages"][1]["rows_total"], 3)
+        self.assertEqual(len(raws), 2)
+
+    def test_sitemap_blockers(self):
+        p1 = "https://www.ncsc.gov.uk/sitemap.xml?page=1"
+        nolm = {self.SRC["url"]: self.IDX, p1: self.urlset([("https://www.ncsc.gov.uk/news/a", None)])}
+        self.assertEqual(self.run_sm(nolm)[0]["axes"]["published"]["blocker"], "rows_without_lastmod")
+        good = {self.SRC["url"]: self.IDX, p1: self.urlset([("https://www.ncsc.gov.uk/news/a", "2026-12-10T15:35:28+00:00")])}
+        self.assertEqual(self.run_sm(good, lm={self.SRC["url"]: "Mon, 21 Dec 2026 16:00:01 GMT"})[0]["axes"]["published"]["blocker"],
+                         "no_generation_time")
+        other = (b'<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                 b'<sitemap><loc>https://www.ncsc.gov.uk/other.xml</loc></sitemap></sitemapindex>')
+        self.assertEqual(self.run_sm({self.SRC["url"]: other})[0]["axes"]["published"]["blocker"],
+                         "continuation_leaves_authorized_feed_scope")
+        notidx = {self.SRC["url"]: self.urlset([("https://www.ncsc.gov.uk/news/a", "2026-12-10T15:35:28+00:00")])}
+        self.assertTrue(self.run_sm(notidx)[0]["axes"]["published"]["blocker"].startswith("page_error: parse:"))
+        none = {self.SRC["url"]: self.IDX, p1: self.urlset([("https://www.ncsc.gov.uk/blogs/a", "2026-12-10T15:35:28+00:00")])}
+        self.assertEqual(self.run_sm(none)[0]["axes"]["published"]["blocker"], "no_rows_in_scope")
+
+    def test_sitemap_head_never_after_retrieval(self):
+        p1 = "https://www.ncsc.gov.uk/sitemap.xml?page=1"
+        docs = {self.SRC["url"]: self.IDX, p1: self.urlset([("https://www.ncsc.gov.uk/news/a", "2026-12-10T15:35:28+00:00")])}
+        rec, _ = self.run_sm(docs, lm={self.SRC["url"]: "Mon, 21 Dec 2026 17:00:01 GMT", p1: "Mon, 21 Dec 2026 15:00:01 GMT"})
+        self.assertEqual(rec["axes"]["published"]["head_retrieved_at"], "2026-12-21T15:00:01Z")
+
+    def test_cisa_index_links_and_v14_routes(self):
+        body = b'"2026/icsa-26-351-09.json","2026-12-18T00:00:00.000000Z"\n"2026/icsa-26-351-08.json","2026-12-17T06:00:00.000000Z"\n'
+        ex, rows = C.csv_index_excerpt(body, "2026-12-21T16:00:00.000Z", 48, min_rows=1,
+                                       link_base="https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/")
+        self.assertEqual(rows[0]["link"], "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-09.json")
+        self.assertEqual(rows[0]["time_utc"], "2026-12-18T00:00:00Z")
+        self.assertTrue(C.allowed_feed_url("https://www.ncsc.gov.uk/sitemap.xml?page=2"))
+        self.assertTrue(C.allowed_feed_url("https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv"))
+        self.assertTrue(C.allowed_feed_url("https://www.cyber.gov.au/rss/alerts"))
+        self.assertFalse(C.allowed_feed_url("https://raw.githubusercontent.com/cisagov/CSAF/develop/README.md"))
+        self.assertFalse(C.allowed_feed_url("https://www.ncsc.gov.uk/news/a"))
+        self.assertFalse(C.allowed_feed_url("https://www.cyber.gov.au/rss/news"))
