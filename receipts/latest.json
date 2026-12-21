@@ -1,12 +1,12 @@
 {
  "collector_version": "1.0.5",
- "run_started_at": "2026-12-21T01:16:12.776Z",
- "github_run_id": "50706319280",
- "github_sha": "0b438cdf33de4b4ec9d57f82585d46f665e1e684",
+ "run_started_at": "2026-12-21T05:39:24.099Z",
+ "github_run_id": "50736865542",
+ "github_sha": "eb4fe51f17521a162040612ea02716bac2e188b4",
  "github_event_name": "push",
- "dispatch_trigger": "push-test",
+ "dispatch_trigger": "hourly-dispatcher",
  "github_actor": "abulfateh",
- "tick_requested_at": "2026-12-21T01:15:57.353Z",
+ "tick_requested_at": "2026-12-21T05:39:05.642Z",
  "lookback_hours": 48,
  "sources": [
   {
@@ -17,7 +17,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-21T01:16:14.077Z",
+     "head_retrieved_at": "2026-12-21T05:39:26.324Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -26,7 +26,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T01:16:14.077Z",
+     "head_retrieved_at": "2026-12-21T05:39:26.324Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -37,7 +37,7 @@
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-21T01:16:12.776Z",
+     "requested_at": "2026-12-21T05:39:24.099Z",
      "redirects": [
       {
        "status": 302,
@@ -46,13 +46,13 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Mon, 21 Dec 2026 01:16:14 GMT",
-     "last_modified": "Mon, 21 Dec 2026 01:15:13 GMT",
-     "etag": "\"6b287da1-c46d\"",
+     "date_header": "Mon, 21 Dec 2026 05:39:26 GMT",
+     "last_modified": "Mon, 21 Dec 2026 05:30:10 GMT",
+     "etag": "\"6b28b962-c46d\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-21T01:16:14.077Z",
+     "retrieved_at": "2026-12-21T05:39:26.324Z",
      "bytes": 50285,
-     "sha256": "fa9d53dfc53a3e4e5814c40d3eb58557a2355b8e936e7722e59d59e207cac48a",
+     "sha256": "3abccf4b0b5194e3863d3503f9e9086b551c17f9270fad7db46a3b91a6ae1e12",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -672,7 +672,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T01:16:14.183Z",
+     "head_retrieved_at": "2026-12-21T05:39:26.530Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -682,15 +682,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-21T01:16:14.079Z",
+     "requested_at": "2026-12-21T05:39:26.326Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Mon, 21 Dec 2026 01:16:14 GMT",
+     "date_header": "Mon, 21 Dec 2026 05:39:26 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T01:16:14.183Z",
+     "retrieved_at": "2026-12-21T05:39:26.530Z",
      "bytes": 682871,
      "sha256": "0841a620c449de45b33c6cb769d266e1886ee69a64701ef62d73571a743f0d4d",
      "kind": "atom",
@@ -887,7 +887,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-21T01:16:14.328Z",
+     "head_retrieved_at": "2026-12-21T05:39:26.784Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -897,15 +897,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-21T01:16:14.190Z",
+     "requested_at": "2026-12-21T05:39:26.537Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Mon, 21 Dec 2026 01:16:14 GMT",
+     "date_header": "Mon, 21 Dec 2026 05:39:26 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T01:16:14.328Z",
+     "retrieved_at": "2026-12-21T05:39:26.784Z",
      "bytes": 682911,
      "sha256": "6f0adbd1bf57c1987c5d5fc90d6f91329d5882f04f43535804eb3b7437bf5610",
      "kind": "atom",
@@ -1095,5 +1095,5 @@
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-21T01:16:14.335Z"
+ "run_finished_at": "2026-12-21T05:39:26.790Z"
 }
