@@ -295,3 +295,30 @@ class Split(unittest.TestCase):
             self.assertTrue(d["sources"][0]["axes"]["published"]["blocker"].startswith("collector_error: RuntimeError"))
         finally:
             C.ROOT, C.collect_source = old_root, old_collect
+
+
+class Cisco(unittest.TestCase):
+    def feed(self, items):
+        its = "".join(f"<item><title>t</title><link>https://sec.cloudapps.cisco.com/x/{g}?vs=1</link><description>d</description>"
+                      f"<pubDate>{d}</pubDate><pubVersion>{v}</pubVersion><guid>https://sec.cloudapps.cisco.com/x/{g}</guid></item>"
+                      for g, d, v in items)
+        return page(f'<?xml version="1.0"?><rss version="2.0"><channel>{its}</channel></rss>'.encode())
+
+    def test_ordered_by_version_time(self):
+        p = self.feed([("a", "2026-12-17 20:53:21.0", "1.12"), ("b", "2026-12-16 16:00:00.0", "1.0"), ("c", "2026-10-07 16:00:00.0", "1.0")])
+        r = p["rows"][0]
+        self.assertEqual((r["time_naive"], r["version"], r["revised_latest_utc"]), ("2026-12-17T20:53:21", "1.12", "2026-12-18T08:53:21Z"))
+        a = C.naive_time_axes([p], ["revised", "published"])
+        for ax in ("revised", "published"):
+            self.assertEqual((a[ax]["oldest_proven"], a[ax]["blocker"], a[ax]["rows_in_chain"]), ("2026-10-08T04:00:00Z", None, 3))
+
+    def test_blockers(self):
+        a = C.naive_time_axes([self.feed([("a", "2026-12-16 16:00:00.0", "1.0"), ("b", "2026-12-17 16:00:00.0", "1.0")])], ["revised"])
+        self.assertEqual(a["revised"]["blocker"], "not_ordered_by_time")
+        a = C.naive_time_axes([self.feed([("a", "Thu, 17 Dec 2026 11:31:50 GMT", "1.0")])], ["revised"])
+        self.assertEqual(a["revised"]["blocker"], "rows_without_naive_time")
+
+    def test_cet_and_cest(self):
+        self.assertEqual(C.iso(C.parse_time("Thu, 17 Dec 2026 11:31:50 CET")), "2026-12-17T10:31:50Z")
+        self.assertEqual(C.iso(C.parse_time("Thu, 22 Oct 2026 11:14:22 CEST")), "2026-10-22T09:14:22Z")
+        self.assertIsNone(C.parse_naive("Thu, 17 Dec 2026 11:31:50 CET"))
