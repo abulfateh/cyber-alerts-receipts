@@ -1,12 +1,12 @@
 {
- "collector_version": "1.1.0",
- "run_started_at": "2026-12-21T12:39:51.743Z",
- "github_run_id": "50802611636",
- "github_sha": "ee2a4ba99ac240cc81355bdba3ce6dbc9eafd5b8",
+ "collector_version": "1.2.0",
+ "run_started_at": "2026-12-21T13:56:12.908Z",
+ "github_run_id": "50816181569",
+ "github_sha": "9680cff2720520269c690d11a977ef6d785c0253",
  "github_event_name": "push",
  "dispatch_trigger": "hourly-dispatcher",
  "github_actor": "abulfateh",
- "tick_requested_at": "2026-12-21T12:39:32.515Z",
+ "tick_requested_at": "2026-12-21T13:55:51.362Z",
  "lookback_hours": 48,
  "sources": [
   {
@@ -17,7 +17,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-21T12:39:52.694Z",
+     "head_retrieved_at": "2026-12-21T13:56:14.309Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -26,7 +26,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:52.694Z",
+     "head_retrieved_at": "2026-12-21T13:56:14.309Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -37,7 +37,7 @@
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-21T12:39:51.744Z",
+     "requested_at": "2026-12-21T13:56:12.909Z",
      "redirects": [
       {
        "status": 302,
@@ -46,13 +46,13 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Mon, 21 Dec 2026 12:39:52 GMT",
-     "last_modified": "Mon, 21 Dec 2026 12:30:11 GMT",
-     "etag": "\"6b291bd3-c46d\"",
+     "date_header": "Mon, 21 Dec 2026 13:56:14 GMT",
+     "last_modified": "Mon, 21 Dec 2026 13:45:10 GMT",
+     "etag": "\"6b292d66-c46d\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-21T12:39:52.694Z",
+     "retrieved_at": "2026-12-21T13:56:14.309Z",
      "bytes": 50285,
-     "sha256": "5711e1fa41d55cee6ed8538f5351461a65d44f2c81ef47ebcf0ea57f83d0faa7",
+     "sha256": "a3994fdba5766780e8b50be291c44faa630b79ac094ede71d24da9de2a5a51a5",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -672,7 +672,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:52.997Z",
+     "head_retrieved_at": "2026-12-21T13:56:14.692Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -682,15 +682,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-21T12:39:52.695Z",
+     "requested_at": "2026-12-21T13:56:14.310Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Mon, 21 Dec 2026 12:39:52 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:14 GMT",
      "last_modified": "Mon, 21 Dec 2026 09:53:52 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T12:39:52.997Z",
+     "retrieved_at": "2026-12-21T13:56:14.692Z",
      "bytes": 682871,
      "sha256": "51a99e01fa8862fe31e0de7c033c04e91a43ade0cd315a1bc6deaa4133bc643e",
      "kind": "atom",
@@ -887,7 +887,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-21T12:39:53.312Z",
+     "head_retrieved_at": "2026-12-21T13:56:15.013Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -897,15 +897,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-21T12:39:53.002Z",
+     "requested_at": "2026-12-21T13:56:14.696Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Mon, 21 Dec 2026 12:39:53 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:14 GMT",
      "last_modified": "Mon, 21 Dec 2026 09:53:52 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T12:39:53.312Z",
+     "retrieved_at": "2026-12-21T13:56:15.013Z",
      "bytes": 682911,
      "sha256": "894545554e0d5d65b53628b0dfe030368caff4c3f80ec33ee741a88c586d74de",
      "kind": "atom",
@@ -1102,7 +1102,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:53.587Z",
+     "head_retrieved_at": "2026-12-21T13:56:15.513Z",
      "oldest_proven": "2026-07-30T15:13:40Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -1112,15 +1112,15 @@
    "pages": [
     {
      "request_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "requested_at": "2026-12-21T12:39:53.316Z",
+     "requested_at": "2026-12-21T13:56:15.018Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "date_header": "Mon, 21 Dec 2026 12:39:53 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:15 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/xml;charset=UTF-8",
-     "retrieved_at": "2026-12-21T12:39:53.587Z",
+     "retrieved_at": "2026-12-21T13:56:15.513Z",
      "bytes": 6609,
      "sha256": "e02c43c8a914cbaa5d9c08835b4f981df7c35351884b152b324f2d23ee62d41a",
      "kind": "rss",
@@ -1402,7 +1402,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:53.888Z",
+     "head_retrieved_at": "2026-12-21T13:56:15.817Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1410,7 +1410,7 @@
     },
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-21T12:39:53.888Z",
+     "head_retrieved_at": "2026-12-21T13:56:15.817Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1420,15 +1420,15 @@
    "pages": [
     {
      "request_url": "https://www.php.net/feed.atom",
-     "requested_at": "2026-12-21T12:39:53.587Z",
+     "requested_at": "2026-12-21T13:56:15.513Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.php.net/feed.atom",
-     "date_header": "Mon, 21 Dec 2026 12:39:53 GMT",
-     "last_modified": "Mon, 21 Dec 2026 12:20:28 GMT",
-     "etag": "W/\"174f44-66323e219e263\"",
+     "date_header": "Mon, 21 Dec 2026 13:56:15 GMT",
+     "last_modified": "Mon, 21 Dec 2026 13:30:20 GMT",
+     "etag": "W/\"174f44-66324dbf8f799\"",
      "content_type": "application/atom+xml",
-     "retrieved_at": "2026-12-21T12:39:53.888Z",
+     "retrieved_at": "2026-12-21T13:56:15.817Z",
      "bytes": 1527620,
      "sha256": "d995744202ac01333d32a09e20b16267a6233a68b4e2b77da023ede19fb2c44f",
      "kind": "atom",
@@ -7792,8 +7792,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:53.996Z",
-     "oldest_proven": "2026-12-17T20:19:23Z",
+     "head_retrieved_at": "2026-12-21T13:56:15.915Z",
+     "oldest_proven": "2026-12-18T08:13:51Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
      "blocker": null
@@ -7802,20 +7802,32 @@
    "pages": [
     {
      "request_url": "https://www.bleepingcomputer.com/feed/",
-     "requested_at": "2026-12-21T12:39:53.927Z",
+     "requested_at": "2026-12-21T13:56:15.858Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.bleepingcomputer.com/feed/",
-     "date_header": "Mon, 21 Dec 2026 12:39:53 GMT",
-     "last_modified": "Mon, 21 Dec 2026 12:37:23 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:15 GMT",
+     "last_modified": "Mon, 21 Dec 2026 13:46:27 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-21T12:39:53.996Z",
+     "retrieved_at": "2026-12-21T13:56:15.915Z",
      "bytes": 12869,
-     "sha256": "68e806d2b2472e5a8e8451ce9eb12e2f21840e6c0e91b860fe12068b3a8700bc",
+     "sha256": "a19fa5ec5125214996a03fd9d5652be651071be79427526533b5746c55f3b7b0",
      "kind": "rss",
      "next": null,
      "rows": [
+      {
+       "id": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+       "title": "Nestlé data breach exposed information of 1 million accounts",
+       "link": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+       "published": "2026-12-21T12:56:24Z",
+       "updated": null,
+       "published_local_date": "2026-12-21",
+       "revised_count": 0,
+       "revised_date": null,
+       "revised_latest_utc": null,
+       "published_latest_utc": "2026-12-22T12:00:00Z"
+      },
       {
        "id": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
        "title": "European railway operator Eurostar discloses data breach",
@@ -7983,22 +7995,10 @@
        "revised_date": null,
        "revised_latest_utc": null,
        "published_latest_utc": "2026-12-19T12:00:00Z"
-      },
-      {
-       "id": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-       "title": "Booking.com warns of third-party breach exposing ID verification data",
-       "link": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-       "published": "2026-12-17T20:19:23Z",
-       "updated": null,
-       "published_local_date": "2026-12-17",
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": "2026-12-18T12:00:00Z"
       }
      ],
-     "first_id": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
-     "last_id": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"
+     "first_id": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+     "last_id": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/"
     }
    ],
    "stopped_reason": "no_next_link",
@@ -8012,8 +8012,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:54.074Z",
-     "oldest_proven": "2026-12-18T14:31:09Z",
+     "head_retrieved_at": "2026-12-21T13:56:16.084Z",
+     "oldest_proven": "2026-12-19T12:24:27Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
      "blocker": null
@@ -8022,20 +8022,44 @@
    "pages": [
     {
      "request_url": "https://www.securityweek.com/feed/",
-     "requested_at": "2026-12-21T12:39:53.997Z",
+     "requested_at": "2026-12-21T13:56:15.916Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.securityweek.com/feed/",
-     "date_header": "Mon, 21 Dec 2026 12:39:54 GMT",
-     "last_modified": "Mon, 21 Dec 2026 11:17:54 GMT",
-     "etag": "W/\"1190e32943a4e8f7e249005376125c96\"",
+     "date_header": "Mon, 21 Dec 2026 13:56:16 GMT",
+     "last_modified": "Mon, 21 Dec 2026 13:45:39 GMT",
+     "etag": "W/\"d764d39d7084b2bdc00dbc9ab70cd7ac\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T12:39:54.074Z",
-     "bytes": 11915,
-     "sha256": "bdd6c63f2d20b7a75dbc78d285d6b74c35b4c3b646ffcb1450ccc0dfe28ee2c1",
+     "retrieved_at": "2026-12-21T13:56:16.084Z",
+     "bytes": 11810,
+     "sha256": "f65c742aa1d86475283883c6885adce8d60c89ce5ba33d0c2722a8fc94ab2d37",
      "kind": "rss",
      "next": null,
      "rows": [
+      {
+       "id": "https://www.securityweek.com/?p=51634",
+       "title": "Quest Diagnostics Data Breach Impacts 2.45 Million People",
+       "link": "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
+       "published": "2026-12-21T13:45:35Z",
+       "updated": null,
+       "published_local_date": "2026-12-21",
+       "revised_count": 0,
+       "revised_date": null,
+       "revised_latest_utc": null,
+       "published_latest_utc": "2026-12-22T12:00:00Z"
+      },
+      {
+       "id": "https://www.securityweek.com/?p=51631",
+       "title": "Max-Severity Vulnerabilities Patched in Apache Traffic Server",
+       "link": "https://www.securityweek.com/max-severity-vulnerabilities-patched-in-apache-traffic-server/",
+       "published": "2026-12-21T13:10:55Z",
+       "updated": null,
+       "published_local_date": "2026-12-21",
+       "revised_count": 0,
+       "revised_date": null,
+       "revised_latest_utc": null,
+       "published_latest_utc": "2026-12-22T12:00:00Z"
+      },
       {
        "id": "https://www.securityweek.com/?p=51629",
        "title": "OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities",
@@ -8131,34 +8155,10 @@
        "revised_date": null,
        "revised_latest_utc": null,
        "published_latest_utc": "2026-12-20T12:00:00Z"
-      },
-      {
-       "id": "https://www.securityweek.com/?p=51589",
-       "title": "In Other News: Deloitte Breach Affects 390k, Google’s Gemini Titanium, Record Crypto Theft",
-       "link": "https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/",
-       "published": "2026-12-18T14:36:17Z",
-       "updated": null,
-       "published_local_date": "2026-12-18",
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": "2026-12-19T12:00:00Z"
-      },
-      {
-       "id": "https://www.securityweek.com/?p=51587",
-       "title": "Fake Job Interview Led to 1Password Data Breach",
-       "link": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/",
-       "published": "2026-12-18T14:31:09Z",
-       "updated": null,
-       "published_local_date": "2026-12-18",
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": "2026-12-19T12:00:00Z"
       }
      ],
-     "first_id": "https://www.securityweek.com/?p=51629",
-     "last_id": "https://www.securityweek.com/?p=51587"
+     "first_id": "https://www.securityweek.com/?p=51634",
+     "last_id": "https://www.securityweek.com/?p=51596"
     }
    ],
    "stopped_reason": "no_next_link",
@@ -8172,8 +8172,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:54.330Z",
-     "oldest_proven": "2026-12-15T12:35:00Z",
+     "head_retrieved_at": "2026-12-21T13:56:16.365Z",
+     "oldest_proven": "2026-12-15T14:27:17Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
      "blocker": null
@@ -8182,20 +8182,44 @@
    "pages": [
     {
      "request_url": "https://feeds.feedburner.com/TheHackersNews",
-     "requested_at": "2026-12-21T12:39:54.074Z",
+     "requested_at": "2026-12-21T13:56:16.085Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://feeds.feedburner.com/TheHackersNews",
-     "date_header": "Mon, 21 Dec 2026 12:39:54 GMT",
-     "last_modified": "Mon, 21 Dec 2026 12:01:23 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:16 GMT",
+     "last_modified": "Mon, 21 Dec 2026 13:09:23 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-21T12:39:54.330Z",
-     "bytes": 59656,
-     "sha256": "d947febf166d76239326d7dbbc5cf5844166b3af28b78347db8383e45f2d8a47",
+     "retrieved_at": "2026-12-21T13:56:16.365Z",
+     "bytes": 59673,
+     "sha256": "899b70b762737d520861463c221468bba649a58a989e02fec398a88c5db83f7a",
      "kind": "rss",
      "next": null,
      "rows": [
+      {
+       "id": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+       "title": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+       "link": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+       "published": "2026-12-21T12:29:54Z",
+       "updated": null,
+       "published_local_date": "2026-12-21",
+       "revised_count": 0,
+       "revised_date": null,
+       "revised_latest_utc": null,
+       "published_latest_utc": "2026-12-22T12:00:00Z"
+      },
+      {
+       "id": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+       "title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+       "link": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+       "published": "2026-12-21T12:21:36Z",
+       "updated": null,
+       "published_local_date": "2026-12-21",
+       "revised_count": 0,
+       "revised_date": null,
+       "revised_latest_utc": null,
+       "published_latest_utc": "2026-12-22T12:00:00Z"
+      },
       {
        "id": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
        "title": "Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps",
@@ -8771,34 +8795,10 @@
        "revised_date": null,
        "revised_latest_utc": null,
        "published_latest_utc": "2026-12-16T12:00:00Z"
-      },
-      {
-       "id": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
-       "title": "2026 Cyber Threat Trends No SOC Can Afford to Ignore in 2027",
-       "link": "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html",
-       "published": "2026-12-15T12:40:00Z",
-       "updated": null,
-       "published_local_date": "2026-12-15",
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": "2026-12-16T12:00:00Z"
-      },
-      {
-       "id": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-       "title": "Suspected AI Agent Exploits Critical Citrix NetScaler Flaw, Steals Configs in Six-Hour Attack",
-       "link": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
-       "published": "2026-12-15T12:35:00Z",
-       "updated": null,
-       "published_local_date": "2026-12-15",
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": "2026-12-16T12:00:00Z"
       }
      ],
-     "first_id": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html",
-     "last_id": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+     "first_id": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+     "last_id": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"
     }
    ],
    "stopped_reason": "no_next_link",
@@ -8812,7 +8812,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:54.463Z",
+     "head_retrieved_at": "2026-12-21T13:56:16.539Z",
      "oldest_proven": "2026-11-18T11:00:00Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -8822,15 +8822,15 @@
    "pages": [
     {
      "request_url": "https://blog.talosintelligence.com/rss/",
-     "requested_at": "2026-12-21T12:39:54.332Z",
+     "requested_at": "2026-12-21T13:56:16.366Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://blog.talosintelligence.com/rss/",
-     "date_header": "Mon, 21 Dec 2026 12:39:54 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:16 GMT",
      "last_modified": null,
      "etag": "W/\"9035b-RmRgaITLSJlK/CPy6L5mq5F03Ds\"",
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-21T12:39:54.463Z",
+     "retrieved_at": "2026-12-21T13:56:16.539Z",
      "bytes": 590683,
      "sha256": "bef81fdc1277d3ba2df7ce16433cfc2609a8d9ae3a123e0c323d074cbcdfc739",
      "kind": "rss",
@@ -9032,7 +9032,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:54.734Z",
+     "head_retrieved_at": "2026-12-21T13:56:16.656Z",
      "oldest_proven": "2026-11-24T23:00:14Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -9042,15 +9042,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/feed/",
-     "requested_at": "2026-12-21T12:39:54.465Z",
+     "requested_at": "2026-12-21T13:56:16.542Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/feed/",
-     "date_header": "Mon, 21 Dec 2026 12:39:54 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:16 GMT",
      "last_modified": "Fri, 18 Dec 2026 19:40:08 GMT",
      "etag": "\"88c626105ea846032a01d55354f1e2c0-gzip\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T12:39:54.734Z",
+     "retrieved_at": "2026-12-21T13:56:16.656Z",
      "bytes": 23885,
      "sha256": "b2c133b27686ff5a15238edbfa095a4fb7dd8775e23d840a48565f0bf09f9d9c",
      "kind": "rss",
@@ -9252,7 +9252,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:55.017Z",
+     "head_retrieved_at": "2026-12-21T13:56:16.911Z",
      "oldest_proven": null,
      "rows_in_chain": 0,
      "pages_in_chain": 0,
@@ -9262,15 +9262,15 @@
    "pages": [
     {
      "request_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "requested_at": "2026-12-21T12:39:54.735Z",
+     "requested_at": "2026-12-21T13:56:16.657Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "date_header": "Mon, 21 Dec 2026 12:39:54 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:16 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/xml;charset=utf-8",
-     "retrieved_at": "2026-12-21T12:39:55.017Z",
+     "retrieved_at": "2026-12-21T13:56:16.911Z",
      "bytes": 144987,
      "sha256": "85ef994e9e929b1e4e63bee634171af2969975d64c89492aba14fb376e0f5ee7",
      "kind": "rss",
@@ -9285,8 +9285,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-18T08:53:21Z",
+       "published_latest_utc": "2026-12-18T08:53:21Z",
+       "time_naive": "2026-12-17T20:53:21",
+       "version": "1.12"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
@@ -9297,8 +9299,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-18T07:43:20Z",
+       "published_latest_utc": "2026-12-18T07:43:20Z",
+       "time_naive": "2026-12-17T19:43:20",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z",
@@ -9309,8 +9313,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-17T04:44:54Z",
+       "published_latest_utc": "2026-12-17T04:44:54Z",
+       "time_naive": "2026-12-16T16:44:54",
+       "version": "1.7"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH",
@@ -9321,8 +9327,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-17T04:00:53Z",
+       "published_latest_utc": "2026-12-17T04:00:53Z",
+       "time_naive": "2026-12-16T16:00:53",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
@@ -9333,8 +9341,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-17T04:00:00Z",
+       "published_latest_utc": "2026-12-17T04:00:00Z",
+       "time_naive": "2026-12-16T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy",
@@ -9345,8 +9355,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-11T10:30:25Z",
+       "published_latest_utc": "2026-12-11T10:30:25Z",
+       "time_naive": "2026-12-10T22:30:25",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-oct2026-node-js-Jj3SQ19u",
@@ -9357,8 +9369,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-10T06:24:24Z",
+       "published_latest_utc": "2026-12-10T06:24:24Z",
+       "time_naive": "2026-12-09T18:24:24",
+       "version": "1.17"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
@@ -9369,8 +9383,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-10T04:00:00Z",
+       "published_latest_utc": "2026-12-10T04:00:00Z",
+       "time_naive": "2026-12-09T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r",
@@ -9381,8 +9397,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-05T09:28:40Z",
+       "published_latest_utc": "2026-12-05T09:28:40Z",
+       "time_naive": "2026-12-04T21:28:40",
+       "version": "1.15"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA",
@@ -9393,8 +9411,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-05T05:26:50Z",
+       "published_latest_utc": "2026-12-05T05:26:50Z",
+       "time_naive": "2026-12-04T17:26:50",
+       "version": "1.2"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-finesse-ssrf-mmSuyugS",
@@ -9405,8 +9425,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-04T01:30:20Z",
+       "published_latest_utc": "2026-12-04T01:30:20Z",
+       "time_naive": "2026-12-03T13:30:20",
+       "version": "1.2"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-phpaftershell-nov-2026-kT9pL4Xe",
@@ -9417,8 +9439,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-12-02T04:11:16Z",
+       "published_latest_utc": "2026-12-02T04:11:16Z",
+       "time_naive": "2026-12-01T16:11:16",
+       "version": "1.2"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ucs-uefi-sb-bypass-eb6xC5GW",
@@ -9429,8 +9453,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-26T06:29:45Z",
+       "published_latest_utc": "2026-11-26T06:29:45Z",
+       "time_naive": "2026-11-25T18:29:45",
+       "version": "1.3"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t",
@@ -9441,8 +9467,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-24T03:51:28Z",
+       "published_latest_utc": "2026-11-24T03:51:28Z",
+       "time_naive": "2026-11-23T15:51:28",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-bworks-xxe-uwUd7CEt",
@@ -9453,8 +9481,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-14T05:38:56Z",
+       "published_latest_utc": "2026-11-14T05:38:56Z",
+       "time_naive": "2026-11-13T17:38:56",
+       "version": "1.2"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ise-auth-bypass-1-MxcTNgwx",
@@ -9465,8 +9495,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-11T10:37:41Z",
+       "published_latest_utc": "2026-11-11T10:37:41Z",
+       "time_naive": "2026-11-10T22:37:41",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-meraki-os-drbEX9GH",
@@ -9477,8 +9509,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-10T05:55:54Z",
+       "published_latest_utc": "2026-11-10T05:55:54Z",
+       "time_naive": "2026-11-09T17:55:54",
+       "version": "1.3"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-php-october26-Jj384Daq",
@@ -9489,8 +9523,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-07T02:21:13Z",
+       "published_latest_utc": "2026-11-07T02:21:13Z",
+       "time_naive": "2026-11-06T14:21:13",
+       "version": "1.11"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ise-cert-mE9BD5GO",
@@ -9501,8 +9537,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-05T07:56:22Z",
+       "published_latest_utc": "2026-11-05T07:56:22Z",
+       "time_naive": "2026-11-04T19:56:22",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-I8z3n6lK",
@@ -9513,8 +9551,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-05T04:01:02Z",
+       "published_latest_utc": "2026-11-05T04:01:02Z",
+       "time_naive": "2026-11-04T16:01:02",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cucm-xss-5mQn2U5z",
@@ -9525,8 +9565,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-05T04:00:00Z",
+       "published_latest_utc": "2026-11-05T04:00:00Z",
+       "time_naive": "2026-11-04T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cucs-rce-LzHSFRDQ",
@@ -9537,8 +9579,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-05T04:00:00Z",
+       "published_latest_utc": "2026-11-05T04:00:00Z",
+       "time_naive": "2026-11-04T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-inj-2bLVGmhX",
@@ -9549,8 +9593,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-11-04T05:05:12Z",
+       "published_latest_utc": "2026-11-04T05:05:12Z",
+       "time_naive": "2026-11-03T17:05:12",
+       "version": "1.2"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-rpa-EHchtZk",
@@ -9561,8 +9607,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-29T09:54:35Z",
+       "published_latest_utc": "2026-10-29T09:54:35Z",
+       "time_naive": "2026-10-28T21:54:35",
+       "version": "2.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-tunnel-dos-s6mgkb75",
@@ -9573,8 +9621,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-29T07:15:00Z",
+       "published_latest_utc": "2026-10-29T07:15:00Z",
+       "time_naive": "2026-10-28T19:15:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-voice-hardening-twgbH9e3",
@@ -9585,8 +9635,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-28T02:46:44Z",
+       "published_latest_utc": "2026-10-28T02:46:44Z",
+       "time_naive": "2026-10-27T14:46:44",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-exwy-hardening-FhcqBVcs",
@@ -9597,8 +9649,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-28T02:45:16Z",
+       "published_latest_utc": "2026-10-28T02:45:16Z",
+       "time_naive": "2026-10-27T14:45:16",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snort3-mime-vulns-bkXjcKkt",
@@ -9609,8 +9663,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-23T07:03:31Z",
+       "published_latest_utc": "2026-10-23T07:03:31Z",
+       "time_naive": "2026-10-22T19:03:31",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-snort3-ybgmhTQe",
@@ -9621,8 +9677,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-23T07:03:30Z",
+       "published_latest_utc": "2026-10-23T07:03:30Z",
+       "time_naive": "2026-10-22T19:03:30",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snort3-misc-dos-6mB22qAK",
@@ -9633,8 +9691,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-23T07:03:28Z",
+       "published_latest_utc": "2026-10-23T07:03:28Z",
+       "time_naive": "2026-10-22T19:03:28",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snort3-gre-JNpMHrTv",
@@ -9645,8 +9705,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-23T07:03:27Z",
+       "published_latest_utc": "2026-10-23T07:03:27Z",
+       "time_naive": "2026-10-22T19:03:27",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snort3-gtpcodec-dos-Rmecfepz",
@@ -9657,8 +9719,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-23T07:03:26Z",
+       "published_latest_utc": "2026-10-23T07:03:26Z",
+       "time_naive": "2026-10-22T19:03:26",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snort3-vba-bufdos-jAuFdvn9",
@@ -9669,8 +9733,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-23T07:03:25Z",
+       "published_latest_utc": "2026-10-23T07:03:25Z",
+       "time_naive": "2026-10-22T19:03:25",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-QGwHnJ6k",
@@ -9681,8 +9747,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-22T04:09:19Z",
+       "published_latest_utc": "2026-10-22T04:09:19Z",
+       "time_naive": "2026-10-21T16:09:19",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-expressway-inf-disc-vvYqgSTS",
@@ -9693,8 +9761,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-22T04:00:00Z",
+       "published_latest_utc": "2026-10-22T04:00:00Z",
+       "time_naive": "2026-10-21T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asr9k-tUyxcyXN",
@@ -9705,8 +9775,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-22T04:00:00Z",
+       "published_latest_utc": "2026-10-22T04:00:00Z",
+       "time_naive": "2026-10-21T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cucm-access-PW9e8Jt2",
@@ -9717,8 +9789,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-22T04:00:00Z",
+       "published_latest_utc": "2026-10-22T04:00:00Z",
+       "time_naive": "2026-10-21T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-opensrc-snort3-2fXGJPfe",
@@ -9729,8 +9803,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-22T04:00:00Z",
+       "published_latest_utc": "2026-10-22T04:00:00Z",
+       "time_naive": "2026-10-21T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sec-client-priv-esc-muF8eZdm",
@@ -9741,8 +9817,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-22T04:00:00Z",
+       "published_latest_utc": "2026-10-22T04:00:00Z",
+       "time_naive": "2026-10-21T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-cuic-sql-inject-2qbfWSm5",
@@ -9753,8 +9831,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-21T00:53:16Z",
+       "published_latest_utc": "2026-10-21T00:53:16Z",
+       "time_naive": "2026-10-20T12:53:16",
+       "version": "2.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-esa-dfCrfXkm",
@@ -9765,8 +9845,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-15T04:00:43Z",
+       "published_latest_utc": "2026-10-15T04:00:43Z",
+       "time_naive": "2026-10-14T16:00:43",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-afw-zqYJkjxp",
@@ -9777,8 +9859,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-15T04:00:00Z",
+       "published_latest_utc": "2026-10-15T04:00:00Z",
+       "time_naive": "2026-10-14T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-napi-rce-r2shwu2j",
@@ -9789,8 +9873,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-09T02:11:23Z",
+       "published_latest_utc": "2026-10-09T02:11:23Z",
+       "time_naive": "2026-10-08T14:11:23",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-fBn58ELx",
@@ -9801,8 +9887,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-08T04:00:41Z",
+       "published_latest_utc": "2026-10-08T04:00:41Z",
+       "time_naive": "2026-10-07T16:00:41",
+       "version": "1.1"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nxos-mppe-dhKZAFgb",
@@ -9813,8 +9901,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-08T04:00:00Z",
+       "published_latest_utc": "2026-10-08T04:00:00Z",
+       "time_naive": "2026-10-07T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ngoam-rce-LWKQ4BU",
@@ -9825,8 +9915,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-08T04:00:00Z",
+       "published_latest_utc": "2026-10-08T04:00:00Z",
+       "time_naive": "2026-10-07T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-apic-UOXWtfh",
@@ -9837,8 +9929,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-08T04:00:00Z",
+       "published_latest_utc": "2026-10-08T04:00:00Z",
+       "time_naive": "2026-10-07T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nxos-nscpdos-SnderkC7",
@@ -9849,8 +9943,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-08T04:00:00Z",
+       "published_latest_utc": "2026-10-08T04:00:00Z",
+       "time_naive": "2026-10-07T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ssm-access-nttb2dhE",
@@ -9861,8 +9957,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-08T04:00:00Z",
+       "published_latest_utc": "2026-10-08T04:00:00Z",
+       "time_naive": "2026-10-07T16:00:00",
+       "version": "1.0"
       },
       {
        "id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-hardening-nxosw1-cWzSbtR",
@@ -9873,8 +9971,10 @@
        "published_local_date": null,
        "revised_count": 0,
        "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
+       "revised_latest_utc": "2026-10-08T04:00:00Z",
+       "published_latest_utc": "2026-10-08T04:00:00Z",
+       "time_naive": "2026-10-07T16:00:00",
+       "version": "1.0"
       }
      ],
      "first_id": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s",
@@ -9892,7 +9992,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:55.288Z",
+     "head_retrieved_at": "2026-12-21T13:56:17.193Z",
      "oldest_proven": "2026-12-15T12:00:00Z",
      "rows_in_chain": 30,
      "pages_in_chain": 1,
@@ -9902,15 +10002,15 @@
    "pages": [
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "requested_at": "2026-12-21T12:39:55.019Z",
+     "requested_at": "2026-12-21T13:56:16.912Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "date_header": "Mon, 21 Dec 2026 12:39:55 GMT",
+     "date_header": "Mon, 21 Dec 2026 13:56:17 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-21T12:39:55.288Z",
+     "retrieved_at": "2026-12-21T13:56:17.193Z",
      "bytes": 3082773,
      "sha256": "524bb93816c523e437e171bbee1235b987dc960cc5eb280feedd0fd2f8499dbb",
      "kind": "rss",
@@ -10292,158 +10392,31 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T12:39:56.013Z",
+     "head_retrieved_at": "2026-12-21T13:56:17.715Z",
      "oldest_proven": null,
      "rows_in_chain": 0,
      "pages_in_chain": 0,
-     "blocker": "rows_without_published_time"
+     "blocker": "HTTP 502"
     }
    },
    "pages": [
     {
      "request_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "requested_at": "2026-12-21T12:39:55.316Z",
+     "requested_at": "2026-12-21T13:56:17.221Z",
      "redirects": [],
-     "status": 200,
+     "status": 502,
      "final_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "date_header": "Mon, 21 Dec 2026 12:39:55 GMT",
-     "last_modified": null,
-     "etag": null,
-     "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-21T12:39:56.013Z",
-     "bytes": 10897,
-     "sha256": "12e7cdd1060a778091c526bb5d88c0f0973294f80d76eb8ba5d41f25a01f832c",
-     "kind": "rss",
-     "next": null,
-     "rows": [
-      {
-       "id": "security-advisories-10966",
-       "title": "2026-029: Critical Vulnerability in Keycloak",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-029/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10965",
-       "title": "2026-028: Critical Vulnerability in Cisco ASA and FTD",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-028/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10964",
-       "title": "2026-027: Critical Vulnerabilities in Citrix NetScaler Products",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-027/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10961",
-       "title": "2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-024/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10963",
-       "title": "2026-026: Critical Code Injection Vulnerability in Cisco Secure Email Gateway",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-026/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10962",
-       "title": "2026-025: Critical Vulnerability in F5 BIG-IP Access Policy Manager",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-025/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10960",
-       "title": "2026-023: Critical Zero-Day Vulnerability in Microsoft Exchange Server",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-023/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10959",
-       "title": "2026-022: Critical vulnerabilities in Nginx",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-022/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10958",
-       "title": "2026-021: High Severity Vulnerability in Java SE and OpenJDK",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-021/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      },
-      {
-       "id": "security-advisories-10957",
-       "title": "2026-020: Critical Vulnerabilities in Citrix NetScaler ADC and NetScaler Gateway",
-       "link": "https://cert.europa.eu/publications/security-advisories/2026-020/",
-       "published": null,
-       "updated": null,
-       "published_local_date": null,
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": null
-      }
-     ],
-     "first_id": "security-advisories-10966",
-     "last_id": "security-advisories-10957"
+     "date_header": "Mon, 21 Dec 2026 13:56:17 GMT",
+     "retry_after": null,
+     "error": "HTTP 502",
+     "retrieved_at": "2026-12-21T13:56:17.715Z",
+     "bytes": 0,
+     "sha256": null
     }
    ],
-   "stopped_reason": "no_next_link",
-   "declared_end": true
+   "stopped_reason": "page_error",
+   "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-21T12:39:56.014Z"
+ "run_finished_at": "2026-12-21T13:56:17.715Z"
 }
