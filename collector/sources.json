@@ -6,12 +6,14 @@
    "check": "fortinet_psirt",
    "route": "https://fortiguard.fortinet.com/rss/ir.xml",
    "url": "https://fortiguard.fortinet.com/rss/ir.xml",
-   "scope_note": "Official FortiGuard PSIRT RSS as listed on the PSIRT policy page (302 to filestore.fortinet.com/fortiguard/rss/ir.xml). Publication axis only: revisions of older advisories are not proven by this feed.",
+   "scope_note": "Official FortiGuard PSIRT RSS as listed on the PSIRT policy page (302 to filestore.fortinet.com/fortiguard/rss/ir.xml). Ordered by the date-only \"Revised on\" stamp in each description; a first publication has revised = published date. Both axes are proven from latest_bound(oldest revised day) to the head retrieval time, when the per-run rules hold.",
    "axes": [
+    "revised",
     "published"
    ],
    "max_pages": 1,
-   "enabled": true
+   "enabled": true,
+   "mode": "revised_in_description"
   },
   {
    "id": "chrome_releases_atom",
