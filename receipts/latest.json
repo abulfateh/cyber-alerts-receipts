@@ -1,12 +1,12 @@
 {
  "collector_version": "1.0.4",
- "run_started_at": "2026-12-20T23:43:56.448Z",
- "github_run_id": "50696331075",
- "github_sha": "50eed6156195339bd18f6fc80a8f533e4f643bfb",
+ "run_started_at": "2026-12-21T00:45:12.742Z",
+ "github_run_id": "50702884471",
+ "github_sha": "c0783342abea42235ea63ea28e83f819dc16d42c",
  "github_event_name": "push",
  "dispatch_trigger": "hourly-dispatcher",
  "github_actor": "abulfateh",
- "tick_requested_at": "2026-12-20T23:43:16.270Z",
+ "tick_requested_at": "2026-12-21T00:44:43.804Z",
  "lookback_hours": 48,
  "sources": [
   {
@@ -17,7 +17,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-20T23:43:57.616Z",
+     "head_retrieved_at": "2026-12-21T00:45:13.171Z",
      "oldest_proven": null,
      "rows_in_chain": 0,
      "pages_in_chain": 0,
@@ -27,7 +27,7 @@
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-20T23:43:56.449Z",
+     "requested_at": "2026-12-21T00:45:12.742Z",
      "redirects": [
       {
        "status": 302,
@@ -36,13 +36,13 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Sun, 20 Dec 2026 23:43:57 GMT",
-     "last_modified": "Sun, 20 Dec 2026 23:30:10 GMT",
-     "etag": "\"6b286502-c46d\"",
+     "date_header": "Mon, 21 Dec 2026 00:45:13 GMT",
+     "last_modified": "Mon, 21 Dec 2026 00:30:12 GMT",
+     "etag": "\"6b287314-c46d\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-20T23:43:57.616Z",
+     "retrieved_at": "2026-12-21T00:45:13.171Z",
      "bytes": 50285,
-     "sha256": "7785fb78a25159d94a644af6d774f1616ea8cec16bfc272dcb44beb7f406eaa1",
+     "sha256": "a22cb1524a5b117c7a5df3bc00f900434b9059eeacbe4f825f3dab6e7ec52a67",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -362,7 +362,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-20T23:43:57.881Z",
+     "head_retrieved_at": "2026-12-21T00:45:13.389Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -372,15 +372,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-20T23:43:57.617Z",
+     "requested_at": "2026-12-21T00:45:13.173Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Sun, 20 Dec 2026 23:43:57 GMT",
+     "date_header": "Mon, 21 Dec 2026 00:45:13 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-20T23:43:57.881Z",
+     "retrieved_at": "2026-12-21T00:45:13.389Z",
      "bytes": 682871,
      "sha256": "0841a620c449de45b33c6cb769d266e1886ee69a64701ef62d73571a743f0d4d",
      "kind": "atom",
@@ -552,7 +552,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-20T23:43:58.125Z",
+     "head_retrieved_at": "2026-12-21T00:45:13.565Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -562,15 +562,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-20T23:43:57.888Z",
+     "requested_at": "2026-12-21T00:45:13.396Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Sun, 20 Dec 2026 23:43:58 GMT",
+     "date_header": "Mon, 21 Dec 2026 00:45:13 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-20T23:43:58.125Z",
+     "retrieved_at": "2026-12-21T00:45:13.565Z",
      "bytes": 682911,
      "sha256": "6f0adbd1bf57c1987c5d5fc90d6f91329d5882f04f43535804eb3b7437bf5610",
      "kind": "atom",
@@ -735,5 +735,5 @@
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-20T23:43:58.130Z"
+ "run_finished_at": "2026-12-21T00:45:13.572Z"
 }
