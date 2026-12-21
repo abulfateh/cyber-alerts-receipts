@@ -1,33 +1,43 @@
 {
- "collector_version": "1.0.4",
- "run_started_at": "2026-12-21T00:51:14.021Z",
- "github_run_id": "50703562838",
- "github_sha": "7500681398a108a60d5251134a1cefb640a419f2",
- "github_event_name": "schedule",
- "dispatch_trigger": null,
+ "collector_version": "1.0.5",
+ "run_started_at": "2026-12-21T01:16:12.776Z",
+ "github_run_id": "50706319280",
+ "github_sha": "0b438cdf33de4b4ec9d57f82585d46f665e1e684",
+ "github_event_name": "push",
+ "dispatch_trigger": "push-test",
  "github_actor": "abulfateh",
- "tick_requested_at": null,
+ "tick_requested_at": "2026-12-21T01:15:57.353Z",
  "lookback_hours": 48,
  "sources": [
   {
    "id": "fortinet_psirt_rss",
    "check": "fortinet_psirt",
    "route": "https://fortiguard.fortinet.com/rss/ir.xml",
-   "scope_note": "Official FortiGuard PSIRT RSS as listed on the PSIRT policy page (302 to filestore.fortinet.com/fortiguard/rss/ir.xml). Publication axis only: revisions of older advisories are not proven by this feed.",
+   "scope_note": "Official FortiGuard PSIRT RSS as listed on the PSIRT policy page (302 to filestore.fortinet.com/fortiguard/rss/ir.xml). Ordered by the date-only \"Revised on\" stamp in each description; a first publication has revised = published date. Both axes are proven from latest_bound(oldest revised day) to the head retrieval time, when the per-run rules hold.",
    "axes": {
+    "revised": {
+     "axis": "revised",
+     "head_retrieved_at": "2026-12-21T01:16:14.077Z",
+     "oldest_proven": "2026-11-11T12:00:00Z",
+     "rows_in_chain": 50,
+     "pages_in_chain": 1,
+     "blocker": null,
+     "precision": "date"
+    },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T00:51:15.446Z",
-     "oldest_proven": null,
-     "rows_in_chain": 0,
-     "pages_in_chain": 0,
-     "blocker": "not_ordered_by_published"
+     "head_retrieved_at": "2026-12-21T01:16:14.077Z",
+     "oldest_proven": "2026-11-11T12:00:00Z",
+     "rows_in_chain": 50,
+     "pages_in_chain": 1,
+     "blocker": null,
+     "precision": "date"
     }
    },
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-21T00:51:14.021Z",
+     "requested_at": "2026-12-21T01:16:12.776Z",
      "redirects": [
       {
        "status": 302,
@@ -36,315 +46,615 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Mon, 21 Dec 2026 00:51:15 GMT",
-     "last_modified": "Mon, 21 Dec 2026 00:45:11 GMT",
-     "etag": "\"6b287697-c46d\"",
+     "date_header": "Mon, 21 Dec 2026 01:16:14 GMT",
+     "last_modified": "Mon, 21 Dec 2026 01:15:13 GMT",
+     "etag": "\"6b287da1-c46d\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-21T00:51:15.446Z",
+     "retrieved_at": "2026-12-21T01:16:14.077Z",
      "bytes": 50285,
-     "sha256": "4c1bf77440fbce4b5723bc7f577ae6a1d360d25d6613ab5243fcff66f23eae7a",
+     "sha256": "fa9d53dfc53a3e4e5814c40d3eb58557a2355b8e936e7722e59d59e207cac48a",
      "kind": "rss",
      "next": null,
      "rows": [
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
        "title": "Path confusion vulnerability in GUI",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-18",
+       "revised_latest_utc": "2026-12-19T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
        "title": "Concurrent execution using shared resource with improper synchronization in httpd",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-292",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-15",
+       "revised_latest_utc": "2026-12-16T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
        "title": "SSHole password authentication bypass (CVE-2026-123158)",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297",
        "published": "2026-12-14T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-14",
+       "revised_count": 1,
+       "revised_date": "2026-12-14",
+       "revised_latest_utc": "2026-12-15T12:00:00Z",
+       "published_latest_utc": "2026-12-15T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
        "title": "Incorrect comparison in clusterd",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-293",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-10",
+       "revised_latest_utc": "2026-12-11T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
        "title": "Missing release of memory after effective lifetime in iked",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-291",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-10",
+       "revised_latest_utc": "2026-12-11T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
        "title": "Out-of-bound write",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281",
        "published": "2026-12-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-10",
+       "revised_count": 1,
+       "revised_date": "2026-12-10",
+       "revised_latest_utc": "2026-12-11T12:00:00Z",
+       "published_latest_utc": "2026-12-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
        "title": "Authentication bypass in administrative interface",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-288",
        "title": "Denial of service in the SSLVPN",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-288",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-163",
        "title": "HTTP/2 Bomb CVE-2026-49975",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-163",
        "published": "2026-08-12T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-08-12",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-08-13T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-294",
        "title": "Improper authentication in OFTP",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-294",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-286",
        "title": "Improper input validation in Windows Agent Templates",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-286",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295",
        "title": "Improper limitation of a pathname to a restricted directory in clusterd",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-283",
        "title": "Multiple Improper Access Control vulnerabilities inside API endpoints",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-283",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-284",
        "title": "OS command injection in SNMP Trap",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-284",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-289",
        "title": "Out of Bound Write in capwap",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-289",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-287",
        "title": "Session Hijacking via Global Scope Override in SSLVPN Portal JavaScript",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-287",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-285",
        "title": "Stored XSS in administrative interface",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-285",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-282",
        "title": "Unauthenticated resource exhaustion in GUI",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-282",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-296",
        "title": "Weak password recovery mechanism for forgotten password",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-296",
        "published": "2026-12-09T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-12-09",
+       "revised_count": 1,
+       "revised_date": "2026-12-09",
+       "revised_latest_utc": "2026-12-10T12:00:00Z",
+       "published_latest_utc": "2026-12-10T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-278",
        "title": "Java4Shell Vulnerability - CVE-2026-114938",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-278",
        "published": "2026-11-18T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-18",
+       "revised_count": 1,
+       "revised_date": "2026-12-08",
+       "revised_latest_utc": "2026-12-09T12:00:00Z",
+       "published_latest_utc": "2026-11-19T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-182",
        "title": "Double free in signal handler",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-182",
        "published": "2026-10-13T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-10-13",
+       "revised_count": 1,
+       "revised_date": "2026-12-04",
+       "revised_latest_utc": "2026-12-05T12:00:00Z",
+       "published_latest_utc": "2026-10-14T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-279",
        "title": "NGINX vulnerabilities",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-279",
        "published": "2026-11-20T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-20",
+       "revised_count": 1,
+       "revised_date": "2026-11-26",
+       "revised_latest_utc": "2026-11-27T12:00:00Z",
+       "published_latest_utc": "2026-11-21T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-247",
        "title": "Improper certificate validation in RADIUS protocol",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-247",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-24",
+       "revised_latest_utc": "2026-11-25T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-225",
        "title": "Improper neutralization of special elements used in a template engine i",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-225",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-24",
+       "revised_latest_utc": "2026-11-25T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-246",
        "title": "Improper neutralization of special elements used in an OS command",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-246",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-24",
+       "revised_latest_utc": "2026-11-25T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-221",
        "title": "Improper neutralization of special elements used in an SQL command",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-221",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-24",
+       "revised_latest_utc": "2026-11-25T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-188",
        "title": "Linux kernel RCE CVE-2026-98432",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-188",
        "published": "2026-11-02T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-02",
+       "revised_count": 1,
+       "revised_date": "2026-11-24",
+       "revised_latest_utc": "2026-11-25T12:00:00Z",
+       "published_latest_utc": "2026-11-03T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-187",
        "title": "Node2Shell CVEs",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-187",
        "published": "2026-10-26T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-10-26",
+       "revised_count": 1,
+       "revised_date": "2026-11-19",
+       "revised_latest_utc": "2026-11-20T12:00:00Z",
+       "published_latest_utc": "2026-10-27T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-25-122",
        "title": "Pre-authentication Denial of Service attack in OpenSSH - CVE-2025-26466",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-25-122",
        "published": "2025-03-11T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2025-03-11",
+       "revised_count": 1,
+       "revised_date": "2026-11-18",
+       "revised_latest_utc": "2026-11-19T12:00:00Z",
+       "published_latest_utc": "2025-03-12T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-273",
        "title": "Unauthenticated adjacent command execution via HA",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-273",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-16",
+       "revised_latest_utc": "2026-11-17T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-268",
        "title": "Numeric truncation error",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-268",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-13",
+       "revised_latest_utc": "2026-11-14T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-193",
        "title": "SSLVPN Improper Certificate Validation",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-193",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-12",
+       "revised_latest_utc": "2026-11-13T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-258",
        "title": "Allocation of resources without limits or throttling in fastapi",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-258",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-190",
        "title": "Arbitrary file write and delete in JSON API",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-190",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-271",
        "title": "Authentication bypass",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-271",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-267",
        "title": "Authentication bypass by primary weakness",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-267",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-229",
        "title": "Authentication bypass by spoofing",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-229",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-235",
        "title": "Authorization bypass through user-controlled key",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-235",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-208",
        "title": "Authorization bypass through user-controlled key",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-208",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-204",
        "title": "Authorization bypass through user-controlled key",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-204",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-211",
        "title": "Authorization bypass through user-controlled key",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-211",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-228",
        "title": "Authorization bypass through user-controlled key in GUI",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-228",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-244",
        "title": "Authorization bypass through user-controlled key in dmserver",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-244",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-195",
        "title": "Broken Access Control in Two-Factor-Authentication",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-195",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-275",
        "title": "FGFM elevation before registration password is verified",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-275",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-232",
        "title": "Heap-based buffer overflow",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-232",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-223",
        "title": "Heap-based buffer overflow",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-223",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-212",
        "title": "Improper authentication in releasecontrol",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-212",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-230",
        "title": "Improper control of generation of code",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-230",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       },
       {
        "id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-227",
        "title": "Improper control of generation of code in GUI",
+       "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-227",
        "published": "2026-11-10T07:00:00Z",
-       "updated": null
+       "updated": null,
+       "published_local_date": "2026-11-10",
+       "revised_count": 1,
+       "revised_date": "2026-11-10",
+       "revised_latest_utc": "2026-11-11T12:00:00Z",
+       "published_latest_utc": "2026-11-11T12:00:00Z"
       }
      ],
      "first_id": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
@@ -362,7 +672,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-21T00:51:15.573Z",
+     "head_retrieved_at": "2026-12-21T01:16:14.183Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -372,15 +682,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-21T00:51:15.448Z",
+     "requested_at": "2026-12-21T01:16:14.079Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Mon, 21 Dec 2026 00:51:15 GMT",
+     "date_header": "Mon, 21 Dec 2026 01:16:14 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T00:51:15.573Z",
+     "retrieved_at": "2026-12-21T01:16:14.183Z",
      "bytes": 682871,
      "sha256": "0841a620c449de45b33c6cb769d266e1886ee69a64701ef62d73571a743f0d4d",
      "kind": "atom",
@@ -389,150 +699,175 @@
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2136661106186226590",
        "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html",
        "published": "2026-12-18T20:33:17Z",
        "updated": "2026-12-18T20:38:37Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1681908346769730086",
        "title": "Chrome Dev for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-desktop-update_0214075180.html",
        "published": "2026-12-18T16:58:32Z",
        "updated": "2026-12-18T16:58:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-9218180636501086502",
        "title": "Chrome Dev for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-android-update_0422599747.html",
        "published": "2026-12-18T14:13:32Z",
        "updated": "2026-12-18T14:13:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939434661094546185",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01616861603.html",
        "published": "2026-12-18T01:40:52Z",
        "updated": "2026-12-18T01:40:52Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2163647071603084532",
        "title": "Extended Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html",
        "published": "2026-12-17T19:39:45Z",
        "updated": "2026-12-17T20:03:14Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1799192272816335091",
        "title": "Stable Channel Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
        "published": "2026-12-17T19:38:19Z",
        "updated": "2026-12-17T19:56:24Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-353400856022139884",
        "title": "Long Term Support Channel Update for ChromeOS",
+       "link": "https://chromereleases.googleblog.com/2026/12/long-term-support-channel-update-for.html",
        "published": "2026-12-17T19:23:17Z",
        "updated": "2026-12-17T19:23:17Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7903994301370423792",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_084193630.html",
        "published": "2026-12-16T19:12:47Z",
        "updated": "2026-12-16T19:12:47Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4185942069378111590",
        "title": "Early Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/early-stable-update-for-desktop_0238121502.html",
        "published": "2026-12-16T18:51:41Z",
        "updated": "2026-12-16T18:51:41Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7771225569435337899",
        "title": "Chrome Beta for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-desktop-update_01783658602.html",
        "published": "2026-12-16T17:58:32Z",
        "updated": "2026-12-16T17:58:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3433423757944050698",
        "title": "Chrome Beta for iOS Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-ios-update_01702610621.html",
        "published": "2026-12-16T14:13:32Z",
        "updated": "2026-12-16T14:13:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8301675738242160565",
        "title": "Chrome Beta for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-android-update_01979352354.html",
        "published": "2026-12-16T13:58:32Z",
        "updated": "2026-12-16T13:58:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2898494817124971754",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01932218289.html",
        "published": "2026-12-15T23:00:00Z",
        "updated": "2026-12-15T23:00:00Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1471806830592693755",
        "title": "Extended Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01746129279.html",
        "published": "2026-12-15T21:49:57Z",
        "updated": "2026-12-15T22:09:31Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3592588248282332827",
        "title": "Stable Channel Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
        "published": "2026-12-15T21:49:52Z",
        "updated": "2026-12-15T22:39:45Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939647826862663768",
        "title": "Chrome Stable for iOS Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-stable-for-ios-update_01243705994.html",
        "published": "2026-12-15T20:13:32Z",
        "updated": "2026-12-15T20:13:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-5347709737696258440",
        "title": "Chrome Dev for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-android-update_01792384643.html",
        "published": "2026-12-15T11:43:32Z",
        "updated": "2026-12-15T11:43:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3156486502285327912",
        "title": "Chrome Dev for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-desktop-update_01721421230.html",
        "published": "2026-12-11T18:43:32Z",
        "updated": "2026-12-11T18:43:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1180216168250365106",
        "title": "Chrome Dev for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-android-update_01544846799.html",
        "published": "2026-12-11T12:28:32Z",
        "updated": "2026-12-11T12:28:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7325290541204347152",
        "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_01698210247.html",
        "published": "2026-12-09T21:05:20Z",
        "updated": "2026-12-11T18:57:35Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6554731258189207202",
        "title": "Early Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/early-stable-update-for-desktop_01645175185.html",
        "published": "2026-12-09T20:52:29Z",
        "updated": "2026-12-09T20:52:29Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4654578599710418365",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_0928879914.html",
        "published": "2026-12-09T19:56:56Z",
        "updated": "2026-12-09T19:56:56Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8684401034360111623",
        "title": "Chrome Beta for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-desktop-update_040269071.html",
        "published": "2026-12-09T19:43:35Z",
        "updated": "2026-12-09T19:43:35Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2886924484949344143",
        "title": "Chrome Beta for iOS Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-ios-update_01846784104.html",
        "published": "2026-12-09T19:43:33Z",
        "updated": "2026-12-09T19:43:33Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229",
        "title": "Chrome Beta for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-android-update_0332227649.html",
        "published": "2026-12-09T19:43:32Z",
        "updated": "2026-12-09T19:43:32Z"
       }
@@ -552,7 +887,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-21T00:51:15.691Z",
+     "head_retrieved_at": "2026-12-21T01:16:14.328Z",
      "oldest_proven": "2026-12-09T19:43:32Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -562,15 +897,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-21T00:51:15.580Z",
+     "requested_at": "2026-12-21T01:16:14.190Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Mon, 21 Dec 2026 00:51:15 GMT",
+     "date_header": "Mon, 21 Dec 2026 01:16:14 GMT",
      "last_modified": "Sat, 19 Dec 2026 23:29:25 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-21T00:51:15.691Z",
+     "retrieved_at": "2026-12-21T01:16:14.328Z",
      "bytes": 682911,
      "sha256": "6f0adbd1bf57c1987c5d5fc90d6f91329d5882f04f43535804eb3b7437bf5610",
      "kind": "atom",
@@ -579,150 +914,175 @@
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2136661106186226590",
        "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html",
        "published": "2026-12-18T20:33:17Z",
        "updated": "2026-12-18T20:38:37Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1681908346769730086",
        "title": "Chrome Dev for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-desktop-update_0214075180.html",
        "published": "2026-12-18T16:58:32Z",
        "updated": "2026-12-18T16:58:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-9218180636501086502",
        "title": "Chrome Dev for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-android-update_0422599747.html",
        "published": "2026-12-18T14:13:32Z",
        "updated": "2026-12-18T14:13:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939434661094546185",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01616861603.html",
        "published": "2026-12-18T01:40:52Z",
        "updated": "2026-12-18T01:40:52Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2163647071603084532",
        "title": "Extended Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html",
        "published": "2026-12-17T19:39:45Z",
        "updated": "2026-12-17T20:03:14Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1799192272816335091",
        "title": "Stable Channel Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
        "published": "2026-12-17T19:38:19Z",
        "updated": "2026-12-17T19:56:24Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-353400856022139884",
        "title": "Long Term Support Channel Update for ChromeOS",
+       "link": "https://chromereleases.googleblog.com/2026/12/long-term-support-channel-update-for.html",
        "published": "2026-12-17T19:23:17Z",
        "updated": "2026-12-17T19:23:17Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7903994301370423792",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_084193630.html",
        "published": "2026-12-16T19:12:47Z",
        "updated": "2026-12-16T19:12:47Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4185942069378111590",
        "title": "Early Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/early-stable-update-for-desktop_0238121502.html",
        "published": "2026-12-16T18:51:41Z",
        "updated": "2026-12-16T18:51:41Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7771225569435337899",
        "title": "Chrome Beta for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-desktop-update_01783658602.html",
        "published": "2026-12-16T17:58:32Z",
        "updated": "2026-12-16T17:58:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3433423757944050698",
        "title": "Chrome Beta for iOS Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-ios-update_01702610621.html",
        "published": "2026-12-16T14:13:32Z",
        "updated": "2026-12-16T14:13:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8301675738242160565",
        "title": "Chrome Beta for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-android-update_01979352354.html",
        "published": "2026-12-16T13:58:32Z",
        "updated": "2026-12-16T13:58:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2898494817124971754",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01932218289.html",
        "published": "2026-12-15T23:00:00Z",
        "updated": "2026-12-15T23:00:00Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3592588248282332827",
        "title": "Stable Channel Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
        "published": "2026-12-15T21:49:52Z",
        "updated": "2026-12-15T22:39:45Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1471806830592693755",
        "title": "Extended Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01746129279.html",
        "published": "2026-12-15T21:49:57Z",
        "updated": "2026-12-15T22:09:31Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6939647826862663768",
        "title": "Chrome Stable for iOS Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-stable-for-ios-update_01243705994.html",
        "published": "2026-12-15T20:13:32Z",
        "updated": "2026-12-15T20:13:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-5347709737696258440",
        "title": "Chrome Dev for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-android-update_01792384643.html",
        "published": "2026-12-15T11:43:32Z",
        "updated": "2026-12-15T11:43:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-7325290541204347152",
        "title": "Stable Channel Update for ChromeOS / ChromeOS Flex",
+       "link": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_01698210247.html",
        "published": "2026-12-09T21:05:20Z",
        "updated": "2026-12-11T18:57:35Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-3156486502285327912",
        "title": "Chrome Dev for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-desktop-update_01721421230.html",
        "published": "2026-12-11T18:43:32Z",
        "updated": "2026-12-11T18:43:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-1180216168250365106",
        "title": "Chrome Dev for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-dev-for-android-update_01544846799.html",
        "published": "2026-12-11T12:28:32Z",
        "updated": "2026-12-11T12:28:32Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-6554731258189207202",
        "title": "Early Stable Update for Desktop",
+       "link": "https://chromereleases.googleblog.com/2026/12/early-stable-update-for-desktop_01645175185.html",
        "published": "2026-12-09T20:52:29Z",
        "updated": "2026-12-09T20:52:29Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-4654578599710418365",
        "title": "Chrome for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_0928879914.html",
        "published": "2026-12-09T19:56:56Z",
        "updated": "2026-12-09T19:56:56Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8684401034360111623",
        "title": "Chrome Beta for Desktop Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-desktop-update_040269071.html",
        "published": "2026-12-09T19:43:35Z",
        "updated": "2026-12-09T19:43:35Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-2886924484949344143",
        "title": "Chrome Beta for iOS Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-ios-update_01846784104.html",
        "published": "2026-12-09T19:43:33Z",
        "updated": "2026-12-09T19:43:33Z"
       },
       {
        "id": "tag:blogger.com,1999:blog-8982037438137564684.post-8113766432195628229",
        "title": "Chrome Beta for Android Update",
+       "link": "https://chromereleases.googleblog.com/2026/12/chrome-beta-for-android-update_0332227649.html",
        "published": "2026-12-09T19:43:32Z",
        "updated": "2026-12-09T19:43:32Z"
       }
@@ -735,5 +1095,5 @@
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-21T00:51:15.697Z"
+ "run_finished_at": "2026-12-21T01:16:14.335Z"
 }
