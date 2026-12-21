@@ -25,7 +25,7 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.0.5"
+COLLECTOR_VERSION = "1.1.0"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -35,9 +35,23 @@ FEED_PATHS = {
     "feeds.feedburner.com": {"/GoogleChromeReleases"},
     # Blogger pagination for the Chrome Releases blog only (blog ID bound).
     "www.blogger.com": {"/feeds/8982037438137564684/posts/default"},
+    # v1.1.0 batch: official feeds, exact paths only.
+    "news-web.php.net": {"/group.php"},
+    "www.php.net": {"/feed.atom"},
+    "www.bleepingcomputer.com": {"/feed/"},
+    "www.securityweek.com": {"/feed/"},
+    "blog.talosintelligence.com": {"/rss/"},
+    "unit42.paloaltonetworks.com": {"/feed/"},
+    "sec.cloudapps.cisco.com": {"/security/center/psirtrss20/CiscoSecurityAdvisory.xml"},
+    "www.cisa.gov": {"/cybersecurity-advisories/all.xml"},
+    "cert.europa.eu": {"/publications/security-advisories-rss"},
 }
+FEED_PATHS["feeds.feedburner.com"].add("/TheHackersNews")
 FORTINET_HOSTS = {"fortiguard.fortinet.com", "filestore.fortinet.com"}
 CHROME_HOSTS = {"chromereleases.googleblog.com", "feeds.feedburner.com", "www.blogger.com"}
+SINGLE_HOSTS = {"news-web.php.net", "www.php.net", "www.bleepingcomputer.com", "www.securityweek.com",
+                "blog.talosintelligence.com", "unit42.paloaltonetworks.com", "sec.cloudapps.cisco.com",
+                "www.cisa.gov", "cert.europa.eu"}
 
 def allowed_feed_url(url: str, hosts=None) -> bool:
     try:
@@ -55,6 +69,8 @@ def source_hosts(url: str) -> set[str]:
         return FORTINET_HOSTS
     if host in CHROME_HOSTS:
         return CHROME_HOSTS
+    if host in SINGLE_HOSTS:
+        return {host}                      # redirects may stay on the same host and an allowed path only
     return set()
 
 
@@ -318,6 +334,60 @@ def revised_axes(pages: list[dict], axes: list[str]) -> dict:
     return out
 
 
+def split_axes(pages: list[dict], axes: list[str], seq_pattern: str | None = None) -> dict:
+    """Single-page feed whose order may contain local inversions.
+
+    Rows are taken in document order (or by sequence number, newest first, when seq_pattern is
+    given: the numbers must then be unique and consecutive). The proven boundary is the largest
+    prefix whose oldest time is strictly newer than every time after it: the rows after the
+    split are all older, so the feed behaves as newest-first at that boundary. The whole page
+    counts only when its last row is its oldest. oldest_proven is the oldest time inside
+    that prefix."""
+    head = pages[0] if pages else None
+    out = {}
+    for a in axes:
+        res = {"axis": a, "head_retrieved_at": head["retrieved_at"] if head else None, "oldest_proven": None,
+               "rows_in_chain": 0, "pages_in_chain": 0, "blocker": None}
+        out[a] = res
+        if not head or head.get("error") or not head.get("rows"):
+            res["blocker"] = (head.get("error") if head else None) or "no_rows_at_head"
+            continue
+        rows = list(head["rows"])
+        if any(not r.get("id") for r in rows) or len({r["id"] for r in rows}) != len(rows):
+            res["blocker"] = "missing_or_duplicate_row_id"
+            continue
+        if seq_pattern:
+            rx = re.compile(seq_pattern)
+            nums = []
+            for r in rows:
+                m = rx.search(r.get("link") or r["id"])
+                nums.append(int(m.group(1)) if m else None)
+            if any(n is None for n in nums) or len(set(nums)) != len(nums):
+                res["blocker"] = "rows_without_unique_sequence"
+                continue
+            if max(nums) - min(nums) + 1 != len(nums):
+                res["blocker"] = "sequence_gap"
+                continue
+            for r, n in zip(rows, nums):
+                r["seq"] = n
+            rows.sort(key=lambda r: -r["seq"])
+        vals = [r.get(a) for r in rows]
+        if any(v is None for v in vals):
+            res["blocker"] = f"rows_without_{a}_time"
+            continue
+        best = None
+        for m in range(1, len(vals) + 1):
+            if (m == len(vals) and vals[-1] == min(vals)) or (m < len(vals) and min(vals[:m]) > max(vals[m:])):
+                best = m
+        if best is None:
+            res["blocker"] = f"no_clean_split_on_{a}"
+            continue
+        res.update(oldest_proven=min(vals[:best]), rows_in_chain=best, pages_in_chain=1)
+        if best < len(vals):
+            res["rows_after_split"] = len(vals) - best
+    return out
+
+
 def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
     pages, raws, url = [], [], src["url"]
     stopped = "max_pages"
@@ -359,6 +429,8 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
         time.sleep(1)
     if src.get("mode") == "revised_in_description":
         axes = revised_axes(pages, src["axes"])
+    elif src.get("mode") == "single_page_split":
+        axes = split_axes(pages, src["axes"], src.get("seq_pattern"))
     else:
         axes = {a: axis_chain(pages, a) for a in src["axes"]}
     continuation_blocker = pages[-1].get("continuation_blocker") if pages else None
@@ -384,7 +456,16 @@ def main() -> int:
     for src in cfg["sources"]:
         if not src.get("enabled"):
             continue
-        rec, raws = collect_source(src, cfg["lookback_hours"])
+        try:
+            rec, raws = collect_source(src, cfg["lookback_hours"])
+        except Exception as e:                    # one source can never stop the others
+            err = f"collector_error: {type(e).__name__}: {e}"[:300]
+            rec = {"id": src.get("id"), "check": src.get("check"), "route": src.get("route"),
+                   "scope_note": src.get("scope_note"), "pages": [], "stopped_reason": "collector_error",
+                   "axes": {a: {"axis": a, "head_retrieved_at": None, "oldest_proven": None, "rows_in_chain": 0,
+                                "pages_in_chain": 0, "blocker": err} for a in src.get("axes", [])},
+                   "declared_end": False}
+            raws = []
         for sha, body in raws:
             f = raw_dir / f"{sha}.xml"
             if not f.exists():
