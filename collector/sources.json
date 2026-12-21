@@ -164,12 +164,13 @@
    "check": "cert_eu",
    "route": "https://cert.europa.eu/publications/security-advisories-rss",
    "url": "https://cert.europa.eu/publications/security-advisories-rss",
-   "scope_note": "CERT-EU security advisories RSS (pubDate in CET/CEST): publication axis only. Evidence only; revisions not proven.",
+   "scope_note": "CERT-EU security advisories RSS: the 10 most recently published or revised advisories; pubDate (CET/CEST) is the time of the latest version, so a revision moves an advisory to the top (verified 21 Dec 2026 against each advisory's History). Proves both axes.",
    "axes": [
-    "published"
+    "published",
+    "revised"
    ],
    "max_pages": 1,
-   "mode": "single_page_split",
+   "mode": "latest_change_rss",
    "enabled": true
   },
   {
@@ -239,6 +240,63 @@
    ],
    "max_pages": 1,
    "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "ncsc_uk_sitemap",
+   "check": "ncsc_uk",
+   "route": "https://www.ncsc.gov.uk/sitemap.xml",
+   "url": "https://www.ncsc.gov.uk/sitemap.xml",
+   "scope_note": "NCSC (UK) official sitemap: index plus every listed page; complete list of site pages with lastmod (Drupal last-changed time, UTC offset). Rows in scope: /news/ (NCSC alerts and news). Head is the sitemap generation time (Last-Modified of each page).",
+   "axes": [
+    "published",
+    "revised"
+   ],
+   "max_pages": 10,
+   "mode": "sitemap_lastmod",
+   "path_prefix": "/news/",
+   "enabled": true
+  },
+  {
+   "id": "cisa_csaf_ot_index",
+   "check": "cisa_non_kev",
+   "route": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
+   "url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
+   "scope_note": "CISA official CSAF repository, OT (ICS and ICS medical advisories) change index: path and current_release_date, newest first. Stamps can precede the commit by about 11 hours; 24-hour slack. Evidence only.",
+   "axes": [
+    "revised",
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "csv_change_index",
+   "time_slack_hours": 24,
+   "link_base": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/",
+   "enabled": true
+  },
+  {
+   "id": "acsc_alerts_probe",
+   "check": "acsc",
+   "route": "https://www.cyber.gov.au/rss/alerts",
+   "url": "https://www.cyber.gov.au/rss/alerts",
+   "scope_note": "ASD's ACSC RSS route candidate (probe only: raw bytes kept for a format review, never credited).",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "probe",
+   "enabled": true
+  },
+  {
+   "id": "acsc_advisories_probe",
+   "check": "acsc",
+   "route": "https://www.cyber.gov.au/rss/advisories",
+   "url": "https://www.cyber.gov.au/rss/advisories",
+   "scope_note": "ASD's ACSC RSS route candidate (probe only: raw bytes kept for a format review, never credited).",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "probe",
    "enabled": true
   }
  ]
