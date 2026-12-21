@@ -25,7 +25,7 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.2.0"
+COLLECTOR_VERSION = "1.3.0"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -45,13 +45,17 @@ FEED_PATHS = {
     "sec.cloudapps.cisco.com": {"/security/center/psirtrss20/CiscoSecurityAdvisory.xml"},
     "www.cisa.gov": {"/cybersecurity-advisories/all.xml"},
     "cert.europa.eu": {"/publications/security-advisories-rss"},
+    # v1.3.0: Unit 42 WordPress REST API, and probe-only routes (raw bytes kept, never credited).
+    "msrc.microsoft.com": {"/csaf/advisories/changes.csv", "/csaf/vex/changes.csv"},
+    "cloudblog.withgoogle.com": {"/topics/threat-intelligence/rss/"},
 }
+FEED_PATHS["unit42.paloaltonetworks.com"].add("/wp-json/wp/v2/posts")
 FEED_PATHS["feeds.feedburner.com"].add("/TheHackersNews")
 FORTINET_HOSTS = {"fortiguard.fortinet.com", "filestore.fortinet.com"}
 CHROME_HOSTS = {"chromereleases.googleblog.com", "feeds.feedburner.com", "www.blogger.com"}
 SINGLE_HOSTS = {"news-web.php.net", "www.php.net", "www.bleepingcomputer.com", "www.securityweek.com",
                 "blog.talosintelligence.com", "unit42.paloaltonetworks.com", "sec.cloudapps.cisco.com",
-                "www.cisa.gov", "cert.europa.eu"}
+                "www.cisa.gov", "cert.europa.eu", "msrc.microsoft.com", "cloudblog.withgoogle.com"}
 
 def allowed_feed_url(url: str, hosts=None) -> bool:
     try:
@@ -450,6 +454,82 @@ def split_axes(pages: list[dict], axes: list[str], seq_pattern: str | None = Non
     return out
 
 
+def parse_wp_rest(body: bytes) -> dict:
+    """WordPress REST /wp/v2/posts list: date_gmt and modified_gmt are UTC without a zone suffix."""
+    data = json.loads(body)
+    if not isinstance(data, list):
+        raise ValueError("not a WordPress post list")
+    rows = []
+    for p in data:
+        if not isinstance(p, dict):
+            raise ValueError("not a WordPress post object")
+        def utc(v):
+            d = parse_naive(v) if isinstance(v, str) else None
+            return iso(d.replace(tzinfo=dt.timezone.utc)) if d else None
+        rows.append({"id": str(p.get("id") or ""), "link": (p.get("link") or "")[:300] or None,
+                     "title": ((p.get("title") or {}).get("rendered") or "")[:200] if isinstance(p.get("title"), dict) else "",
+                     "published": utc(p.get("date_gmt")), "updated": utc(p.get("modified_gmt"))})
+    return {"kind": "wp_rest", "rows": rows, "next": None}
+
+
+def csv_index_excerpt(body: bytes, retrieved_at: str, lookback_hours: int, min_rows: int = 200, max_rows: int = 3000):
+    """MSRC CSAF changes.csv: one line per document, "path","last change time UTC", newest first.
+    Keep an exact prefix of the file: every line newer than retrieved_at - lookback, at least
+    min_rows lines, plus one older line; never more than max_rows lines. Returns (excerpt, rows)."""
+    text = body.decode("utf-8-sig")
+    boundary = iso(parse_time(retrieved_at) - dt.timedelta(hours=lookback_hours))
+    lines = text.splitlines(keepends=True)
+    rows, cut = [], 0
+    for line in lines[:max_rows]:
+        parts = [p.strip().strip('"') for p in line.rstrip("\r\n").split(",")]
+        if len(parts) != 2:
+            raise ValueError("change index line is not two fields")
+        t = parse_time(parts[1])
+        rows.append({"id": parts[0], "link": f"https://msrc.microsoft.com/csaf/{parts[0]}" if parts[0] else None,
+                     "time_utc": iso(t) if t else None})
+        cut += 1
+        if len(rows) >= min_rows and rows[-1]["time_utc"] and rows[-1]["time_utc"] < boundary:
+            break
+    prefix = "".join(lines[:cut])
+    bom = b"\xef\xbb\xbf" if body.startswith(b"\xef\xbb\xbf") else b""
+    excerpt = bom + prefix.encode("utf-8")
+    if not body.startswith(excerpt):
+        raise ValueError("excerpt is not an exact prefix")
+    return excerpt, rows
+
+
+def slack_time_axes(pages: list[dict], axes: list[str], slack_hours: float) -> dict:
+    """Single-page list ordered by a last-change time stamped with up to slack_hours of rounding
+    (MSRC advisories use the start of the release day). Every change at a UTC time later than
+    oldest stamp + slack is listed. Each row's latest bound is its stamp + slack."""
+    head = pages[0] if pages else None
+    blocker, rows = None, []
+    if not head or head.get("error") or not head.get("rows"):
+        blocker = (head.get("error") if head else None) or "no_rows_at_head"
+    else:
+        rows = head["rows"]
+        ts = [r.get("time_utc") for r in rows]
+        if any(not r.get("id") for r in rows) or len({r["id"] for r in rows}) != len(rows):
+            blocker = "missing_or_duplicate_row_id"
+        elif any(t is None for t in ts):
+            blocker = "rows_without_time"
+        elif any(a < b for a, b in zip(ts, ts[1:])):
+            blocker = "not_ordered_by_time"
+    slack = dt.timedelta(hours=slack_hours)
+    for r in rows:
+        if r.get("time_utc"):
+            r["revised_latest_utc"] = r["published_latest_utc"] = iso(parse_time(r["time_utc"]) + slack)
+    out = {}
+    for a in axes:
+        res = {"axis": a, "head_retrieved_at": head["retrieved_at"] if head else None, "oldest_proven": None,
+               "rows_in_chain": 0, "pages_in_chain": 0, "blocker": blocker, "slack_hours": slack_hours}
+        if not blocker:
+            res.update(oldest_proven=iso(parse_time(min(r["time_utc"] for r in rows)) + slack),
+                       rows_in_chain=len(rows), pages_in_chain=1)
+        out[a] = res
+    return out
+
+
 def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
     pages, raws, url = [], [], src["url"]
     stopped = "max_pages"
@@ -457,15 +537,31 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
     for _ in range(src.get("max_pages", 1)):
         ev = fetch(url)
         body = ev.pop("_body")
-        if body and ev.get("status") == 200:
+        if body and ev.get("status") == 200 and src.get("mode") == "csv_change_index":
             try:
-                parsed = parse_feed(body)
+                excerpt, rows = csv_index_excerpt(body, ev["retrieved_at"], lookback_hours)
+                ev.update(full_bytes=ev["bytes"], full_sha256=ev["sha256"], bytes=len(excerpt),
+                          sha256=hashlib.sha256(excerpt).hexdigest(), excerpt="exact prefix of the response",
+                          kind="csv_change_index", next=None, rows=rows,
+                          first_id=rows[0]["id"] if rows else None, last_id=rows[-1]["id"] if rows else None)
+                raws.append((ev["sha256"], excerpt))
+            except (ValueError, UnicodeDecodeError, TypeError) as e:
+                ev["error"] = f"parse: {e}"[:300]
+        elif body and ev.get("status") == 200 and src.get("mode") == "probe":
+            ev.update(kind="probe", next=None, rows=[])
+            if len(body) <= RAW_KEEP_MAX:
+                raws.append((ev["sha256"], body))
+            else:
+                ev["raw_not_kept"] = "larger than 2 MB"
+        elif body and ev.get("status") == 200:
+            try:
+                parsed = parse_wp_rest(body) if src.get("mode") == "wp_rest_split" else parse_feed(body)
                 ev.update(kind=parsed["kind"], next=parsed["next"], rows=parsed["rows"])
                 ev["first_id"] = parsed["rows"][0]["id"] if parsed["rows"] else None
                 ev["last_id"] = parsed["rows"][-1]["id"] if parsed["rows"] else None
                 if len(body) <= RAW_KEEP_MAX:
                     raws.append((ev["sha256"], body))
-            except (ET.ParseError, ValueError) as e:
+            except (ET.ParseError, ValueError, TypeError) as e:
                 ev["error"] = f"parse: {e}"[:300]
         elif not ev.get("error"):
             ev["error"] = f"HTTP {ev.get('status')}"
@@ -493,7 +589,14 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
         axes = revised_axes(pages, src["axes"])
     elif src.get("mode") == "naive_time_revised":
         axes = naive_time_axes(pages, src["axes"])
-    elif src.get("mode") == "single_page_split":
+    elif src.get("mode") == "csv_change_index":
+        axes = slack_time_axes(pages, src["axes"], src.get("time_slack_hours", 0))
+    elif src.get("mode") == "probe":
+        axes = {a: {"axis": a, "head_retrieved_at": pages[0]["retrieved_at"] if pages else None, "oldest_proven": None,
+                    "rows_in_chain": 0, "pages_in_chain": 0,
+                    "blocker": (pages[0].get("error") if pages and pages[0].get("error") else "probe_only")}
+                for a in src["axes"]}
+    elif src.get("mode") in ("single_page_split", "wp_rest_split"):
         axes = split_axes(pages, src["axes"], src.get("seq_pattern"))
     else:
         axes = {a: axis_chain(pages, a) for a in src["axes"]}
