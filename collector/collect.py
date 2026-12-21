@@ -25,7 +25,8 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.3.0"
+SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+COLLECTOR_VERSION = "1.4.0"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -50,12 +51,18 @@ FEED_PATHS = {
     "cloudblog.withgoogle.com": {"/topics/threat-intelligence/rss/"},
 }
 FEED_PATHS["unit42.paloaltonetworks.com"].add("/wp-json/wp/v2/posts")
+# v1.4.0: NCSC sitemap (index and its pages, same path with ?page=N), CISA CSAF OT change index
+# (exact file on raw.githubusercontent.com), and probe-only ACSC RSS routes.
+FEED_PATHS["www.ncsc.gov.uk"] = {"/sitemap.xml"}
+FEED_PATHS["raw.githubusercontent.com"] = {"/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv"}
+FEED_PATHS["www.cyber.gov.au"] = {"/rss/alerts", "/rss/advisories"}
 FEED_PATHS["feeds.feedburner.com"].add("/TheHackersNews")
 FORTINET_HOSTS = {"fortiguard.fortinet.com", "filestore.fortinet.com"}
 CHROME_HOSTS = {"chromereleases.googleblog.com", "feeds.feedburner.com", "www.blogger.com"}
 SINGLE_HOSTS = {"news-web.php.net", "www.php.net", "www.bleepingcomputer.com", "www.securityweek.com",
                 "blog.talosintelligence.com", "unit42.paloaltonetworks.com", "sec.cloudapps.cisco.com",
-                "www.cisa.gov", "cert.europa.eu", "msrc.microsoft.com", "cloudblog.withgoogle.com"}
+                "www.cisa.gov", "cert.europa.eu", "msrc.microsoft.com", "cloudblog.withgoogle.com",
+                "www.ncsc.gov.uk", "raw.githubusercontent.com", "www.cyber.gov.au"}
 
 def allowed_feed_url(url: str, hosts=None) -> bool:
     try:
@@ -472,7 +479,8 @@ def parse_wp_rest(body: bytes) -> dict:
     return {"kind": "wp_rest", "rows": rows, "next": None}
 
 
-def csv_index_excerpt(body: bytes, retrieved_at: str, lookback_hours: int, min_rows: int = 200, max_rows: int = 3000):
+def csv_index_excerpt(body: bytes, retrieved_at: str, lookback_hours: int, min_rows: int = 200, max_rows: int = 3000,
+                      link_base: str = "https://msrc.microsoft.com/csaf/"):
     """MSRC CSAF changes.csv: one line per document, "path","last change time UTC", newest first.
     Keep an exact prefix of the file: every line newer than retrieved_at - lookback, at least
     min_rows lines, plus one older line; never more than max_rows lines. Returns (excerpt, rows)."""
@@ -485,7 +493,7 @@ def csv_index_excerpt(body: bytes, retrieved_at: str, lookback_hours: int, min_r
         if len(parts) != 2:
             raise ValueError("change index line is not two fields")
         t = parse_time(parts[1])
-        rows.append({"id": parts[0], "link": f"https://msrc.microsoft.com/csaf/{parts[0]}" if parts[0] else None,
+        rows.append({"id": parts[0], "link": f"{link_base}{parts[0]}" if parts[0] else None,
                      "time_utc": iso(t) if t else None})
         cut += 1
         if len(rows) >= min_rows and rows[-1]["time_utc"] and rows[-1]["time_utc"] < boundary:
@@ -530,7 +538,157 @@ def slack_time_axes(pages: list[dict], axes: list[str], slack_hours: float) -> d
     return out
 
 
+def latest_change_axes(pages: list[dict], axes: list[str]) -> dict:
+    """Single-page RSS whose pubDate (with a zone) is the time of the latest version (CERT-EU).
+
+    The feed lists the most recently published or revised advisories first and is cut at a
+    fixed count; a revision moves an advisory back to the top with the revision time. Every
+    publication or revision later than the oldest listed time t is present (ties at t may be
+    cut). Both axes are proven from t to the head retrieval time. Checked on every run: a
+    zoned time on every row, unique IDs, newest-first order."""
+    head = pages[0] if pages else None
+    blocker, rows = None, []
+    if not head or head.get("error") or not head.get("rows"):
+        blocker = (head.get("error") if head else None) or "no_rows_at_head"
+    elif len(pages) != 1:
+        blocker = "multi_page_not_supported"
+    else:
+        rows = head["rows"]
+        times = [r.get("published") for r in rows]
+        if any(not r.get("id") for r in rows) or len({r["id"] for r in rows}) != len(rows):
+            blocker = "missing_or_duplicate_row_id"
+        elif any(t is None for t in times):
+            blocker = "rows_without_time"
+        elif any(a < b for a, b in zip(times, times[1:])):
+            blocker = "not_ordered_by_time"
+    for r in rows:
+        if r.get("published"):
+            r["revised_latest_utc"] = r["published_latest_utc"] = r["published"]
+    out = {}
+    for a in axes:
+        res = {"axis": a, "head_retrieved_at": head["retrieved_at"] if head else None, "oldest_proven": None,
+               "rows_in_chain": 0, "pages_in_chain": 0, "blocker": blocker, "precision": "time_latest_version"}
+        if not blocker:
+            res.update(oldest_proven=min(r["published"] for r in rows), rows_in_chain=len(rows), pages_in_chain=1)
+        out[a] = res
+    return out
+
+
+def parse_sitemap(body: bytes) -> dict:
+    upper = body.upper()
+    if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper or b"\x00" in body:
+        raise ValueError("document type declarations are refused")
+    root = ET.fromstring(body)
+    if root.tag == SITEMAP + "sitemapindex":
+        return {"kind": "sitemapindex", "rows": [],
+                "children": [(s.findtext(SITEMAP + "loc") or "").strip() for s in root.findall(SITEMAP + "sitemap")]}
+    if root.tag == SITEMAP + "urlset":
+        rows = []
+        for u in root.findall(SITEMAP + "url"):
+            loc = (u.findtext(SITEMAP + "loc") or "").strip()
+            rows.append({"id": loc, "link": loc[:300] or None, "lastmod": iso(parse_time(u.findtext(SITEMAP + "lastmod")))})
+        return {"kind": "urlset", "rows": rows, "children": []}
+    raise ValueError(f"not a sitemap document: {root.tag[:80]}")
+
+
+def http_time(text: str | None) -> dt.datetime | None:
+    try:
+        d = email.utils.parsedate_to_datetime(text) if text else None
+    except (TypeError, ValueError):
+        return None
+    return d if d is not None and d.tzinfo is not None else None
+
+
+def collect_sitemap(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    """A complete sitemap with a lastmod time per page (NCSC, Drupal simple_sitemap).
+
+    The index and every page it lists are read. The listing is complete, so every page in
+    scope (path_prefix) that was published or changed after time T, up to the time the sitemap
+    was generated, has lastmod > T: both axes are proven over [head - lookback_hours, head].
+    head is the earliest of the first retrieval time and every page's Last-Modified header (the
+    generation time), so a change made after generation is never counted as covered.
+    Checked on every run: every page read and parsed, a generation time on every page, a zoned
+    lastmod on every row in scope, unique row IDs. Only rows in scope are kept in the receipt."""
+    pages, raws, blocker = [], [], None
+    prefix, host = src["path_prefix"], urlsplit(src["url"]).hostname
+    targets, first = [src["url"]], True
+    while targets:
+        url = targets.pop(0)
+        if not first:
+            time.sleep(1)
+        ev = fetch(url)
+        body = ev.pop("_body")
+        if body and ev.get("status") == 200:
+            try:
+                parsed = parse_sitemap(body)
+                if first and parsed["kind"] != "sitemapindex":
+                    raise ValueError("the route must be a sitemap index")
+                if not first and parsed["kind"] != "urlset":
+                    raise ValueError("a listed sitemap page is not a urlset")
+                in_scope = [r for r in parsed["rows"]
+                            if urlsplit(r["id"]).hostname == host and urlsplit(r["id"]).path.startswith(prefix)]
+                ev.update(kind=parsed["kind"], next=None, rows=in_scope, rows_total=len(parsed["rows"]))
+                if len(body) <= RAW_KEEP_MAX:
+                    raws.append((ev["sha256"], body))
+                else:
+                    ev["raw_not_kept"] = "larger than 2 MB"
+                if first:
+                    children = parsed["children"]
+                    if not children:
+                        blocker = "empty_sitemap_index"
+                    elif len(children) > src.get("max_pages", 10):
+                        blocker = "too_many_sitemap_pages"
+                    elif any(not allowed_feed_url(c, {host}) for c in children):
+                        blocker = "continuation_leaves_authorized_feed_scope"
+                    else:
+                        targets = list(children)
+            except (ET.ParseError, ValueError, TypeError) as e:
+                ev["error"] = f"parse: {e}"[:300]
+        elif not ev.get("error"):
+            ev["error"] = f"HTTP {ev.get('status')}"
+        pages.append(ev)
+        first = False
+        if ev.get("error") or blocker:
+            break
+    rows = [r for p in pages for r in p.get("rows", [])]
+    gen = [http_time(p.get("last_modified")) for p in pages]
+    head = None
+    if not blocker:
+        if any(p.get("error") for p in pages):
+            blocker = f"page_error: {next(p['error'] for p in pages if p.get('error'))}"
+        elif len(pages) < 2:
+            blocker = "no_sitemap_pages"
+        elif any(g is None for g in gen):
+            blocker = "no_generation_time"
+        elif not rows:
+            blocker = "no_rows_in_scope"
+        elif any(r.get("lastmod") is None for r in rows):
+            blocker = "rows_without_lastmod"
+        elif len({r["id"] for r in rows}) != len(rows):
+            blocker = "duplicate_row_id"
+        else:
+            head = min([parse_time(pages[0]["retrieved_at"])] + gen)
+    for r in rows:
+        if r.get("lastmod"):
+            r["revised_latest_utc"] = r["published_latest_utc"] = r["lastmod"]
+    axes = {}
+    for a in src["axes"]:
+        res = {"axis": a, "head_retrieved_at": iso(head) if head else (pages[0]["retrieved_at"] if pages else None),
+               "oldest_proven": None, "rows_in_chain": 0, "pages_in_chain": 0, "blocker": blocker,
+               "precision": "complete_listing", "retrieved_at": pages[0]["retrieved_at"] if pages else None,
+               "generated_at": iso(min(gen)) if gen and all(g is not None for g in gen) else None}
+        if not blocker:
+            res.update(oldest_proven=iso(head - dt.timedelta(hours=lookback_hours)), rows_in_chain=len(rows),
+                       pages_in_chain=len(pages))
+        axes[a] = res
+    return {"id": src["id"], "check": src["check"], "route": src["route"], "scope_note": src["scope_note"],
+            "axes": axes, "pages": pages, "stopped_reason": "sitemap_read" if not blocker else "sitemap_blocked",
+            "declared_end": not blocker}, raws
+
+
 def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    if src.get("mode") == "sitemap_lastmod":
+        return collect_sitemap(src, lookback_hours)
     pages, raws, url = [], [], src["url"]
     stopped = "max_pages"
     boundary = None
@@ -539,7 +697,8 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
         body = ev.pop("_body")
         if body and ev.get("status") == 200 and src.get("mode") == "csv_change_index":
             try:
-                excerpt, rows = csv_index_excerpt(body, ev["retrieved_at"], lookback_hours)
+                excerpt, rows = csv_index_excerpt(body, ev["retrieved_at"], lookback_hours,
+                                                  link_base=src.get("link_base", "https://msrc.microsoft.com/csaf/"))
                 ev.update(full_bytes=ev["bytes"], full_sha256=ev["sha256"], bytes=len(excerpt),
                           sha256=hashlib.sha256(excerpt).hexdigest(), excerpt="exact prefix of the response",
                           kind="csv_change_index", next=None, rows=rows,
@@ -589,6 +748,8 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
         axes = revised_axes(pages, src["axes"])
     elif src.get("mode") == "naive_time_revised":
         axes = naive_time_axes(pages, src["axes"])
+    elif src.get("mode") == "latest_change_rss":
+        axes = latest_change_axes(pages, src["axes"])
     elif src.get("mode") == "csv_change_index":
         axes = slack_time_axes(pages, src["axes"], src.get("time_slack_hours", 0))
     elif src.get("mode") == "probe":
