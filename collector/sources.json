@@ -38,6 +38,138 @@
    ],
    "max_pages": 6,
    "enabled": true
+  },
+  {
+   "id": "php_announce_rss",
+   "check": "php_announce",
+   "route": "https://news-web.php.net/group.php?group=php.announce&format=rss",
+   "url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
+   "scope_note": "Official php.announce list RSS: the 20 most recent messages; sequence numbers from the message links must be consecutive. Messages are immutable.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true,
+   "seq_pattern": "/php\\.announce/(\\d+)$"
+  },
+  {
+   "id": "php_net_atom",
+   "check": "php_web_security",
+   "route": "https://www.php.net/feed.atom",
+   "url": "https://www.php.net/feed.atom",
+   "scope_note": "Official php.net news Atom feed (published and updated per entry).",
+   "axes": [
+    "published",
+    "updated"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "bleepingcomputer_rss",
+   "check": "bleepingcomputer",
+   "route": "https://www.bleepingcomputer.com/feed/",
+   "url": "https://www.bleepingcomputer.com/feed/",
+   "scope_note": "BleepingComputer RSS: pubDate only, no revision field.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "securityweek_rss",
+   "check": "securityweek",
+   "route": "https://www.securityweek.com/feed/",
+   "url": "https://www.securityweek.com/feed/",
+   "scope_note": "SecurityWeek RSS: pubDate only, no revision field.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "the_hacker_news_rss",
+   "check": "the_hacker_news",
+   "route": "https://feeds.feedburner.com/TheHackersNews",
+   "url": "https://feeds.feedburner.com/TheHackersNews",
+   "scope_note": "The Hacker News RSS (FeedBurner): pubDate only, no revision field.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "talos_rss",
+   "check": "talos",
+   "route": "https://blog.talosintelligence.com/rss/",
+   "url": "https://blog.talosintelligence.com/rss/",
+   "scope_note": "Cisco Talos blog RSS: pubDate only, no revision field.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "unit42_rss",
+   "check": "unit42",
+   "route": "https://unit42.paloaltonetworks.com/feed/",
+   "url": "https://unit42.paloaltonetworks.com/feed/",
+   "scope_note": "Unit 42 RSS: publication axis only. Evidence only; revisions not proven.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "cisco_psirt_rss",
+   "check": "cisco_psirt",
+   "route": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
+   "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
+   "scope_note": "Cisco PSIRT RSS: publication axis only. Evidence only; revisions not proven.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "cisa_advisories_rss",
+   "check": "cisa_non_kev",
+   "route": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+   "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+   "scope_note": "CISA advisories RSS: publication axis only. Evidence only; revisions not proven.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
+  },
+  {
+   "id": "cert_eu_rss",
+   "check": "cert_eu",
+   "route": "https://cert.europa.eu/publications/security-advisories-rss",
+   "url": "https://cert.europa.eu/publications/security-advisories-rss",
+   "scope_note": "CERT-EU security advisories RSS: publication axis only. Evidence only; revisions not proven.",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "single_page_split",
+   "enabled": true
   }
  ]
 }
