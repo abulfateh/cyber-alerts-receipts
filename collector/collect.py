@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import time
 import urllib.error
 import urllib.request
@@ -24,7 +25,7 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.0.4"
+COLLECTOR_VERSION = "1.0.5"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -170,6 +171,21 @@ def fetch(url: str) -> dict:
 
 
 # ---------------- parse ----------------
+REVISED = re.compile(r"Revised on (\d{4}-\d{2}-\d{2})\b")
+
+
+def latest_bound(day: str | None) -> str | None:
+    """A date without a time zone happened, in UTC, no later than the next day at 12:00
+    (the most western zone, UTC-12, starts the next day 12 hours after UTC midnight)."""
+    if not day:
+        return None
+    try:
+        d = dt.datetime.fromisoformat(day).replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return None
+    return iso(d + dt.timedelta(days=1, hours=12))
+
+
 def parse_feed(body: bytes) -> dict:
     upper = body.upper()
     if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper or b"\x00" in body:
@@ -181,8 +197,10 @@ def parse_feed(body: bytes) -> dict:
             if link.get("rel") == "next":
                 nxt = link.get("href")
         for e in root.findall(ATOM + "entry"):
+            alt = next((l.get("href") for l in e.findall(ATOM + "link") if l.get("rel") == "alternate"), None)
             rows.append({"id": (e.findtext(ATOM + "id") or "").strip(),
                          "title": (e.findtext(ATOM + "title") or "").strip()[:200],
+                         "link": (alt or "")[:300] or None,
                          "published": iso(parse_time(e.findtext(ATOM + "published"))),
                          "updated": iso(parse_time(e.findtext(ATOM + "updated")))})
         kind = "atom"
@@ -190,8 +208,17 @@ def parse_feed(body: bytes) -> dict:
         ch = root.find("channel")
         for it in (ch.findall("item") if ch is not None else []):
             ident = (it.findtext("guid") or it.findtext("link") or "").strip()
-            rows.append({"id": ident, "title": (it.findtext("title") or "").strip()[:200],
-                         "published": iso(parse_time(it.findtext("pubDate"))), "updated": None})
+            pub = parse_time(it.findtext("pubDate"))
+            revised = REVISED.findall(it.findtext("description") or "")
+            row = {"id": ident, "title": (it.findtext("title") or "").strip()[:200],
+                   "link": ((it.findtext("link") or "").strip()[:300] or None),
+                   "published": iso(pub), "updated": None,
+                   "published_local_date": pub.date().isoformat() if pub else None,
+                   "revised_count": len(revised),
+                   "revised_date": revised[0] if len(revised) == 1 else None}
+            row["revised_latest_utc"] = latest_bound(row["revised_date"])
+            row["published_latest_utc"] = latest_bound(row["published_local_date"])
+            rows.append(row)
         kind = "rss"
     else:
         raise ValueError(f"not an RSS or Atom document: {root.tag[:80]}")
@@ -250,6 +277,47 @@ def axis_chain(pages: list[dict], axis: str) -> dict:
     return res
 
 
+def revised_axes(pages: list[dict], axes: list[str]) -> dict:
+    """Single-page RSS ordered by a date-only "Revised on" stamp (FortiGuard PSIRT).
+
+    The feed lists the most recently revised advisories first and is cut at a fixed count.
+    A first publication carries a revised date equal to its publication date, so every
+    advisory published or revised on a day later than the oldest revised day D in the page
+    is present. Days at D may be cut off. With an unknown time zone, that proves both axes
+    from latest_bound(D) up to the head retrieval time. Rules checked on every run: one
+    revised date per row, revised >= published date, non-increasing revised dates, unique IDs."""
+    head = pages[0] if pages else None
+    blocker, rows = None, []
+    if not head or head.get("error") or not head.get("rows"):
+        blocker = (head.get("error") if head else None) or "no_rows_at_head"
+    elif len(pages) != 1:
+        blocker = "multi_page_not_supported"
+    else:
+        rows = head["rows"]
+        dates = [r.get("revised_date") for r in rows]
+        if any(not r.get("id") for r in rows):
+            blocker = "empty_page_or_missing_row_id"
+        elif len({r["id"] for r in rows}) != len(rows):
+            blocker = "duplicate_row_id"
+        elif any(r.get("revised_count") != 1 for r in rows):
+            blocker = "rows_without_single_revised_date"
+        elif any(not r.get("published_local_date") for r in rows):
+            blocker = "rows_without_published_time"
+        elif any(r["revised_date"] < r["published_local_date"] for r in rows):
+            blocker = "revised_before_published"
+        elif any(a < b for a, b in zip(dates, dates[1:])):
+            blocker = "not_ordered_by_revised"
+    out = {}
+    for a in axes:
+        res = {"axis": a, "head_retrieved_at": head["retrieved_at"] if head else None, "oldest_proven": None,
+               "rows_in_chain": 0, "pages_in_chain": 0, "blocker": blocker, "precision": "date"}
+        if not blocker:
+            res.update(oldest_proven=latest_bound(min(r["revised_date"] for r in rows)),
+                       rows_in_chain=len(rows), pages_in_chain=1)
+        out[a] = res
+    return out
+
+
 def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
     pages, raws, url = [], [], src["url"]
     stopped = "max_pages"
@@ -289,7 +357,10 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
             stopped = "continuation_not_authorized"
             break
         time.sleep(1)
-    axes = {a: axis_chain(pages, a) for a in src["axes"]}
+    if src.get("mode") == "revised_in_description":
+        axes = revised_axes(pages, src["axes"])
+    else:
+        axes = {a: axis_chain(pages, a) for a in src["axes"]}
     continuation_blocker = pages[-1].get("continuation_blocker") if pages else None
     if continuation_blocker:
         for result in axes.values():
