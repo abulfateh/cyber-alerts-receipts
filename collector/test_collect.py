@@ -222,3 +222,76 @@ class Fortinet(unittest.TestCase):
     def test_atom_link(self):
         b = b'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><id>i</id><title>t</title><link rel="alternate" href="https://chromereleases.googleblog.com/2026/12/x.html"/><published>2026-12-18T20:33:17Z</published><updated>2026-12-18T20:38:37Z</updated></entry></feed>'
         self.assertEqual(C.parse_feed(b)["rows"][0]["link"], "https://chromereleases.googleblog.com/2026/12/x.html")
+
+
+class Split(unittest.TestCase):
+    def pg(self, rows):
+        return [{"retrieved_at": "2026-12-21T06:00:00.000Z", "rows": rows}]
+
+    def r(self, i, pub, link=None):
+        return {"id": i, "published": pub, "updated": pub, "link": link}
+
+    def test_sorted_feed_covers_all(self):
+        a = C.split_axes(self.pg([self.r("a", "2026-12-21T05:00:00Z"), self.r("b", "2026-12-20T05:00:00Z")]), ["published"])
+        self.assertEqual((a["published"]["oldest_proven"], a["published"]["blocker"], a["published"]["rows_in_chain"]),
+                         ("2026-12-20T05:00:00Z", None, 2))
+
+    def test_local_inversion_cuts_at_last_clean_split(self):
+        rows = [self.r("a", "2026-12-21T05:00:00Z"), self.r("b", "2026-12-20T05:00:00Z"),
+                self.r("c", "2026-10-21T00:35:26Z"), self.r("d", "2026-10-21T15:41:41Z"), self.r("e", "2026-06-01T00:00:00Z")]
+        a = C.split_axes(self.pg(rows), ["published"])["published"]
+        self.assertEqual((a["oldest_proven"], a["rows_in_chain"], a.get("rows_after_split")), ("2026-06-01T00:00:00Z", 5, None))
+        rows2 = rows[:4]                                   # inversion at the very end: cannot include c or d
+        a2 = C.split_axes(self.pg(rows2), ["published"])["published"]
+        self.assertEqual((a2["oldest_proven"], a2["rows_in_chain"]), ("2026-12-20T05:00:00Z", 2))
+
+    def test_head_inversion_still_bounded(self):
+        rows = [self.r("a", "2026-12-20T05:00:00Z"), self.r("b", "2026-12-21T05:00:00Z"), self.r("c", "2026-12-19T05:00:00Z")]
+        a = C.split_axes(self.pg(rows), ["published"])["published"]
+        self.assertEqual((a["oldest_proven"], a["rows_in_chain"]), ("2026-12-19T05:00:00Z", 3))
+
+    def test_sequence_mode_ascending_feed(self):
+        rows = [self.r(f"https://news-web.php.net/php.announce/{n}", f"2026-12-{n-500:02d}T00:00:00Z",
+                       f"https://news-web.php.net/php.announce/{n}") for n in (502, 503, 504)]
+        a = C.split_axes(self.pg(rows), ["published"], r"/php\.announce/(\d+)$")["published"]
+        self.assertEqual((a["oldest_proven"], a["blocker"]), ("2026-12-02T00:00:00Z", None))
+        gap = [rows[0], rows[2]]
+        self.assertEqual(C.split_axes(self.pg(gap), ["published"], r"/php\.announce/(\d+)$")["published"]["blocker"], "sequence_gap")
+
+    def test_no_clean_split(self):
+        rows = [self.r("a", "2026-12-20T05:00:00Z"), self.r("b", "2026-12-21T05:00:00Z")]
+        self.assertEqual(C.split_axes(self.pg(rows), ["published"])["published"]["blocker"], "no_clean_split_on_published")
+
+    def test_missing_time_and_duplicates(self):
+        self.assertEqual(C.split_axes(self.pg([self.r("a", None)]), ["published"])["published"]["blocker"], "rows_without_published_time")
+        self.assertEqual(C.split_axes(self.pg([self.r("a", "x"), self.r("a", "y")]), ["published"])["published"]["blocker"],
+                         "missing_or_duplicate_row_id")
+
+    def test_new_hosts_are_exact(self):
+        for ok in ["https://news-web.php.net/group.php?group=php.announce&format=rss", "https://www.php.net/feed.atom",
+                   "https://feeds.feedburner.com/TheHackersNews", "https://www.cisa.gov/cybersecurity-advisories/all.xml"]:
+            self.assertTrue(C.allowed_feed_url(ok), ok)
+        for bad in ["https://www.php.net/other", "https://www.cisa.gov/", "http://www.php.net/feed.atom"]:
+            self.assertFalse(C.allowed_feed_url(bad), bad)
+        self.assertEqual(C.source_hosts("https://www.php.net/feed.atom"), {"www.php.net"})
+
+    def test_one_failing_source_does_not_stop_the_run(self):
+        import tempfile, json as js, pathlib as pl
+        old_root, old_collect = C.ROOT, C.collect_source
+        try:
+            C.ROOT = pl.Path(tempfile.mkdtemp())
+            (C.ROOT / "collector").mkdir()
+            (C.ROOT / "collector" / "sources.json").write_text(js.dumps({"lookback_hours": 48, "sources": [
+                {"id": "bad", "check": "x", "route": "r", "scope_note": "s", "url": "u", "axes": ["published"], "enabled": True},
+                {"id": "good", "check": "y", "route": "r", "scope_note": "s", "url": "u", "axes": ["published"], "enabled": True}]}))
+            def fake(src, lb):
+                if src["id"] == "bad":
+                    raise RuntimeError("boom")
+                return {"id": "good", "axes": {"published": {"oldest_proven": "t", "blocker": None}}}, []
+            C.collect_source = fake
+            C.main()
+            d = js.loads((C.ROOT / "receipts" / "latest.json").read_text())
+            self.assertEqual([s["id"] for s in d["sources"]], ["bad", "good"])
+            self.assertTrue(d["sources"][0]["axes"]["published"]["blocker"].startswith("collector_error: RuntimeError"))
+        finally:
+            C.ROOT, C.collect_source = old_root, old_collect
