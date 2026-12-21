@@ -322,3 +322,68 @@ class Cisco(unittest.TestCase):
         self.assertEqual(C.iso(C.parse_time("Thu, 17 Dec 2026 11:31:50 CET")), "2026-12-17T10:31:50Z")
         self.assertEqual(C.iso(C.parse_time("Thu, 22 Oct 2026 11:14:22 CEST")), "2026-10-22T09:14:22Z")
         self.assertIsNone(C.parse_naive("Thu, 17 Dec 2026 11:31:50 CET"))
+
+
+class WpAndProbe(unittest.TestCase):
+    def test_wp_rest_rows(self):
+        b = b'[{"id": 2, "date_gmt": "2026-12-18T15:00:21", "modified_gmt": "2026-12-19T10:00:00", "link": "https://unit42.paloaltonetworks.com/a/", "title": {"rendered": "A"}},' \
+            b' {"id": 1, "date_gmt": "2026-12-10T09:00:00", "modified_gmt": "2026-12-10T09:00:00", "link": "https://unit42.paloaltonetworks.com/b/", "title": {"rendered": "B"}}]'
+        p = C.parse_wp_rest(b)
+        self.assertEqual([(r["id"], r["published"], r["updated"]) for r in p["rows"]],
+                         [("2", "2026-12-18T15:00:21Z", "2026-12-19T10:00:00Z"), ("1", "2026-12-10T09:00:00Z", "2026-12-10T09:00:00Z")])
+        a = C.split_axes([{"retrieved_at": "2026-12-21T15:00:00.000Z", "rows": p["rows"]}], ["published", "updated"])
+        self.assertEqual((a["published"]["oldest_proven"], a["updated"]["oldest_proven"]), ("2026-12-10T09:00:00Z", "2026-12-10T09:00:00Z"))
+
+    def test_wp_rest_rejects_other_shapes(self):
+        for bad in (b'{"code": "rest_forbidden"}', b'[1, 2]', b'not json'):
+            with self.assertRaises((ValueError, TypeError)):
+                C.parse_wp_rest(bad)
+
+    def test_probe_keeps_raw_and_never_credits(self):
+        body = b"Path,Date\nfoo,2026-12-21\n"
+        def fake(url):
+            return {"request_url": url, "status": 200, "final_url": url, "retrieved_at": "2026-12-21T15:00:00.000Z",
+                    "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "_body": body}
+        orig = C.fetch
+        C.fetch = fake
+        try:
+            rec, raws = C.collect_source({"id": "p", "check": "msrc", "route": "r", "scope_note": "s", "url": "u",
+                                          "axes": ["probe"], "mode": "probe", "max_pages": 1}, 48)
+        finally:
+            C.fetch = orig
+        self.assertEqual(rec["axes"]["probe"]["blocker"], "probe_only")
+        self.assertEqual(raws, [(hashlib.sha256(body).hexdigest(), body)])
+
+    def test_new_routes_are_exact(self):
+        self.assertTrue(C.allowed_feed_url("https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified"))
+        self.assertTrue(C.allowed_feed_url("https://msrc.microsoft.com/csaf/vex/changes.csv"))
+        self.assertFalse(C.allowed_feed_url("https://support.apple.com/en-us/100100"))
+        self.assertFalse(C.allowed_feed_url("https://msrc.microsoft.com/csaf/vex/other.csv"))
+        self.assertFalse(C.allowed_feed_url("https://unit42.paloaltonetworks.com/wp-json/wp/v2/users"))
+
+
+class MsrcIndex(unittest.TestCase):
+    def csv(self, rows, bom=True):
+        body = "".join(f'"{p}","{t}"\n' for p, t in rows).encode()
+        return (b"\xef\xbb\xbf" + body) if bom else body
+
+    def test_excerpt_is_exact_prefix_and_stops_after_lookback(self):
+        rows = [(f"2026/msrc_cve-2026-{i}.json", f"2026-12-{21 - i // 100:02d}T01:00:00Z") for i in range(600)]
+        body = self.csv(rows)
+        ex, parsed = C.csv_index_excerpt(body, "2026-12-21T02:00:00.000Z", 48, min_rows=200)
+        self.assertTrue(body.startswith(ex))
+        self.assertLess(len(ex), len(body))
+        self.assertTrue(parsed[-1]["time_utc"] < "2026-12-19T02:00:00Z")
+        self.assertTrue(all(p["time_utc"] >= "2026-12-19T01:00:00Z" for p in parsed[:-1]))
+
+    def test_axes_with_slack(self):
+        rows = [{"id": "a", "time_utc": "2026-12-17T08:00:00Z"}, {"id": "b", "time_utc": "2026-12-10T08:00:00Z"}]
+        a = C.slack_time_axes([{"retrieved_at": "2026-12-21T02:00:00.000Z", "rows": rows}], ["revised", "published"], 24)
+        self.assertEqual((a["revised"]["oldest_proven"], a["published"]["blocker"]), ("2026-12-11T08:00:00Z", None))
+        self.assertEqual(rows[0]["revised_latest_utc"], "2026-12-18T08:00:00Z")
+
+    def test_blockers(self):
+        bad = [{"id": "a", "time_utc": "2026-12-10T08:00:00Z"}, {"id": "b", "time_utc": "2026-12-17T08:00:00Z"}]
+        self.assertEqual(C.slack_time_axes([{"retrieved_at": "x", "rows": bad}], ["revised"], 0)["revised"]["blocker"], "not_ordered_by_time")
+        with self.assertRaises(ValueError):
+            C.csv_index_excerpt(b'"a","b","c"\n', "2026-12-21T02:00:00.000Z", 48)
