@@ -137,12 +137,13 @@
    "check": "cisco_psirt",
    "route": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
    "url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-   "scope_note": "Cisco PSIRT RSS: publication axis only. Evidence only; revisions not proven.",
+   "scope_note": "Cisco PSIRT RSS: each item's zone-less pubDate is the time of its latest version (pubVersion); the feed is ordered by it, newest first, and a first publication is version 1.0. Both axes are proven from the oldest listed time + 12 h (unknown zone) to the head retrieval time.",
    "axes": [
+    "revised",
     "published"
    ],
    "max_pages": 1,
-   "mode": "single_page_split",
+   "mode": "naive_time_revised",
    "enabled": true
   },
   {
@@ -163,7 +164,7 @@
    "check": "cert_eu",
    "route": "https://cert.europa.eu/publications/security-advisories-rss",
    "url": "https://cert.europa.eu/publications/security-advisories-rss",
-   "scope_note": "CERT-EU security advisories RSS: publication axis only. Evidence only; revisions not proven.",
+   "scope_note": "CERT-EU security advisories RSS (pubDate in CET/CEST): publication axis only. Evidence only; revisions not proven.",
    "axes": [
     "published"
    ],
