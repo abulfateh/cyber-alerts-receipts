@@ -25,7 +25,7 @@ UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-rece
 MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
-COLLECTOR_VERSION = "1.1.0"
+COLLECTOR_VERSION = "1.2.0"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -135,10 +135,17 @@ def iso(d: dt.datetime | None) -> str | None:
     return d.astimezone(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+NAMED_ZONES = {" CEST": " +0200", " CET": " +0100"}
+
+
 def parse_time(text: str | None) -> dt.datetime | None:
     if not text:
         return None
     text = text.strip()
+    for name, offset in NAMED_ZONES.items():
+        if text.endswith(name):
+            text = text[: -len(name)] + offset
+            break
     try:
         d = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
@@ -190,6 +197,22 @@ def fetch(url: str) -> dict:
 REVISED = re.compile(r"Revised on (\d{4}-\d{2}-\d{2})\b")
 
 
+def parse_naive(text: str | None) -> dt.datetime | None:
+    """A date and time written without any zone, e.g. Cisco's "2026-12-17 20:53:21.0"."""
+    if not text:
+        return None
+    try:
+        d = dt.datetime.fromisoformat(text.strip())
+    except ValueError:
+        return None
+    return d if d.tzinfo is None else None
+
+
+def naive_latest_bound(d: dt.datetime | None) -> str | None:
+    """A wall-clock time in an unknown zone (UTC-12 to UTC+14) happened in UTC no later than +12 h."""
+    return iso(d.replace(tzinfo=dt.timezone.utc) + dt.timedelta(hours=12)) if d else None
+
+
 def latest_bound(day: str | None) -> str | None:
     """A date without a time zone happened, in UTC, no later than the next day at 12:00
     (the most western zone, UTC-12, starts the next day 12 hours after UTC midnight)."""
@@ -234,6 +257,11 @@ def parse_feed(body: bytes) -> dict:
                    "revised_date": revised[0] if len(revised) == 1 else None}
             row["revised_latest_utc"] = latest_bound(row["revised_date"])
             row["published_latest_utc"] = latest_bound(row["published_local_date"])
+            naive = parse_naive(it.findtext("pubDate")) if pub is None else None
+            if naive:
+                row["time_naive"] = naive.isoformat(timespec="seconds")
+                row["version"] = (it.findtext("pubVersion") or "").strip()[:20] or None
+                row["revised_latest_utc"] = row["published_latest_utc"] = naive_latest_bound(naive)
             rows.append(row)
         kind = "rss"
     else:
@@ -334,6 +362,40 @@ def revised_axes(pages: list[dict], axes: list[str]) -> dict:
     return out
 
 
+def naive_time_axes(pages: list[dict], axes: list[str]) -> dict:
+    """Single-page RSS whose zone-less pubDate is the time of the latest version (Cisco PSIRT).
+
+    The feed lists the most recently published or revised advisories first and is cut at a
+    fixed count; a first publication (version 1.0) appears at its publication time. Every
+    publication or revision later than the oldest listed time t is present (ties at t may be
+    cut). With an unknown zone, both axes are proven from t + 12 h (UTC) to the head
+    retrieval time. Checked on every run: a parsed time on every row, unique IDs, order."""
+    head = pages[0] if pages else None
+    blocker, rows = None, []
+    if not head or head.get("error") or not head.get("rows"):
+        blocker = (head.get("error") if head else None) or "no_rows_at_head"
+    elif len(pages) != 1:
+        blocker = "multi_page_not_supported"
+    else:
+        rows = head["rows"]
+        times = [r.get("time_naive") for r in rows]
+        if any(not r.get("id") for r in rows) or len({r["id"] for r in rows}) != len(rows):
+            blocker = "missing_or_duplicate_row_id"
+        elif any(t is None for t in times):
+            blocker = "rows_without_naive_time"
+        elif any(a < b for a, b in zip(times, times[1:])):
+            blocker = "not_ordered_by_time"
+    out = {}
+    for a in axes:
+        res = {"axis": a, "head_retrieved_at": head["retrieved_at"] if head else None, "oldest_proven": None,
+               "rows_in_chain": 0, "pages_in_chain": 0, "blocker": blocker, "precision": "naive_time"}
+        if not blocker:
+            res.update(oldest_proven=naive_latest_bound(dt.datetime.fromisoformat(min(r["time_naive"] for r in rows))),
+                       rows_in_chain=len(rows), pages_in_chain=1)
+        out[a] = res
+    return out
+
+
 def split_axes(pages: list[dict], axes: list[str], seq_pattern: str | None = None) -> dict:
     """Single-page feed whose order may contain local inversions.
 
@@ -429,6 +491,8 @@ def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str
         time.sleep(1)
     if src.get("mode") == "revised_in_description":
         axes = revised_axes(pages, src["axes"])
+    elif src.get("mode") == "naive_time_revised":
+        axes = naive_time_axes(pages, src["axes"])
     elif src.get("mode") == "single_page_split":
         axes = split_axes(pages, src["axes"], src.get("seq_pattern"))
     else:
