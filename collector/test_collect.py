@@ -20,6 +20,13 @@ def page(body, at="2026-12-20T10:00:00.000Z"):
     return {"retrieved_at": at, "sha256": hashlib.sha256(body).hexdigest(), "rows": p["rows"], "next": p["next"]}
 
 
+def fort(items):
+    its = "".join(f"<item><title>t</title><link>https://fortiguard.fortinet.com/psirt/{g}</link><guid>https://fortiguard.fortinet.com/psirt/{g}</guid>"
+                  f"<description>&lt;p&gt;&lt;em&gt;{rev}&lt;/em&gt;&lt;/p&gt;</description><pubDate>{pub}</pubDate></item>"
+                  for g, pub, rev in items)
+    return f'<?xml version="1.0"?><rss version="2.0"><channel>{its}</channel></rss>'.encode()
+
+
 class T(unittest.TestCase):
     def test_urls_stay_in_official_feed_scope(self):
         self.assertTrue(C.allowed_feed_url("https://fortiguard.fortinet.com/rss/ir.xml"))
@@ -169,3 +176,49 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
+
+class Fortinet(unittest.TestCase):
+    def axes(self, items):
+        p = page(fort(items))
+        return C.revised_axes([p], ["revised", "published"])
+
+    def test_ordered_by_revised_proves_both_axes(self):
+        a = self.axes([("FG-IR-26-280", "Wed, 09 Dec 2026 00:00:00 -0700", "Revised on 2026-12-18 00:00:00"),
+                       ("FG-IR-26-297", "Mon, 14 Dec 2026 00:00:00 -0700", "Revised on 2026-12-14 00:00:00"),
+                       ("FG-IR-26-163", "Wed, 12 Aug 2026 00:00:00 -0700", "Revised on 2026-12-09 00:00:00")])
+        for ax in ("revised", "published"):
+            self.assertIsNone(a[ax]["blocker"])
+            self.assertEqual(a[ax]["oldest_proven"], "2026-12-10T12:00:00Z")   # 9 Dec + 36 h
+            self.assertEqual(a[ax]["precision"], "date")
+
+    def test_row_bounds_and_link(self):
+        p = C.parse_feed(fort([("FG-IR-26-280", "Wed, 09 Dec 2026 00:00:00 -0700", "Revised on 2026-12-18 00:00:00")]))
+        r = p["rows"][0]
+        self.assertEqual((r["revised_date"], r["published_local_date"]), ("2026-12-18", "2026-12-09"))
+        self.assertEqual((r["revised_latest_utc"], r["published_latest_utc"]), ("2026-12-19T12:00:00Z", "2026-12-10T12:00:00Z"))
+        self.assertEqual(r["link"], "https://fortiguard.fortinet.com/psirt/FG-IR-26-280")
+
+    def test_blockers(self):
+        cases = {
+            "not_ordered_by_revised": [("a", "Wed, 09 Dec 2026 00:00:00 -0700", "Revised on 2026-12-09"),
+                                       ("b", "Wed, 09 Dec 2026 00:00:00 -0700", "Revised on 2026-12-10")],
+            "revised_before_published": [("a", "Wed, 09 Dec 2026 00:00:00 -0700", "Revised on 2026-12-08")],
+            "rows_without_single_revised_date": [("a", "Wed, 09 Dec 2026 00:00:00 -0700", "no stamp")],
+            "duplicate_row_id": [("a", "Wed, 09 Dec 2026 00:00:00 -0700", "Revised on 2026-12-10"),
+                                 ("a", "Wed, 09 Dec 2026 00:00:00 -0700", "Revised on 2026-12-09")],
+        }
+        for want, items in cases.items():
+            a = self.axes(items)
+            self.assertEqual(a["revised"]["blocker"], want)
+            self.assertIsNone(a["published"]["oldest_proven"])
+        two = "Revised on 2026-12-10 Revised on 2026-12-11"
+        self.assertEqual(self.axes([("a", "Wed, 09 Dec 2026 00:00:00 -0700", two)])["revised"]["blocker"],
+                         "rows_without_single_revised_date")
+
+    def test_error_head(self):
+        a = C.revised_axes([{"retrieved_at": "x", "error": "HTTP 503", "rows": []}], ["revised"])
+        self.assertEqual(a["revised"]["blocker"], "HTTP 503")
+
+    def test_atom_link(self):
+        b = b'<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><id>i</id><title>t</title><link rel="alternate" href="https://chromereleases.googleblog.com/2026/12/x.html"/><published>2026-12-18T20:33:17Z</published><updated>2026-12-18T20:38:37Z</updated></entry></feed>'
+        self.assertEqual(C.parse_feed(b)["rows"][0]["link"], "https://chromereleases.googleblog.com/2026/12/x.html")
