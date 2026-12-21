@@ -171,6 +171,75 @@
    "max_pages": 1,
    "mode": "single_page_split",
    "enabled": true
+  },
+  {
+   "id": "unit42_wp_by_date",
+   "check": "unit42",
+   "route": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts",
+   "url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=date&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
+   "scope_note": "Unit 42 official WordPress REST API, 20 newest posts by publication date (date_gmt, UTC).",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "wp_rest_split",
+   "enabled": true
+  },
+  {
+   "id": "unit42_wp_by_modified",
+   "check": "unit42",
+   "route": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts",
+   "url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
+   "scope_note": "Unit 42 official WordPress REST API, 20 most recently modified posts (modified_gmt, UTC).",
+   "axes": [
+    "updated"
+   ],
+   "max_pages": 1,
+   "mode": "wp_rest_split",
+   "enabled": true
+  },
+  {
+   "id": "msrc_csaf_advisories_index",
+   "check": "msrc",
+   "route": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
+   "url": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
+   "scope_note": "Official MSRC CSAF advisories change index: every document with its last change time, newest first. Stamps are the start of the release day (08:00Z), so 24 h of slack is applied. The receipt keeps an exact prefix of the file.",
+   "axes": [
+    "revised",
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "csv_change_index",
+   "time_slack_hours": 24,
+   "enabled": true
+  },
+  {
+   "id": "msrc_csaf_vex_index",
+   "check": "msrc",
+   "route": "https://msrc.microsoft.com/csaf/vex/changes.csv",
+   "url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
+   "scope_note": "Official MSRC CSAF VEX change index: every document with its last change time to the second, newest first. The receipt keeps an exact prefix of the file.",
+   "axes": [
+    "revised",
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "csv_change_index",
+   "time_slack_hours": 0,
+   "enabled": true
+  },
+  {
+   "id": "gti_rss_probe",
+   "check": "gti",
+   "route": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
+   "url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
+   "scope_note": "Probe only: Google Cloud threat intelligence blog RSS candidate. Raw bytes kept for format review; never credited.",
+   "axes": [
+    "probe"
+   ],
+   "max_pages": 1,
+   "mode": "probe",
+   "enabled": true
   }
  ]
 }
