@@ -229,16 +229,16 @@
    "enabled": true
   },
   {
-   "id": "gti_rss_probe",
+   "id": "gti_rss",
    "check": "gti",
    "route": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
    "url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-   "scope_note": "Probe only: Google Cloud threat intelligence blog RSS candidate. Raw bytes kept for format review; never credited.",
+   "scope_note": "Google Cloud threat intelligence blog RSS (Google Threat Intelligence Group and Mandiant research): 20 newest posts, pubDate only, no revision field.",
    "axes": [
-    "probe"
+    "published"
    ],
    "max_pages": 1,
-   "mode": "probe",
+   "mode": "single_page_split",
    "enabled": true
   }
  ]
