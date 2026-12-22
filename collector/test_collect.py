@@ -601,6 +601,82 @@ class V151Probes(unittest.TestCase):
     def test_probe_routes_are_exact(self):
         self.assertTrue(C.allowed_feed_url("https://www.csa.gov.sg/sitemap.xml"))
         self.assertTrue(C.allowed_feed_url("https://nca.gov.sa/en/cert/"))
-        self.assertTrue(C.allowed_feed_url("https://nca.gov.sa/en/cert/8310/"))
-        self.assertFalse(C.allowed_feed_url("https://nca.gov.sa/en/cert/8311/"))
+        self.assertFalse(C.allowed_feed_url("https://nca.gov.sa/en/cert/8310/"))   # v1.6.0: list only
         self.assertFalse(C.allowed_feed_url("https://www.csa.gov.sg/alerts-and-advisories/alerts"))
+
+
+
+class SingaporeAndSaudi(unittest.TestCase):
+    def run_one(self, src, body, at="2026-12-22T10:10:31.000Z"):
+        def fake(url):
+            return {"request_url": url, "status": 200, "final_url": url, "retrieved_at": at, "bytes": len(body),
+                    "sha256": hashlib.sha256(body).hexdigest(), "_body": body}
+        orig = C.fetch
+        C.fetch = fake
+        try:
+            return C.collect_source(src, 48)
+        finally:
+            C.fetch = orig
+
+    CSA = {"id": "s", "check": "csa_sg", "route": "r", "scope_note": "n", "url": "https://www.csa.gov.sg/sitemap.xml",
+           "axes": ["published", "revised"], "mode": "sitemap_urlset", "path_prefix": "/alerts-and-advisories/"}
+
+    def urlset(self, urls):
+        us = "".join(f"<url><loc>{l}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>" for l, m in urls)
+        return f'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{us}</urlset>'.encode()
+
+    def test_csa_urlset(self):
+        body = self.urlset([("https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-186/", "2026-12-22T09:00:00.000Z"),
+                            ("https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2022-008/", "2026-07-30T17:20:01.158Z"),
+                            ("https://www.csa.gov.sg/resources/x/", "2026-12-22T08:03:34.026Z")])
+        rec, raws = self.run_one(self.CSA, body)
+        a = rec["axes"]["revised"]
+        self.assertEqual((a["blocker"], a["oldest_proven"], a["rows_in_chain"]), (None, "2026-12-20T10:10:31Z", 1))
+        self.assertEqual(rec["pages"][0]["rows_in_scope"], 2)
+        self.assertEqual(rec["pages"][0]["rows"][0]["revised_latest_utc"], "2026-12-22T09:00:00Z")
+        self.assertEqual(raws[0][1], body)
+
+    def test_csa_blockers(self):
+        nolm = self.urlset([("https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-186/", None)])
+        self.assertEqual(self.run_one(self.CSA, nolm)[0]["axes"]["published"]["blocker"], "rows_without_lastmod")
+        none = self.urlset([("https://www.csa.gov.sg/resources/x/", "2026-12-22T08:03:34.026Z")])
+        self.assertEqual(self.run_one(self.CSA, none)[0]["axes"]["published"]["blocker"], "no_rows_in_scope")
+        idx = (b'<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+               b'<sitemap><loc>https://www.csa.gov.sg/sitemap.xml</loc></sitemap></sitemapindex>')
+        self.assertTrue(self.run_one(self.CSA, idx)[0]["axes"]["published"]["blocker"].startswith("page_error: parse:"))
+
+    NCA = {"id": "n", "check": "nca_sa", "route": "r", "scope_note": "n", "url": "https://nca.gov.sa/en/cert/",
+           "axes": ["published", "revised"], "mode": "nca_list"}
+
+    def nca_page(self, items, number=0):
+        data = {"list": {"content": items, "number": number, "size": 6, "totalElements": 7708, "sort": {"sorted": True}}}
+        inner = "6:" + C.json.dumps([["$", "$L23", None, data]], ensure_ascii=False, separators=(",", ":"))
+        element = ("<script>self.__next_f.push([1," + C.json.dumps(inner, ensure_ascii=False) + "])</script>").encode()
+        return b"<html><script>self.__next_f.push([1,\"x\"])</script>" + element + b"</html>", element
+
+    def item(self, i, num, wd, lu):
+        return {"id": i, "warningNumber": num, "warningDate": wd, "lastUpdatedAt": lu, "titleEn": "Synology Alert",
+                "severityLevel": "HIGH", "visitCounter": 252}
+
+    def test_nca_list(self):
+        body, element = self.nca_page([self.item(8310, "2026-8154", "2026-12-22T07:25:52", "2026-12-22T07:27:08.129956"),
+                                       self.item(8308, "2026-8153", "2026-12-21T21:50:49", "2026-12-21T21:53:07.22605")])
+        rec, raws = self.run_one(self.NCA, body)
+        p, a = rec["pages"][0], rec["axes"]
+        self.assertEqual((a["published"]["blocker"], a["published"]["oldest_proven"]), (None, "2026-12-21T18:50:49Z"))
+        self.assertEqual(a["revised"]["precision"], "time; listed_items_only")
+        self.assertTrue(a["published"]["numbers_consecutive"])
+        self.assertEqual(p["rows"][0]["revised"], "2026-12-22T04:27:08Z")
+        self.assertEqual(p["rows"][0]["id"], "https://nca.gov.sa/en/cert/8310/")
+        self.assertEqual(raws, [(hashlib.sha256(element).hexdigest(), element)])
+        self.assertEqual(body[p["excerpt_offset"]:p["excerpt_offset"] + p["bytes"]], element)
+
+    def test_nca_blockers(self):
+        body, _ = self.nca_page([self.item(8308, "2026-8153", "2026-12-21T21:50:49", "2026-12-21T21:53:07"),
+                                 self.item(8310, "2026-8154", "2026-12-22T07:25:52", "2026-12-22T07:27:08")])
+        self.assertEqual(self.run_one(self.NCA, body)[0]["axes"]["published"]["blocker"], "not_ordered_by_published")
+        body, _ = self.nca_page([self.item(8310, "2026-8154", "2026-12-22T07:25:52+03:00", "2026-12-22T07:27:08")])
+        self.assertTrue(self.run_one(self.NCA, body)[0]["axes"]["published"]["blocker"].startswith("page_error: parse:"))
+        body, _ = self.nca_page([self.item(8310, "2026-8154", "2026-12-22T07:25:52", "2026-12-22T07:27:08")], number=1)
+        self.assertTrue(self.run_one(self.NCA, body)[0]["axes"]["published"]["blocker"].startswith("page_error: parse:"))
+        self.assertTrue(self.run_one(self.NCA, b"<html></html>")[0]["axes"]["published"]["blocker"].startswith("page_error: parse:"))
