@@ -308,6 +308,45 @@
    "date_bound_hours": 48,
    "page_pause_seconds": 0.2,
    "enabled": true
+  },
+  {
+   "id": "csa_sg_sitemap_probe",
+   "check": "csa_sg",
+   "route": "https://www.csa.gov.sg/sitemap.xml",
+   "url": "https://www.csa.gov.sg/sitemap.xml",
+   "scope_note": "Singapore CSA (SingCERT) sitemap: candidate change index for alerts and advisories (probe only: raw bytes and headers kept for a format review, never credited).",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "probe",
+   "enabled": true
+  },
+  {
+   "id": "nca_sa_cert_list_probe",
+   "check": "nca_sa",
+   "route": "https://nca.gov.sa/en/cert/",
+   "url": "https://nca.gov.sa/en/cert/",
+   "scope_note": "Saudi NCA security warnings list, first page (probe only, never credited).",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "probe",
+   "enabled": true
+  },
+  {
+   "id": "nca_sa_cert_item_probe",
+   "check": "nca_sa",
+   "route": "https://nca.gov.sa/en/cert/8310/",
+   "url": "https://nca.gov.sa/en/cert/8310/",
+   "scope_note": "Saudi NCA security warning 2026-8154, one item page for its date fields (probe only, never credited).",
+   "axes": [
+    "published"
+   ],
+   "max_pages": 1,
+   "mode": "probe",
+   "enabled": true
   }
  ]
 }
