@@ -357,7 +357,7 @@ class WpAndProbe(unittest.TestCase):
     def test_new_routes_are_exact(self):
         self.assertTrue(C.allowed_feed_url("https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified"))
         self.assertTrue(C.allowed_feed_url("https://msrc.microsoft.com/csaf/vex/changes.csv"))
-        self.assertFalse(C.allowed_feed_url("https://support.apple.com/en-us/100100"))
+        self.assertTrue(C.allowed_feed_url("https://support.apple.com/en-us/100100"))   # v1.5.0: Apple index
         self.assertFalse(C.allowed_feed_url("https://msrc.microsoft.com/csaf/vex/other.csv"))
         self.assertFalse(C.allowed_feed_url("https://unit42.paloaltonetworks.com/wp-json/wp/v2/users"))
 
@@ -477,3 +477,121 @@ class LatestChangeAndSitemap(unittest.TestCase):
         self.assertFalse(C.allowed_feed_url("https://raw.githubusercontent.com/cisagov/CSAF/develop/README.md"))
         self.assertFalse(C.allowed_feed_url("https://www.ncsc.gov.uk/news/a"))
         self.assertFalse(C.allowed_feed_url("https://www.cyber.gov.au/rss/news"))
+
+
+class AppleAndCisaInventory(unittest.TestCase):
+    IDX = (b'<table><tr><th>Name</th><th>Available for</th><th>Release date</th></tr>'
+           b'<tr><td><a href="https://support.apple.com/en-us/150281">iOS 27.3.1</a></td><td>iPhone</td><td>21 Dec 2026</td></tr>'
+           b'<tr><td>visionOS 3.1 <br>This update has no published CVE entries.</td><td>Vision</td><td>20 Dec 2026</td></tr>'
+           b'<tr><td><a href="/en-us/150100">macOS 27.2</a></td><td>Mac</td><td>09 Jan 2024</td></tr></table>')
+    NOTE = lambda d: (b"<html><time class='x' dateTime=" + d.encode() + b"itemprop='datePublished'>" + d.encode() + b"</time></html>")
+
+    def fake(self, docs):
+        def f(url):
+            body = docs.get(url)
+            if body is None:
+                return {"request_url": url, "status": 404, "retrieved_at": "2026-12-22T08:00:01.000Z", "error": "HTTP 404",
+                        "bytes": 0, "sha256": None, "_body": b""}
+            return {"request_url": url, "status": 200, "final_url": url, "retrieved_at": "2026-12-22T08:00:00.000Z",
+                    "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "_body": body}
+        return f
+
+    def run_with(self, fn, src, docs):
+        orig, sleep = C.fetch, C.time.sleep
+        C.fetch, C.time.sleep = self.fake(docs), (lambda s: None)
+        try:
+            return fn(src, 48)
+        finally:
+            C.fetch, C.time.sleep = orig, sleep
+
+    ASRC = {"id": "a", "check": "apple_security", "route": "r", "scope_note": "s", "url": "https://support.apple.com/en-us/100100",
+            "axes": ["published", "revised"], "mode": "apple_releases"}
+
+    def test_apple_index_and_notes(self):
+        docs = {self.ASRC["url"]: self.IDX,
+                "https://support.apple.com/en-us/150281": AppleAndCisaInventory.NOTE("December 21, 2026"),
+                "https://support.apple.com/en-us/150100": AppleAndCisaInventory.NOTE("March 4, 2026")}
+        rec, raws = self.run_with(C.collect_source, self.ASRC, docs)
+        a = rec["axes"]
+        self.assertEqual((a["published"]["blocker"], a["revised"]["blocker"]), (None, None))
+        self.assertEqual(a["revised"]["oldest_proven"], "2026-12-20T08:00:00Z")
+        idx_rows = rec["pages"][0]["rows"]
+        self.assertEqual([r["published_latest_utc"] for r in idx_rows], ["2026-12-23T00:00:00Z", "2026-12-22T00:00:00Z", "2024-01-11T00:00:00Z"])
+        self.assertEqual(idx_rows[1]["id"], "visionOS 3.1 This update has no published CVE entries.|2026-12-20")
+        self.assertEqual(len(rec["pages"]), 2)
+        bundle = rec["pages"][1]
+        self.assertEqual(bundle["rows"][1], {"id": "https://support.apple.com/en-us/150100", "revised": "2026-03-04T00:00:00Z",
+                                             "revised_latest_utc": "2026-03-06T00:00:00Z"})
+        self.assertEqual(len(raws), 2)
+        self.assertEqual(raws[1][0], bundle["sha256"])
+        self.assertEqual(hashlib.sha256(raws[1][1]).hexdigest(), bundle["sha256"])
+        rec2 = C.json.loads(raws[1][1])["pages"][1]
+        full = AppleAndCisaInventory.NOTE("March 4, 2026")
+        self.assertEqual(rec2["sha256"], hashlib.sha256(full).hexdigest())
+        self.assertEqual(full[rec2["excerpt_offset"]:].decode().startswith(rec2["excerpt"]), True)
+        self.assertEqual(rec2["excerpt"], "dateTime=March 4, 2026itemprop='datePublished'")
+
+    def test_apple_missing_note_blocks_revised_only(self):
+        docs = {self.ASRC["url"]: self.IDX, "https://support.apple.com/en-us/150281": AppleAndCisaInventory.NOTE("December 21, 2026")}
+        rec, _ = self.run_with(C.collect_source, self.ASRC, docs)
+        self.assertIsNone(rec["axes"]["published"]["blocker"])
+        self.assertEqual(rec["axes"]["revised"]["blocker"], "note_pages_failed: 1 of 2")
+        bad = dict(docs); bad["https://support.apple.com/en-us/150100"] = b"<html>no date</html>"
+        rec, _ = self.run_with(C.collect_source, self.ASRC, bad)
+        self.assertEqual(rec["axes"]["revised"]["blocker"], "note_pages_failed: 1 of 2")
+        rec, _ = self.run_with(C.collect_source, self.ASRC, {self.ASRC["url"]: b"<table><tr><td>x</td></tr></table>"})
+        self.assertTrue(rec["axes"]["published"]["blocker"].startswith("index_error: parse:"))
+
+    CSRC = {"id": "c", "check": "cisa_non_kev", "route": "r", "scope_note": "s", "url": "https://www.cisa.gov/cybersecurity-advisories/alerts.xml",
+            "feeds": ["https://www.cisa.gov/cybersecurity-advisories/alerts.xml"], "axes": ["published", "revised"],
+            "mode": "cisa_feeds_and_pages"}
+
+    def cisa_feed(self, items):
+        it = "".join(f"<item><title>{t}</title><link>{l}</link><pubDate>{d}</pubDate><guid>{l}</guid></item>" for t, l, d in items)
+        return f'<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>{it}</channel></rss>'.encode()
+
+    @staticmethod
+    def cisa_page(release=None, revised=None):
+        out = b"<html>"
+        for label, d in (("Release Date", release), ("Last Revised", revised)):
+            if d:
+                out += (f'<div  class="c-field__label">{label}</div><div class="c-field__content">'
+                        f'<time datetime="{d}T12:00:00Z">x</time></div>').encode()
+        return out + b"</html>"
+
+    def test_cisa_feed_and_pages(self):
+        l1 = "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-releases-guidance"
+        l2 = "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a"
+        docs = {self.CSRC["url"]: self.cisa_feed([("a", l1, "Fri, 18 Dec 2026 12:00:00 +0000"), ("b", l2, "Mon, 06 Apr 2026 12:00:00 +0000")]),
+                l1: self.cisa_page("2026-12-18"), l2: self.cisa_page(None, "2026-07-22")}
+        rec, raws = self.run_with(C.collect_source, self.CSRC, docs)
+        a = rec["axes"]
+        self.assertEqual((a["published"]["oldest_proven"], a["published"]["blocker"]), ("2026-04-07T06:00:00Z", None))
+        self.assertEqual((a["revised"]["oldest_proven"], a["revised"]["blocker"]), ("2026-12-20T08:00:00Z", None))
+        self.assertEqual(rec["pages"][1]["rows"][1]["revised_latest_utc"], "2026-07-24T00:00:00Z")
+        self.assertEqual(rec["pages"][1]["kind"], "inventory_bundle")
+        self.assertEqual([h for h, _ in raws], [rec["pages"][0]["sha256"], rec["pages"][1]["sha256"]])
+        self.assertEqual(rec["pages"][0]["rows"][0]["published_latest_utc"], "2026-12-20T00:00:00Z")
+
+    def test_cisa_blockers(self):
+        l1 = "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-releases-guidance"
+        unordered = {self.CSRC["url"]: self.cisa_feed([("a", l1, "Mon, 06 Apr 2026 12:00:00 +0000"), ("b", l1 + "-2", "Fri, 18 Dec 2026 12:00:00 +0000")])}
+        rec, _ = self.run_with(C.collect_source, self.CSRC, unordered)
+        self.assertEqual(rec["axes"]["published"]["blocker"], "feed_error: parse: not ordered by date")
+        outside = {self.CSRC["url"]: self.cisa_feed([("a", "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09", "Fri, 18 Dec 2026 12:00:00 +0000")])}
+        rec, _ = self.run_with(C.collect_source, self.CSRC, outside)
+        self.assertEqual(rec["axes"]["revised"]["blocker"], "item_pages_failed: 1 of 1")
+        self.assertIsNone(rec["axes"]["published"]["blocker"])
+        sameday = {self.CSRC["url"]: self.cisa_feed([("a", l1, "Tue, 22 Dec 2026 12:00:00 +0000")]), l1: self.cisa_page("2026-12-22")}
+        rec, _ = self.run_with(C.collect_source, self.CSRC, sameday)
+        self.assertEqual(rec["axes"]["published"]["blocker"], "no_complete_date_in_feed")
+
+    def test_v15_routes(self):
+        self.assertTrue(C.allowed_feed_url("https://support.apple.com/en-us/150281"))
+        self.assertFalse(C.allowed_feed_url("https://support.apple.com/en-us/150281?x=1"))
+        self.assertFalse(C.allowed_feed_url("https://support.apple.com/en-gb/150281"))
+        self.assertTrue(C.allowed_feed_url("https://www.cisa.gov/news-events/analysis-reports/ar26-113a"))
+        self.assertTrue(C.allowed_feed_url("https://www.cisa.gov/news-events/analysis-reports/ar23-250a-0"))
+        self.assertFalse(C.allowed_feed_url("https://www.cisa.gov/news-events/analysis-reports/ar23-250a-x"))
+        self.assertFalse(C.allowed_feed_url("https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09"))
+        self.assertFalse(C.allowed_feed_url("https://www.cisa.gov/about"))
