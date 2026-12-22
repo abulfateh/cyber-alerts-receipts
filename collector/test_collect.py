@@ -595,3 +595,12 @@ class AppleAndCisaInventory(unittest.TestCase):
         self.assertFalse(C.allowed_feed_url("https://www.cisa.gov/news-events/analysis-reports/ar23-250a-x"))
         self.assertFalse(C.allowed_feed_url("https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09"))
         self.assertFalse(C.allowed_feed_url("https://www.cisa.gov/about"))
+
+
+class V151Probes(unittest.TestCase):
+    def test_probe_routes_are_exact(self):
+        self.assertTrue(C.allowed_feed_url("https://www.csa.gov.sg/sitemap.xml"))
+        self.assertTrue(C.allowed_feed_url("https://nca.gov.sa/en/cert/"))
+        self.assertTrue(C.allowed_feed_url("https://nca.gov.sa/en/cert/8310/"))
+        self.assertFalse(C.allowed_feed_url("https://nca.gov.sa/en/cert/8311/"))
+        self.assertFalse(C.allowed_feed_url("https://www.csa.gov.sg/alerts-and-advisories/alerts"))
