@@ -219,14 +219,14 @@
    "check": "msrc",
    "route": "https://msrc.microsoft.com/csaf/vex/changes.csv",
    "url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-   "scope_note": "Official MSRC CSAF VEX change index: every document with its last change time to the second, newest first. The receipt keeps an exact prefix of the file.",
+   "scope_note": "Official MSRC CSAF VEX change index: every document with its last change time to the second, newest first. The receipt keeps an exact prefix of the file. 24-hour slack from 22 Dec 2026: a batch of 177 VEX rows stamped 01:17Z on 22 Dec 2026 was first listed after 02:44Z.",
    "axes": [
     "revised",
     "published"
    ],
    "max_pages": 1,
    "mode": "csv_change_index",
-   "time_slack_hours": 0,
+   "time_slack_hours": 24,
    "enabled": true
   },
   {
