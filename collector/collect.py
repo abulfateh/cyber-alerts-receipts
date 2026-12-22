@@ -27,7 +27,7 @@ MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-COLLECTOR_VERSION = "1.5.1"
+COLLECTOR_VERSION = "1.6.0"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -64,7 +64,7 @@ FEED_PATHS["www.cisa.gov"] |= {"/cybersecurity-advisories/cybersecurity-advisori
                                "/cybersecurity-advisories/analysis-reports.xml", "/cybersecurity-advisories/alerts.xml"}
 # v1.5.1: probe-only routes for Singapore CSA (sitemap) and Saudi NCA (security warnings list and one warning).
 FEED_PATHS["www.csa.gov.sg"] = {"/sitemap.xml"}
-FEED_PATHS["nca.gov.sa"] = {"/en/cert/", "/en/cert/8310/"}
+FEED_PATHS["nca.gov.sa"] = {"/en/cert/"}
 PAGE_PATTERNS = {
     "support.apple.com": re.compile(r"/en-us/\d{5,7}"),
     "www.cisa.gov": re.compile(r"/news-events/(?:cybersecurity-advisories/aa\d{2}-\d{3}[a-z](?:-\d{1,2})?"
@@ -973,7 +973,160 @@ def _record(src, pages, blockers, head, counts, lookback_hours):
             "stopped_reason": "inventory_read" if not blockers else "inventory_blocked", "declared_end": not blockers}
 
 
+def collect_urlset(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    """A single complete sitemap urlset with an exact lastmod per page (Singapore CSA).
+
+    Every page in scope (path_prefix) that was published or changed after T has lastmod > T, so both
+    axes are proven over [head - lookback_hours, head], head = retrieval time. The site regenerates
+    the sitemap when content changes (observed 22 Dec 2026: Last-Modified 08:04:56Z, newest lastmod
+    08:03:34Z); a regeneration delay is covered by the lag allowance in the monitoring task and any
+    late row is caught by its pair test. Only rows in scope with lastmod inside the lookback are kept."""
+    raws, blocker, rows = [], None, []
+    prefix, host = src["path_prefix"], urlsplit(src["url"]).hostname
+    ev = fetch(src["url"])
+    body = ev.pop("_body")
+    head = parse_time(ev["retrieved_at"])
+    if body and ev.get("status") == 200:
+        try:
+            parsed = parse_sitemap(body)
+            if parsed["kind"] != "urlset":
+                raise ValueError("the route must be a urlset")
+            in_scope = [r for r in parsed["rows"]
+                        if urlsplit(r["id"]).hostname == host and urlsplit(r["id"]).path.startswith(prefix)]
+            if not in_scope:
+                blocker = "no_rows_in_scope"
+            elif any(r.get("lastmod") is None for r in in_scope):
+                blocker = "rows_without_lastmod"
+            elif len({r["id"] for r in in_scope}) != len(in_scope):
+                blocker = "duplicate_row_id"
+            since = head - dt.timedelta(hours=lookback_hours)
+            rows = [r for r in in_scope if r.get("lastmod") and parse_time(r["lastmod"]) >= since]
+            for r in rows:
+                r["revised_latest_utc"] = r["published_latest_utc"] = r["lastmod"]
+            ev.update(kind="urlset", next=None, rows=rows, rows_total=len(parsed["rows"]), rows_in_scope=len(in_scope))
+            if len(body) <= RAW_KEEP_MAX:
+                raws.append((ev["sha256"], body))
+            else:
+                ev["raw_not_kept"] = "larger than 2 MB"
+                blocker = blocker or "raw_not_kept"
+        except (ET.ParseError, ValueError, TypeError) as e:
+            ev["error"] = f"parse: {e}"[:300]
+    elif not ev.get("error"):
+        ev["error"] = f"HTTP {ev.get('status')}"
+    if ev.get("error"):
+        blocker = f"page_error: {ev['error']}"
+    axes = {}
+    for a in src["axes"]:
+        res = {"axis": a, "head_retrieved_at": ev["retrieved_at"], "oldest_proven": None, "rows_in_chain": 0,
+               "pages_in_chain": 0, "blocker": blocker, "precision": "complete_listing",
+               "sitemap_last_modified": ev.get("last_modified")}
+        if not blocker:
+            res.update(oldest_proven=iso(head - dt.timedelta(hours=lookback_hours)), rows_in_chain=len(rows), pages_in_chain=1)
+        axes[a] = res
+    return {"id": src["id"], "check": src["check"], "route": src["route"], "scope_note": src["scope_note"],
+            "axes": axes, "pages": [ev], "stopped_reason": "sitemap_read" if not blocker else "sitemap_blocked",
+            "declared_end": not blocker}, raws
+
+
+NCA_LIST = re.compile(rb'<script>self\.__next_f\.push\(\[1,"(?:(?!</script>).)*?\\"list\\":\{\\"content\\":\[(?:(?!</script>).)*?"\]\)</script>', re.S)
+SAUDI = dt.timezone(dt.timedelta(hours=3))
+
+
+def parse_nca_list(element: bytes) -> dict:
+    """The page's embedded data element that holds the warnings list (a JSON string in a script push)."""
+    m = re.fullmatch(rb'<script>self\.__next_f\.push\(\[1,(".*")\]\)</script>', element, re.S)
+    if not m:
+        raise ValueError("unexpected list element")
+    text = json.loads(m.group(1).decode("utf-8"))
+    i = text.find('"list":{"content":[')
+    if i < 0:
+        raise ValueError("no list in the element")
+    obj, _ = json.JSONDecoder().raw_decode(text, i + len('"list":'))
+    return obj
+
+
+def saudi_time(text: str | None) -> dt.datetime | None:
+    """NCA times are written without a zone in Saudi time (UTC+3, no daylight saving): the page shows
+    lastUpdatedAt 2026-12-22T07:27:08 as "Last Update at: 22/12/2026 - 7:27 am Saudi time"."""
+    if not text:
+        return None
+    d = dt.datetime.fromisoformat(text)
+    if d.tzinfo is not None:
+        raise ValueError("zoned time where Saudi local time was expected")
+    return d.replace(tzinfo=SAUDI).astimezone(dt.timezone.utc)
+
+
+def collect_nca(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    """Saudi NCA security warnings: the first page of the official list (6 newest, by warningDate).
+
+    The receipt keeps only the exact bytes of the page's data element that holds the list. Rows carry
+    warningDate (published) and lastUpdatedAt (revised), Saudi time converted to UTC. Publication is
+    proven from the oldest listed warningDate when the list is newest first. Revisions are proven only
+    for the listed warnings, from the same time (precision listed_items_only)."""
+    raws, blocker, rows = [], None, []
+    ev = fetch(src["url"])
+    body = ev.pop("_body")
+    info = {}
+    if body and ev.get("status") == 200:
+        try:
+            found = NCA_LIST.findall(body) and [m.group(0) for m in NCA_LIST.finditer(body)]
+            if not found or len(found) != 1:
+                raise ValueError(f"{len(found or [])} list data elements")
+            element = found[0]
+            obj = parse_nca_list(element)
+            if obj.get("number") != 0 or not (obj.get("sort") or {}).get("sorted"):
+                raise ValueError("not the first sorted page")
+            for it in obj.get("content") or []:
+                pub, rev = saudi_time(it.get("warningDate")), saudi_time(it.get("lastUpdatedAt"))
+                rows.append({"id": f"https://nca.gov.sa/en/cert/{int(it['id'])}/", "link": f"https://nca.gov.sa/en/cert/{int(it['id'])}/",
+                             "title": str(it.get("titleEn") or "")[:200], "warning_number": it.get("warningNumber"),
+                             "severity": it.get("severityLevel"),
+                             "published": iso(pub) if pub else None, "published_latest_utc": iso(pub) if pub else None,
+                             "revised": iso(rev) if rev else None, "revised_latest_utc": iso(rev) if rev else None})
+            start = body.find(element)
+            ev.update(full_bytes=ev["bytes"], full_sha256=ev["sha256"], bytes=len(element),
+                      sha256=hashlib.sha256(element).hexdigest(), excerpt_offset=start,
+                      excerpt="exact bytes of the page's data element that holds the warnings list",
+                      kind="nca_list", next=None, rows=rows)
+            raws.append((ev["sha256"], element))
+            nums = [r["warning_number"] for r in rows]
+            info = {"total_elements": obj.get("totalElements"), "page_size": obj.get("size"),
+                    "numbers_consecutive": all(isinstance(a, str) and isinstance(b, str) and a[:5] == b[:5]
+                                               and a[5:].isdigit() and b[5:].isdigit() and int(a[5:]) == int(b[5:]) + 1
+                                               for a, b in zip(nums, nums[1:]))}
+            pubs = [r["published"] for r in rows]
+            if not rows:
+                blocker = "no_rows_at_head"
+            elif any(x is None for x in pubs) or any(r["revised"] is None for r in rows):
+                blocker = "rows_without_time"
+            elif len({r["id"] for r in rows}) != len(rows):
+                blocker = "duplicate_row_id"
+            elif any(a < b for a, b in zip(pubs, pubs[1:])):
+                blocker = "not_ordered_by_published"
+        except (ValueError, KeyError, TypeError, UnicodeDecodeError) as e:
+            ev["error"] = f"parse: {e}"[:300]
+    elif not ev.get("error"):
+        ev["error"] = f"HTTP {ev.get('status')}"
+    if ev.get("error"):
+        blocker = f"page_error: {ev['error']}"
+    axes = {}
+    for a in src["axes"]:
+        res = {"axis": a, "head_retrieved_at": ev["retrieved_at"], "oldest_proven": None, "rows_in_chain": 0,
+               "pages_in_chain": 0, "blocker": blocker,
+               "precision": "time" if a == "published" else "time; listed_items_only", **info}
+        if not blocker:
+            res.update(oldest_proven=rows[-1]["published"], rows_in_chain=len(rows), pages_in_chain=1)
+        axes[a] = res
+    return {"id": src["id"], "check": src["check"], "route": src["route"], "scope_note": src["scope_note"],
+            "axes": axes, "pages": [ev], "stopped_reason": "list_read" if not blocker else "list_blocked",
+            "declared_end": False}, raws
+
+
 def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    if src.get("mode") == "sitemap_urlset":
+        return collect_urlset(src, lookback_hours)
+    if src.get("mode") == "nca_list":
+        return collect_nca(src, lookback_hours)
     if src.get("mode") == "apple_releases":
         return collect_apple(src, lookback_hours)
     if src.get("mode") == "cisa_feeds_and_pages":
