@@ -51,9 +51,11 @@ jobs:
         id: backup
         run: |
           grep -q '"trigger":"hourly-dispatcher"' ticks/tick.json || { echo "run=no" >> "$GITHUB_OUTPUT"; exit 0; }
-          echo "run=yes" >> "$GITHUB_OUTPUT"
           sleep 1800
           git pull -q --rebase origin main
+          # A newer tick (hourly or test) has its own run: no backup then.
+          if ! git diff --quiet "$GITHUB_SHA" HEAD -- ticks/tick.json; then echo "run=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "run=yes" >> "$GITHUB_OUTPUT"
       - name: Collect again
         if: steps.backup.outputs.run == 'yes'
         run: python3 -I -B collector/collect.py
