@@ -19,6 +19,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urljoin, urlsplit
 import xml.etree.ElementTree as ET
+from html import unescape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UA = "cyber-alerts-receipts/1.0 (+https://github.com/abulfateh/cyber-alerts-receipts)"
@@ -26,7 +27,7 @@ MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-COLLECTOR_VERSION = "1.4.0"
+COLLECTOR_VERSION = "1.5.0"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -57,19 +58,30 @@ FEED_PATHS["www.ncsc.gov.uk"] = {"/sitemap.xml"}
 FEED_PATHS["raw.githubusercontent.com"] = {"/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv"}
 FEED_PATHS["www.cyber.gov.au"] = {"/rss/alerts", "/rss/advisories"}
 FEED_PATHS["feeds.feedburner.com"].add("/TheHackersNews")
+# v1.5.0: Apple security releases index and its release notes; CISA per-type feeds and their item pages.
+FEED_PATHS["support.apple.com"] = {"/en-us/100100"}
+FEED_PATHS["www.cisa.gov"] |= {"/cybersecurity-advisories/cybersecurity-advisories.xml",
+                               "/cybersecurity-advisories/analysis-reports.xml", "/cybersecurity-advisories/alerts.xml"}
+PAGE_PATTERNS = {
+    "support.apple.com": re.compile(r"/en-us/\d{5,7}"),
+    "www.cisa.gov": re.compile(r"/news-events/(?:cybersecurity-advisories/aa\d{2}-\d{3}[a-z](?:-\d{1,2})?"
+                               r"|analysis-reports/ar\d{2}-\d{3}[a-z](?:-\d{1,2})?|alerts/\d{4}/\d{2}/\d{2}/[a-z0-9-]{1,200})"),
+}
 FORTINET_HOSTS = {"fortiguard.fortinet.com", "filestore.fortinet.com"}
 CHROME_HOSTS = {"chromereleases.googleblog.com", "feeds.feedburner.com", "www.blogger.com"}
 SINGLE_HOSTS = {"news-web.php.net", "www.php.net", "www.bleepingcomputer.com", "www.securityweek.com",
                 "blog.talosintelligence.com", "unit42.paloaltonetworks.com", "sec.cloudapps.cisco.com",
                 "www.cisa.gov", "cert.europa.eu", "msrc.microsoft.com", "cloudblog.withgoogle.com",
-                "www.ncsc.gov.uk", "raw.githubusercontent.com", "www.cyber.gov.au"}
+                "www.ncsc.gov.uk", "raw.githubusercontent.com", "www.cyber.gov.au", "support.apple.com"}
 
 def allowed_feed_url(url: str, hosts=None) -> bool:
     try:
         u = urlsplit(url)
-        return (u.scheme == "https" and u.hostname in FEED_PATHS
+        return bool(u.scheme == "https" and u.hostname in FEED_PATHS
                 and (hosts is None or u.hostname in hosts)
-                and u.path in FEED_PATHS[u.hostname] and u.port in (None, 443)
+                and (u.path in FEED_PATHS[u.hostname]
+                     or (u.hostname in PAGE_PATTERNS and not u.query and PAGE_PATTERNS[u.hostname].fullmatch(u.path)))
+                and u.port in (None, 443)
                 and not u.username and not u.password and not u.fragment)
     except (ValueError, TypeError):
         return False
@@ -686,7 +698,280 @@ def collect_sitemap(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[st
             "declared_end": not blocker}, raws
 
 
+APPLE_DATE = re.compile(rb"dateTime=([A-Z][a-z]+ \d{1,2}, \d{4})\s*itemprop=['\"]datePublished['\"]")
+CISA_DATE = re.compile(rb'<div\s+class="c-field__label">(Last Revised|Release Date)</div>\s*<div class="c-field__content">'
+                       rb'<time datetime="(\d{4}-\d{2}-\d{2})T[^"]*">')
+
+
+def day_iso(d: dt.date, hours: int = 0) -> str:
+    return iso(dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc) + dt.timedelta(hours=hours))
+
+
+def read_dated_page(url: str, pattern: re.Pattern, pick) -> tuple[dict, bytes | None, dt.date | None, dt.date | None]:
+    """Fetch one page (one retry) and keep only the exact byte range that holds its dates.
+
+    pick(matches) returns (match_for_revised, match_for_published) from all matches of pattern.
+    Returns (evidence, excerpt bytes, revised date, published date)."""
+    for attempt in (1, 2):
+        ev = fetch(url)
+        body = ev.pop("_body")
+        if body and ev.get("status") == 200:
+            break
+        if attempt == 1:
+            time.sleep(2)
+    if not body or ev.get("status") != 200:
+        ev.setdefault("error", f"HTTP {ev.get('status')}")
+        return ev, None, None, None
+    found = list(pattern.finditer(body))
+    try:
+        rev_m, pub_m = pick(found)
+        start = min(rev_m.start(), pub_m.start())
+        end = max(rev_m.end(), pub_m.end())
+        rev_d, pub_d = pick.dates(rev_m), pick.dates(pub_m)
+    except (ValueError, IndexError, TypeError) as e:
+        ev["error"] = f"parse: no date on the page ({e})"[:300]
+        return ev, None, None, None
+    excerpt = body[start:end]
+    try:
+        ev.update(excerpt_offset=start, excerpt=excerpt.decode("utf-8"))
+    except UnicodeDecodeError:
+        ev["error"] = "parse: date field is not UTF-8"
+        return ev, None, None, None
+    return ev, excerpt, rev_d, pub_d
+
+
+def compact(ev: dict) -> dict:
+    """The fields of one page read that go into an inventory bundle."""
+    out = {k: ev[k] for k in ("request_url", "status", "retrieved_at", "bytes", "sha256", "excerpt_offset", "excerpt",
+                              "error", "redirect_status", "redirect_target") if ev.get(k) is not None}
+    if ev.get("redirects"):
+        out["redirects"] = ev["redirects"]
+    if ev.get("final_url") and ev["final_url"] != ev["request_url"]:
+        out["final_url"] = ev["final_url"]
+    return out
+
+
+def bundle_page(records: list[dict], rows: list[dict]) -> tuple[dict, bytes]:
+    """One raw document holding every page read of an inventory (its bytes are what the receipt hashes).
+
+    Each record: the page URL, HTTP status, retrieval time, the full response's byte count and SHA-256,
+    and the exact byte range (offset and text) that holds the page's date fields."""
+    body = json.dumps({"bundle_version": 1, "pages": records}, ensure_ascii=False, indent=0, sort_keys=True).encode("utf-8")
+    times = [r["retrieved_at"] for r in records if r.get("retrieved_at")]
+    ev = {"kind": "inventory_bundle", "request_url": None, "pages_read": len(records),
+          "first_retrieved_at": min(times) if times else None, "last_retrieved_at": max(times) if times else None,
+          "bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(), "rows": rows,
+          "note": "raw/<sha256>.xml is a JSON bundle of every page read: URL, status, time, full byte count and "
+                  "SHA-256, and the exact byte range that holds the date fields"}
+    return ev, body
+
+
+class ApplePick:
+    def __call__(self, found):
+        if len(found) != 1:
+            raise ValueError(f"{len(found)} datePublished fields")
+        return found[0], found[0]
+
+    @staticmethod
+    def dates(m):
+        return dt.datetime.strptime(m.group(1).decode(), "%B %d, %Y").date()
+
+
+class CisaPick:
+    def __call__(self, found):
+        by = {}
+        for m in found:
+            by.setdefault(m.group(1), m)
+        if not by:
+            raise ValueError("no Release Date or Last Revised field")
+        rev = by.get(b"Last Revised") or by[b"Release Date"]
+        return rev, by.get(b"Release Date") or rev
+
+    @staticmethod
+    def dates(m):
+        return dt.date.fromisoformat(m.group(2).decode())
+
+
+def parse_apple_index(body: bytes) -> list[dict]:
+    text = body.decode("utf-8")
+    rows, seen = [], {}
+    for tr in re.findall(r"<tr>(.*?)</tr>", text, re.S):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        if not cells:
+            continue
+        if len(cells) != 3:
+            raise ValueError("an index row does not have three cells")
+        name = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", cells[0]))).strip()
+        m = re.search(r'href="([^"]+)"', cells[0])
+        link = urljoin("https://support.apple.com/", unescape(m.group(1))) if m else None
+        date_text = unescape(re.sub(r"<[^>]+>", " ", cells[2])).strip()
+        d = dt.datetime.strptime(date_text, "%d %b %Y").date()
+        base = link or f"{name}|{d.isoformat()}"
+        seen[base] = seen.get(base, 0) + 1
+        rows.append({"id": base if seen[base] == 1 else f"{base}#{seen[base]}", "title": name[:200], "link": link,
+                     "date": d})
+    if not rows:
+        raise ValueError("no index rows")
+    return rows
+
+
+def inventory_axes(src: dict, head: str | None, blockers: dict, counts: dict, lookback_hours: int) -> dict:
+    out = {}
+    for a in src["axes"]:
+        b = blockers.get(a)
+        res = {"axis": a, "head_retrieved_at": head, "oldest_proven": None, "rows_in_chain": 0, "pages_in_chain": 0,
+               "blocker": b, "precision": "date_with_bound"}
+        if not b:
+            res.update(oldest_proven=iso(parse_time(head) - dt.timedelta(hours=lookback_hours)),
+                       rows_in_chain=counts.get(a, 0), pages_in_chain=counts.get(a + "_pages", 0))
+        out[a] = res
+    return out
+
+
+def collect_apple(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    """Apple security releases: the index (100100) and every release note it links.
+
+    The index lists every release since January 2024 with its date (no time). Each note's own
+    datePublished is the date of its latest revision (checked on 21 December 2026 against the
+    notes' "Entry added/updated" dates). Every note is read on every run, so both axes are proven
+    over [head - lookback_hours, head], where head is the index retrieval time (every note is read
+    after it). A date d is bounded by d + bound_hours (default 48) for the late-arrival test."""
+    bound = src.get("date_bound_hours", 48)
+    raws, pages, blockers = [], [], {}
+    idx = fetch(src["url"])
+    body = idx.pop("_body")
+    head = idx["retrieved_at"]
+    rows = []
+    if body and idx.get("status") == 200:
+        try:
+            rows = parse_apple_index(body)
+            if len(body) <= RAW_KEEP_MAX:
+                raws.append((idx["sha256"], body))
+            else:
+                idx["raw_not_kept"] = "larger than 2 MB"
+        except (ValueError, UnicodeDecodeError) as e:
+            idx["error"] = f"parse: {e}"[:300]
+    elif not idx.get("error"):
+        idx["error"] = f"HTTP {idx.get('status')}"
+    idx["rows"] = [{"id": r["id"], "title": r["title"], "link": r["link"], "published": day_iso(r["date"]),
+                    "published_latest_utc": day_iso(r["date"], bound)} for r in rows]
+    pages.append(idx)
+    if idx.get("error"):
+        blockers = {a: f"index_error: {idx['error']}" for a in src["axes"]}
+        return _record(src, pages, blockers, head, {}, lookback_hours), raws
+    links = list(dict.fromkeys(r["link"] for r in rows if r["link"]))
+    if len(links) > src.get("max_pages", 600):
+        blockers = {a: "too_many_notes" for a in src["axes"]}
+        return _record(src, pages, blockers, head, {}, lookback_hours), raws
+    bad, records, note_rows = [], [], []
+    for link in links:
+        if not allowed_feed_url(link, {"support.apple.com"}):
+            bad.append(link)
+            records.append({"request_url": link, "error": "outside the authorized page scope"})
+            continue
+        time.sleep(src.get("page_pause_seconds", 0.1))
+        ev, excerpt, rev_d, _ = read_dated_page(link, APPLE_DATE, ApplePick())
+        if excerpt is None:
+            bad.append(link)
+        else:
+            note_rows.append({"id": link, "revised": day_iso(rev_d), "revised_latest_utc": day_iso(rev_d, bound)})
+        records.append(compact(ev))
+    bev, bbody = bundle_page(records, note_rows)
+    pages.append(bev)
+    raws.append((bev["sha256"], bbody))
+    if bad:
+        blockers["revised"] = f"note_pages_failed: {len(bad)} of {len(links)}"
+    counts = {"published": len(rows), "published_pages": 1, "revised": len(links) - len(bad), "revised_pages": 1}
+    return _record(src, pages, blockers, head, counts, lookback_hours), raws
+
+
+def collect_cisa_pages(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    """CISA feeds for joint cybersecurity advisories, analysis reports and alerts, plus every item page.
+
+    Each feed lists its newest items with a date only (the time is a 12:00 placeholder), newest first.
+    Publication is proven from (the oldest listed date + 1 day + 6 hours) because items on the oldest
+    date may be cut; the source's value is the latest of its feeds. Every listed item page is read on
+    every run; its Last Revised date (or Release Date) proves revisions of the listed items over
+    [head - lookback_hours, head]. Dates are bounded by date + bound_hours (default 48)."""
+    bound = src.get("date_bound_hours", 48)
+    raws, pages, blockers, starts, items = [], [], {}, [], []
+    head = None
+    for url in src["feeds"]:
+        ev = fetch(url)
+        body = ev.pop("_body")
+        head = head or ev["retrieved_at"]
+        if body and ev.get("status") == 200:
+            try:
+                parsed = parse_feed(body)
+                rows = parsed["rows"]
+                dates = [parse_time(r["published"]).date() if r.get("published") else None for r in rows]
+                if not rows or any(d is None for d in dates):
+                    raise ValueError("rows without a date")
+                if any(a < b for a, b in zip(dates, dates[1:])):
+                    raise ValueError("not ordered by date")
+                for r, d in zip(rows, dates):
+                    r["published"] = day_iso(d)
+                    r["published_latest_utc"] = day_iso(d, bound)
+                ev.update(kind=parsed["kind"], rows=rows)
+                starts.append(day_iso(min(dates), 30))
+                items += [r for r in rows if r.get("link")]
+                if len(body) <= RAW_KEEP_MAX:
+                    raws.append((ev["sha256"], body))
+                else:
+                    ev["raw_not_kept"] = "larger than 2 MB"
+            except (ET.ParseError, ValueError, TypeError) as e:
+                ev["error"] = f"parse: {e}"[:300]
+        elif not ev.get("error"):
+            ev["error"] = f"HTTP {ev.get('status')}"
+        pages.append(ev)
+        if ev.get("error"):
+            blockers = {a: f"feed_error: {ev['error']}" for a in src["axes"]}
+            return _record(src, pages, blockers, head, {}, lookback_hours), raws
+        time.sleep(1)
+    links = list(dict.fromkeys(r["link"] for r in items))
+    bad, records, item_rows = [], [], []
+    for link in links:
+        if not allowed_feed_url(link, {"www.cisa.gov"}):
+            bad.append(link)
+            records.append({"request_url": link, "error": "outside the authorized page scope"})
+            continue
+        time.sleep(src.get("page_pause_seconds", 0.2))
+        ev, excerpt, rev_d, pub_d = read_dated_page(link, CISA_DATE, CisaPick())
+        if excerpt is None:
+            bad.append(link)
+        else:
+            item_rows.append({"id": link, "revised": day_iso(rev_d), "revised_latest_utc": day_iso(rev_d, bound),
+                              "page_release_date": pub_d.isoformat()})
+        records.append(compact(ev))
+    bev, bbody = bundle_page(records, item_rows)
+    pages.append(bev)
+    raws.append((bev["sha256"], bbody))
+    if bad:
+        blockers["revised"] = f"item_pages_failed: {len(bad)} of {len(links)}"
+    rec = _record(src, pages, blockers, head, {"published": len(items), "published_pages": len(src["feeds"]),
+                                                "revised": len(links) - len(bad), "revised_pages": 1}, lookback_hours)
+    pa = rec["axes"].get("published")
+    if pa and not pa["blocker"]:
+        start = max(starts)
+        if parse_time(start) >= parse_time(head):
+            pa.update(blocker="no_complete_date_in_feed", oldest_proven=None, rows_in_chain=0, pages_in_chain=0)
+        else:
+            pa["oldest_proven"] = start
+            pa["precision"] = "date_with_bound; oldest listed date may be cut"
+    return rec, raws
+
+
+def _record(src, pages, blockers, head, counts, lookback_hours):
+    return {"id": src["id"], "check": src["check"], "route": src["route"], "scope_note": src["scope_note"],
+            "axes": inventory_axes(src, head, blockers, counts, lookback_hours), "pages": pages,
+            "stopped_reason": "inventory_read" if not blockers else "inventory_blocked", "declared_end": not blockers}
+
+
 def collect_source(src: dict, lookback_hours: int) -> tuple[dict, list[tuple[str, bytes]]]:
+    if src.get("mode") == "apple_releases":
+        return collect_apple(src, lookback_hours)
+    if src.get("mode") == "cisa_feeds_and_pages":
+        return collect_cisa_pages(src, lookback_hours)
     if src.get("mode") == "sitemap_lastmod":
         return collect_sitemap(src, lookback_hours)
     pages, raws, url = [], [], src["url"]
