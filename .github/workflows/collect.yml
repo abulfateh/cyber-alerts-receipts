@@ -25,7 +25,7 @@ jobs:
   collect:
     if: github.repository == 'abulfateh/cyber-alerts-receipts'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 50
     steps:
       - name: Check out this evidence repository only
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -44,5 +44,24 @@ jobs:
           git add receipts raw
           git diff --cached --quiet && exit 0
           git commit -q -m "Receipts $(date -u +%Y-%m-%dT%H:%M:%SZ) run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Wait 30 minutes (backup receipt if the next hourly tick is missed)
+        if: github.event_name == 'push'
+        id: backup
+        run: |
+          grep -q '"trigger":"hourly-dispatcher"' ticks/tick.json || { echo "run=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          echo "run=yes" >> "$GITHUB_OUTPUT"
+          sleep 1800
+          git pull -q --rebase origin main
+      - name: Collect again
+        if: steps.backup.outputs.run == 'yes'
+        run: python3 -I -B collector/collect.py
+      - name: Commit backup receipts
+        if: steps.backup.outputs.run == 'yes'
+        run: |
+          git add receipts raw
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Receipts $(date -u +%Y-%m-%dT%H:%M:%SZ) run ${GITHUB_RUN_ID} backup"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
           exit 1
