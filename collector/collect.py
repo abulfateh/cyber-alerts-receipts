@@ -27,7 +27,7 @@ MAX_BYTES = 5 * 1024 * 1024
 RAW_KEEP_MAX = 2 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-COLLECTOR_VERSION = "1.5.0"
+COLLECTOR_VERSION = "1.5.1"
 FEED_PATHS = {
     # Fortinet: the PSIRT policy page lists fortiguard.fortinet.com/rss/ir.xml, which answers
     # 302 to filestore.fortinet.com/fortiguard/rss/ir.xml (observed 20 Dec 2026).
@@ -62,6 +62,9 @@ FEED_PATHS["feeds.feedburner.com"].add("/TheHackersNews")
 FEED_PATHS["support.apple.com"] = {"/en-us/100100"}
 FEED_PATHS["www.cisa.gov"] |= {"/cybersecurity-advisories/cybersecurity-advisories.xml",
                                "/cybersecurity-advisories/analysis-reports.xml", "/cybersecurity-advisories/alerts.xml"}
+# v1.5.1: probe-only routes for Singapore CSA (sitemap) and Saudi NCA (security warnings list and one warning).
+FEED_PATHS["www.csa.gov.sg"] = {"/sitemap.xml"}
+FEED_PATHS["nca.gov.sa"] = {"/en/cert/", "/en/cert/8310/"}
 PAGE_PATTERNS = {
     "support.apple.com": re.compile(r"/en-us/\d{5,7}"),
     "www.cisa.gov": re.compile(r"/news-events/(?:cybersecurity-advisories/aa\d{2}-\d{3}[a-z](?:-\d{1,2})?"
@@ -72,7 +75,8 @@ CHROME_HOSTS = {"chromereleases.googleblog.com", "feeds.feedburner.com", "www.bl
 SINGLE_HOSTS = {"news-web.php.net", "www.php.net", "www.bleepingcomputer.com", "www.securityweek.com",
                 "blog.talosintelligence.com", "unit42.paloaltonetworks.com", "sec.cloudapps.cisco.com",
                 "www.cisa.gov", "cert.europa.eu", "msrc.microsoft.com", "cloudblog.withgoogle.com",
-                "www.ncsc.gov.uk", "raw.githubusercontent.com", "www.cyber.gov.au", "support.apple.com"}
+                "www.ncsc.gov.uk", "raw.githubusercontent.com", "www.cyber.gov.au", "support.apple.com",
+                "www.csa.gov.sg", "nca.gov.sa"}
 
 def allowed_feed_url(url: str, hosts=None) -> bool:
     try:
@@ -196,6 +200,8 @@ def fetch(url: str) -> dict:
             out.update(status=resp.status, final_url=resp.geturl(),
                        date_header=resp.headers.get("Date"), last_modified=resp.headers.get("Last-Modified"),
                        etag=resp.headers.get("ETag"), content_type=resp.headers.get("Content-Type"))
+            if resp.headers.get("Age") is not None:
+                out["age"] = resp.headers.get("Age")
     except urllib.error.HTTPError as e:
         out.update(status=e.code, final_url=e.geturl(), date_header=e.headers.get("Date") if e.headers else None,
                    retry_after=e.headers.get("Retry-After") if e.headers else None, error=f"HTTP {e.code}")
