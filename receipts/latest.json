@@ -1,12 +1,12 @@
 {
  "collector_version": "1.6.0",
- "run_started_at": "2026-12-22T16:13:06.338Z",
- "github_run_id": "51098910215",
- "github_sha": "421494d268e3543bc5920802e0edab6461e01963",
+ "run_started_at": "2026-12-22T16:19:42.649Z",
+ "github_run_id": "51107707014",
+ "github_sha": "209470566816ce174e28fdd610e6eeaeae9afa7f",
  "github_event_name": "push",
- "dispatch_trigger": "hourly-dispatcher",
+ "dispatch_trigger": "push-test",
  "github_actor": "abulfateh",
- "tick_requested_at": "2026-12-22T15:41:00.655Z",
+ "tick_requested_at": "2026-12-22T16:19:25.877Z",
  "lookback_hours": 48,
  "sources": [
   {
@@ -17,7 +17,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:13:08.026Z",
+     "head_retrieved_at": "2026-12-22T16:19:43.817Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -26,7 +26,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:08.026Z",
+     "head_retrieved_at": "2026-12-22T16:19:43.817Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -37,7 +37,7 @@
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-22T16:13:06.339Z",
+     "requested_at": "2026-12-22T16:19:42.649Z",
      "redirects": [
       {
        "status": 302,
@@ -46,13 +46,13 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Tue, 22 Dec 2026 16:13:07 GMT",
-     "last_modified": "Tue, 22 Dec 2026 16:00:13 GMT",
-     "etag": "\"6b2a9e8d-c46d\"",
+     "date_header": "Tue, 22 Dec 2026 16:19:43 GMT",
+     "last_modified": "Tue, 22 Dec 2026 16:15:12 GMT",
+     "etag": "\"6b2aa210-c46d\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-22T16:13:08.026Z",
+     "retrieved_at": "2026-12-22T16:19:43.817Z",
      "bytes": 50285,
-     "sha256": "6467d61da1852829d5aa841b75750c8f2d4c083c7b8fba87f16e636710b3b64c",
+     "sha256": "5b49939efd5fa7e0af4a23b57d6e2d65b9667c30bfff015cf2d81bf74a1899a6",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -672,7 +672,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:08.296Z",
+     "head_retrieved_at": "2026-12-22T16:19:44.139Z",
      "oldest_proven": "2026-12-09T19:43:33Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -682,15 +682,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-22T16:13:08.028Z",
+     "requested_at": "2026-12-22T16:19:43.818Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Tue, 22 Dec 2026 16:13:08 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:44 GMT",
      "last_modified": "Tue, 22 Dec 2026 06:54:50 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-22T16:13:08.296Z",
+     "retrieved_at": "2026-12-22T16:19:44.139Z",
      "bytes": 688219,
      "sha256": "3a8d904b7e026706289ef731d818bc3ec16ce508cd4c5c1b99f9088d8a68ceae",
      "kind": "atom",
@@ -887,7 +887,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-22T16:13:08.609Z",
+     "head_retrieved_at": "2026-12-22T16:19:44.444Z",
      "oldest_proven": "2026-12-09T19:43:33Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -897,15 +897,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-22T16:13:08.303Z",
+     "requested_at": "2026-12-22T16:19:44.145Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Tue, 22 Dec 2026 16:13:08 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:44 GMT",
      "last_modified": "Tue, 22 Dec 2026 06:54:50 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-22T16:13:08.609Z",
+     "retrieved_at": "2026-12-22T16:19:44.444Z",
      "bytes": 688259,
      "sha256": "755b3bdd0b74f558b37af20e9f96d3c4599bcf6d0cbae55b82e0165b15068ded",
      "kind": "atom",
@@ -1102,7 +1102,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:09.021Z",
+     "head_retrieved_at": "2026-12-22T16:19:44.699Z",
      "oldest_proven": "2026-07-30T15:13:40Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -1112,15 +1112,15 @@
    "pages": [
     {
      "request_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "requested_at": "2026-12-22T16:13:08.616Z",
+     "requested_at": "2026-12-22T16:19:44.449Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "date_header": "Tue, 22 Dec 2026 16:13:08 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:44 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/xml;charset=UTF-8",
-     "retrieved_at": "2026-12-22T16:13:09.021Z",
+     "retrieved_at": "2026-12-22T16:19:44.699Z",
      "bytes": 6609,
      "sha256": "e02c43c8a914cbaa5d9c08835b4f981df7c35351884b152b324f2d23ee62d41a",
      "kind": "rss",
@@ -1402,7 +1402,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:09.640Z",
+     "head_retrieved_at": "2026-12-22T16:19:45.579Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1410,7 +1410,7 @@
     },
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-22T16:13:09.640Z",
+     "head_retrieved_at": "2026-12-22T16:19:45.579Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1420,15 +1420,15 @@
    "pages": [
     {
      "request_url": "https://www.php.net/feed.atom",
-     "requested_at": "2026-12-22T16:13:09.022Z",
+     "requested_at": "2026-12-22T16:19:44.699Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.php.net/feed.atom",
-     "date_header": "Tue, 22 Dec 2026 16:13:09 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:44 GMT",
      "last_modified": "Tue, 22 Dec 2026 15:50:20 GMT",
      "etag": "W/\"174f44-6633aee75c0a8\"",
      "content_type": "application/atom+xml",
-     "retrieved_at": "2026-12-22T16:13:09.640Z",
+     "retrieved_at": "2026-12-22T16:19:45.579Z",
      "bytes": 1527620,
      "sha256": "d995744202ac01333d32a09e20b16267a6233a68b4e2b77da023ede19fb2c44f",
      "kind": "atom",
@@ -7792,7 +7792,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:09.912Z",
+     "head_retrieved_at": "2026-12-22T16:19:45.727Z",
      "oldest_proven": "2026-12-20T15:26:44Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -7802,18 +7802,18 @@
    "pages": [
     {
      "request_url": "https://www.bleepingcomputer.com/feed/",
-     "requested_at": "2026-12-22T16:13:09.701Z",
+     "requested_at": "2026-12-22T16:19:45.633Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.bleepingcomputer.com/feed/",
-     "date_header": "Tue, 22 Dec 2026 16:13:09 GMT",
-     "last_modified": "Tue, 22 Dec 2026 16:04:53 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:45 GMT",
+     "last_modified": "Tue, 22 Dec 2026 16:14:54 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "age": "195",
-     "retrieved_at": "2026-12-22T16:13:09.912Z",
+     "age": "291",
+     "retrieved_at": "2026-12-22T16:19:45.727Z",
      "bytes": 12882,
-     "sha256": "42c1c49ef6e0635513aeb9e6bd451edf90abf9be453b3da974e9011a97dd2ecc",
+     "sha256": "28bbb8ea7e9a54dc8f4d22ef8e39149d3a878cc3f57713adc80bd8dfd79a9f06",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -8013,7 +8013,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:10.070Z",
+     "head_retrieved_at": "2026-12-22T16:19:45.835Z",
      "oldest_proven": "2026-12-21T16:59:49Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -8023,16 +8023,16 @@
    "pages": [
     {
      "request_url": "https://www.securityweek.com/feed/",
-     "requested_at": "2026-12-22T16:13:09.913Z",
+     "requested_at": "2026-12-22T16:19:45.728Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.securityweek.com/feed/",
-     "date_header": "Tue, 22 Dec 2026 16:13:10 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:45 GMT",
      "last_modified": "Tue, 22 Dec 2026 14:30:00 GMT",
      "etag": "W/\"9a384552e3db5e0cbd897d45a45dad0e\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "age": "358",
-     "retrieved_at": "2026-12-22T16:13:10.070Z",
+     "age": "153",
+     "retrieved_at": "2026-12-22T16:19:45.835Z",
      "bytes": 11834,
      "sha256": "e0e78d130ec9d9ec212434b89819b25e9baf8f841421d2582407e22ef5acebde",
      "kind": "rss",
@@ -8174,7 +8174,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:10.292Z",
+     "head_retrieved_at": "2026-12-22T16:19:46.218Z",
      "oldest_proven": "2026-12-16T18:49:03Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -8184,15 +8184,15 @@
    "pages": [
     {
      "request_url": "https://feeds.feedburner.com/TheHackersNews",
-     "requested_at": "2026-12-22T16:13:10.070Z",
+     "requested_at": "2026-12-22T16:19:45.835Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://feeds.feedburner.com/TheHackersNews",
-     "date_header": "Tue, 22 Dec 2026 16:13:10 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:46 GMT",
      "last_modified": "Tue, 22 Dec 2026 15:53:02 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:10.292Z",
+     "retrieved_at": "2026-12-22T16:19:46.218Z",
      "bytes": 59797,
      "sha256": "5ee5906c581ca68f7d60355dac3666a059e17613b162a58852cb97b71393beff",
      "kind": "rss",
@@ -8814,7 +8814,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:10.508Z",
+     "head_retrieved_at": "2026-12-22T16:19:46.341Z",
      "oldest_proven": "2026-11-18T11:00:00Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -8824,16 +8824,16 @@
    "pages": [
     {
      "request_url": "https://blog.talosintelligence.com/rss/",
-     "requested_at": "2026-12-22T16:13:10.294Z",
+     "requested_at": "2026-12-22T16:19:46.219Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://blog.talosintelligence.com/rss/",
-     "date_header": "Tue, 22 Dec 2026 16:13:10 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:46 GMT",
      "last_modified": null,
      "etag": "W/\"9035b-Ei9hBitdHMiaPq2qUpIqfWNPtwI\"",
      "content_type": "application/rss+xml; charset=utf-8",
-     "age": "90491",
-     "retrieved_at": "2026-12-22T16:13:10.508Z",
+     "age": "90887",
+     "retrieved_at": "2026-12-22T16:19:46.341Z",
      "bytes": 590683,
      "sha256": "bf5513f4f3b4371455c2c90ac5f3f1ddefd568ad8fad3f24047fc04e4b0453a8",
      "kind": "rss",
@@ -9035,7 +9035,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:10.743Z",
+     "head_retrieved_at": "2026-12-22T16:19:46.464Z",
      "oldest_proven": "2026-11-25T15:00:09Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -9045,15 +9045,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/feed/",
-     "requested_at": "2026-12-22T16:13:10.512Z",
+     "requested_at": "2026-12-22T16:19:46.344Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/feed/",
-     "date_header": "Tue, 22 Dec 2026 16:13:10 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:46 GMT",
      "last_modified": "Tue, 22 Dec 2026 07:12:24 GMT",
      "etag": "\"053cd7aaf03c49b67feaceef89723bd2-gzip\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-22T16:13:10.743Z",
+     "retrieved_at": "2026-12-22T16:19:46.464Z",
      "bytes": 23928,
      "sha256": "6c2a0e1ebfa978eb874b3678d40df4450989484d3a92ccf1840ba7b82428a188",
      "kind": "rss",
@@ -9255,7 +9255,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:13:11.353Z",
+     "head_retrieved_at": "2026-12-22T16:19:46.992Z",
      "oldest_proven": "2026-10-08T04:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -9264,7 +9264,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:11.353Z",
+     "head_retrieved_at": "2026-12-22T16:19:46.992Z",
      "oldest_proven": "2026-10-08T04:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -9275,15 +9275,15 @@
    "pages": [
     {
      "request_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "requested_at": "2026-12-22T16:13:10.743Z",
+     "requested_at": "2026-12-22T16:19:46.464Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "date_header": "Tue, 22 Dec 2026 16:13:11 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:46 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/xml;charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:11.353Z",
+     "retrieved_at": "2026-12-22T16:19:46.992Z",
      "bytes": 144987,
      "sha256": "d884e06b0707169aeca22eceeae35ee8360a7fe3564750e153749f7dcf03f3de",
      "kind": "rss",
@@ -10005,7 +10005,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:11.642Z",
+     "head_retrieved_at": "2026-12-22T16:19:47.188Z",
      "oldest_proven": "2026-12-15T12:00:00Z",
      "rows_in_chain": 30,
      "pages_in_chain": 1,
@@ -10015,15 +10015,15 @@
    "pages": [
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "requested_at": "2026-12-22T16:13:11.355Z",
+     "requested_at": "2026-12-22T16:19:46.994Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "date_header": "Tue, 22 Dec 2026 16:13:11 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:47 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:11.642Z",
+     "retrieved_at": "2026-12-22T16:19:47.188Z",
      "bytes": 3028400,
      "sha256": "e0bda815ab0687203d46611d42def7d6c257dcf149a1cc53410c2fbd3721be71",
      "kind": "rss",
@@ -10405,7 +10405,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:12.494Z",
+     "head_retrieved_at": "2026-12-22T16:19:48.104Z",
      "oldest_proven": "2026-11-12T17:20:53Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -10414,7 +10414,7 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:13:12.494Z",
+     "head_retrieved_at": "2026-12-22T16:19:48.104Z",
      "oldest_proven": "2026-11-12T17:20:53Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -10425,15 +10425,15 @@
    "pages": [
     {
      "request_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "requested_at": "2026-12-22T16:13:11.686Z",
+     "requested_at": "2026-12-22T16:19:47.224Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "date_header": "Tue, 22 Dec 2026 16:13:12 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:48 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:12.494Z",
+     "retrieved_at": "2026-12-22T16:19:48.104Z",
      "bytes": 10897,
      "sha256": "702d5ec5fe748ca0a3b20b35b3a576f53604cf1b26515e63aa4311e396387808",
      "kind": "rss",
@@ -10575,7 +10575,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:13.251Z",
+     "head_retrieved_at": "2026-12-22T16:19:48.742Z",
      "oldest_proven": "2026-11-16T23:00:55Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -10585,15 +10585,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=date&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "requested_at": "2026-12-22T16:13:12.495Z",
+     "requested_at": "2026-12-22T16:19:48.105Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=date&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "date_header": "Tue, 22 Dec 2026 16:13:13 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:48 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/json; charset=UTF-8",
-     "retrieved_at": "2026-12-22T16:13:13.251Z",
+     "retrieved_at": "2026-12-22T16:19:48.742Z",
      "bytes": 5189,
      "sha256": "e4166dbf800f865660f9a381b7c6b6ec07d1fa4031b2dc3afd4d16b45832c20e",
      "kind": "wp_rest",
@@ -10755,7 +10755,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-22T16:13:13.889Z",
+     "head_retrieved_at": "2026-12-22T16:19:49.339Z",
      "oldest_proven": "2026-12-08T19:00:50Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -10765,15 +10765,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "requested_at": "2026-12-22T16:13:13.252Z",
+     "requested_at": "2026-12-22T16:19:48.742Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "date_header": "Tue, 22 Dec 2026 16:13:13 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:49 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/json; charset=UTF-8",
-     "retrieved_at": "2026-12-22T16:13:13.889Z",
+     "retrieved_at": "2026-12-22T16:19:49.339Z",
      "bytes": 5192,
      "sha256": "f459104db143134993852e7d3f7eaa650b867e9aa472841f5a2dadfcacca8b05",
      "kind": "wp_rest",
@@ -10935,7 +10935,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:13:14.361Z",
+     "head_retrieved_at": "2026-12-22T16:19:49.846Z",
      "oldest_proven": "2026-12-09T08:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -10944,7 +10944,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:14.361Z",
+     "head_retrieved_at": "2026-12-22T16:19:49.846Z",
      "oldest_proven": "2026-12-09T08:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -10955,15 +10955,15 @@
    "pages": [
     {
      "request_url": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
-     "requested_at": "2026-12-22T16:13:13.889Z",
+     "requested_at": "2026-12-22T16:19:49.339Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
-     "date_header": "Tue, 22 Dec 2026 16:13:14 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:49 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": null,
-     "retrieved_at": "2026-12-22T16:13:14.361Z",
+     "retrieved_at": "2026-12-22T16:19:49.846Z",
      "bytes": 11176,
      "sha256": "4250249ff3dc07602bd6c0d08ac0f269c9b3e4860cf2e4f6fc94e198233bd1cc",
      "full_bytes": 635077,
@@ -12384,39 +12384,39 @@
    "id": "msrc_csaf_vex_index",
    "check": "msrc",
    "route": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-   "scope_note": "Official MSRC CSAF VEX change index: every document with its last change time to the second, newest first. The receipt keeps an exact prefix of the file.",
+   "scope_note": "Official MSRC CSAF VEX change index: every document with its last change time to the second, newest first. The receipt keeps an exact prefix of the file. 24-hour slack from 22 Dec 2026: a batch of 177 VEX rows stamped 01:17Z on 22 Dec 2026 was first listed after 02:44Z.",
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:13:15.379Z",
-     "oldest_proven": "2026-12-20T14:10:20Z",
+     "head_retrieved_at": "2026-12-22T16:19:50.805Z",
+     "oldest_proven": "2026-12-21T14:10:20Z",
      "rows_in_chain": 238,
      "pages_in_chain": 1,
      "blocker": null,
-     "slack_hours": 0
+     "slack_hours": 24
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:15.379Z",
-     "oldest_proven": "2026-12-20T14:10:20Z",
+     "head_retrieved_at": "2026-12-22T16:19:50.805Z",
+     "oldest_proven": "2026-12-21T14:10:20Z",
      "rows_in_chain": 238,
      "pages_in_chain": 1,
      "blocker": null,
-     "slack_hours": 0
+     "slack_hours": 24
     }
    },
    "pages": [
     {
      "request_url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-     "requested_at": "2026-12-22T16:13:14.364Z",
+     "requested_at": "2026-12-22T16:19:49.848Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-     "date_header": "Tue, 22 Dec 2026 16:13:15 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:50 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": null,
-     "retrieved_at": "2026-12-22T16:13:15.379Z",
+     "retrieved_at": "2026-12-22T16:19:50.805Z",
      "bytes": 13260,
      "sha256": "2261c70b18af7bb112618fa1d9a5dbff56ff72780ea538381d4f5f1bf5f40a86",
      "full_bytes": 1878616,
@@ -12429,1667 +12429,1667 @@
        "id": "2026/msrc_cve-2026-141751.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141751.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-141823.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141823.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-141858.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141858.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-141800.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141800.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-141908.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141908.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-141842.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141842.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-141702.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141702.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-153237.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-153237.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-153241.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-153241.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-141762.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141762.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155242.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155242.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155251.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155251.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155244.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155244.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155248.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155248.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155247.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155247.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155250.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155250.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155255.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155255.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155252.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155252.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155257.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155257.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155256.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155256.json",
        "time_utc": "2026-12-22T08:00:00Z",
-       "revised_latest_utc": "2026-12-22T08:00:00Z",
-       "published_latest_utc": "2026-12-22T08:00:00Z"
+       "revised_latest_utc": "2026-12-23T08:00:00Z",
+       "published_latest_utc": "2026-12-23T08:00:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-155918.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155918.json",
        "time_utc": "2026-12-22T01:17:06Z",
-       "revised_latest_utc": "2026-12-22T01:17:06Z",
-       "published_latest_utc": "2026-12-22T01:17:06Z"
+       "revised_latest_utc": "2026-12-23T01:17:06Z",
+       "published_latest_utc": "2026-12-23T01:17:06Z"
       },
       {
        "id": "2026/msrc_cve-2026-155915.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155915.json",
        "time_utc": "2026-12-22T01:17:02Z",
-       "revised_latest_utc": "2026-12-22T01:17:02Z",
-       "published_latest_utc": "2026-12-22T01:17:02Z"
+       "revised_latest_utc": "2026-12-23T01:17:02Z",
+       "published_latest_utc": "2026-12-23T01:17:02Z"
       },
       {
        "id": "2026/msrc_cve-2026-155799.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155799.json",
        "time_utc": "2026-12-22T01:16:56Z",
-       "revised_latest_utc": "2026-12-22T01:16:56Z",
-       "published_latest_utc": "2026-12-22T01:16:56Z"
+       "revised_latest_utc": "2026-12-23T01:16:56Z",
+       "published_latest_utc": "2026-12-23T01:16:56Z"
       },
       {
        "id": "2026/msrc_cve-2026-155765.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155765.json",
        "time_utc": "2026-12-22T01:16:52Z",
-       "revised_latest_utc": "2026-12-22T01:16:52Z",
-       "published_latest_utc": "2026-12-22T01:16:52Z"
+       "revised_latest_utc": "2026-12-23T01:16:52Z",
+       "published_latest_utc": "2026-12-23T01:16:52Z"
       },
       {
        "id": "2026/msrc_cve-2026-155736.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155736.json",
        "time_utc": "2026-12-22T01:16:46Z",
-       "revised_latest_utc": "2026-12-22T01:16:46Z",
-       "published_latest_utc": "2026-12-22T01:16:46Z"
+       "revised_latest_utc": "2026-12-23T01:16:46Z",
+       "published_latest_utc": "2026-12-23T01:16:46Z"
       },
       {
        "id": "2026/msrc_cve-2026-155735.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155735.json",
        "time_utc": "2026-12-22T01:16:40Z",
-       "revised_latest_utc": "2026-12-22T01:16:40Z",
-       "published_latest_utc": "2026-12-22T01:16:40Z"
+       "revised_latest_utc": "2026-12-23T01:16:40Z",
+       "published_latest_utc": "2026-12-23T01:16:40Z"
       },
       {
        "id": "2026/msrc_cve-2026-155725.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155725.json",
        "time_utc": "2026-12-22T01:16:36Z",
-       "revised_latest_utc": "2026-12-22T01:16:36Z",
-       "published_latest_utc": "2026-12-22T01:16:36Z"
+       "revised_latest_utc": "2026-12-23T01:16:36Z",
+       "published_latest_utc": "2026-12-23T01:16:36Z"
       },
       {
        "id": "2026/msrc_cve-2026-155683.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155683.json",
        "time_utc": "2026-12-22T01:16:32Z",
-       "revised_latest_utc": "2026-12-22T01:16:32Z",
-       "published_latest_utc": "2026-12-22T01:16:32Z"
+       "revised_latest_utc": "2026-12-23T01:16:32Z",
+       "published_latest_utc": "2026-12-23T01:16:32Z"
       },
       {
        "id": "2026/msrc_cve-2026-155674.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155674.json",
        "time_utc": "2026-12-22T01:16:29Z",
-       "revised_latest_utc": "2026-12-22T01:16:29Z",
-       "published_latest_utc": "2026-12-22T01:16:29Z"
+       "revised_latest_utc": "2026-12-23T01:16:29Z",
+       "published_latest_utc": "2026-12-23T01:16:29Z"
       },
       {
        "id": "2026/msrc_cve-2026-155652.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155652.json",
        "time_utc": "2026-12-22T01:16:24Z",
-       "revised_latest_utc": "2026-12-22T01:16:24Z",
-       "published_latest_utc": "2026-12-22T01:16:24Z"
+       "revised_latest_utc": "2026-12-23T01:16:24Z",
+       "published_latest_utc": "2026-12-23T01:16:24Z"
       },
       {
        "id": "2026/msrc_cve-2026-155651.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155651.json",
        "time_utc": "2026-12-22T01:16:20Z",
-       "revised_latest_utc": "2026-12-22T01:16:20Z",
-       "published_latest_utc": "2026-12-22T01:16:20Z"
+       "revised_latest_utc": "2026-12-23T01:16:20Z",
+       "published_latest_utc": "2026-12-23T01:16:20Z"
       },
       {
        "id": "2026/msrc_cve-2026-155650.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155650.json",
        "time_utc": "2026-12-22T01:16:15Z",
-       "revised_latest_utc": "2026-12-22T01:16:15Z",
-       "published_latest_utc": "2026-12-22T01:16:15Z"
+       "revised_latest_utc": "2026-12-23T01:16:15Z",
+       "published_latest_utc": "2026-12-23T01:16:15Z"
       },
       {
        "id": "2026/msrc_cve-2026-155649.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155649.json",
        "time_utc": "2026-12-22T01:16:11Z",
-       "revised_latest_utc": "2026-12-22T01:16:11Z",
-       "published_latest_utc": "2026-12-22T01:16:11Z"
+       "revised_latest_utc": "2026-12-23T01:16:11Z",
+       "published_latest_utc": "2026-12-23T01:16:11Z"
       },
       {
        "id": "2026/msrc_cve-2026-155441.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155441.json",
        "time_utc": "2026-12-22T01:16:08Z",
-       "revised_latest_utc": "2026-12-22T01:16:08Z",
-       "published_latest_utc": "2026-12-22T01:16:08Z"
+       "revised_latest_utc": "2026-12-23T01:16:08Z",
+       "published_latest_utc": "2026-12-23T01:16:08Z"
       },
       {
        "id": "2026/msrc_cve-2026-155377.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155377.json",
        "time_utc": "2026-12-22T01:16:02Z",
-       "revised_latest_utc": "2026-12-22T01:16:02Z",
-       "published_latest_utc": "2026-12-22T01:16:02Z"
+       "revised_latest_utc": "2026-12-23T01:16:02Z",
+       "published_latest_utc": "2026-12-23T01:16:02Z"
       },
       {
        "id": "2026/msrc_cve-2026-155352.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155352.json",
        "time_utc": "2026-12-22T01:15:56Z",
-       "revised_latest_utc": "2026-12-22T01:15:56Z",
-       "published_latest_utc": "2026-12-22T01:15:56Z"
+       "revised_latest_utc": "2026-12-23T01:15:56Z",
+       "published_latest_utc": "2026-12-23T01:15:56Z"
       },
       {
        "id": "2026/msrc_cve-2026-154344.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154344.json",
        "time_utc": "2026-12-22T01:15:39Z",
-       "revised_latest_utc": "2026-12-22T01:15:39Z",
-       "published_latest_utc": "2026-12-22T01:15:39Z"
+       "revised_latest_utc": "2026-12-23T01:15:39Z",
+       "published_latest_utc": "2026-12-23T01:15:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-154343.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154343.json",
        "time_utc": "2026-12-22T01:15:36Z",
-       "revised_latest_utc": "2026-12-22T01:15:36Z",
-       "published_latest_utc": "2026-12-22T01:15:36Z"
+       "revised_latest_utc": "2026-12-23T01:15:36Z",
+       "published_latest_utc": "2026-12-23T01:15:36Z"
       },
       {
        "id": "2026/msrc_cve-2026-154342.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154342.json",
        "time_utc": "2026-12-22T01:15:31Z",
-       "revised_latest_utc": "2026-12-22T01:15:31Z",
-       "published_latest_utc": "2026-12-22T01:15:31Z"
+       "revised_latest_utc": "2026-12-23T01:15:31Z",
+       "published_latest_utc": "2026-12-23T01:15:31Z"
       },
       {
        "id": "2026/msrc_cve-2026-154341.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154341.json",
        "time_utc": "2026-12-22T01:15:27Z",
-       "revised_latest_utc": "2026-12-22T01:15:27Z",
-       "published_latest_utc": "2026-12-22T01:15:27Z"
+       "revised_latest_utc": "2026-12-23T01:15:27Z",
+       "published_latest_utc": "2026-12-23T01:15:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-154324.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154324.json",
        "time_utc": "2026-12-22T01:15:24Z",
-       "revised_latest_utc": "2026-12-22T01:15:24Z",
-       "published_latest_utc": "2026-12-22T01:15:24Z"
+       "revised_latest_utc": "2026-12-23T01:15:24Z",
+       "published_latest_utc": "2026-12-23T01:15:24Z"
       },
       {
        "id": "2026/msrc_cve-2026-154296.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154296.json",
        "time_utc": "2026-12-22T01:15:20Z",
-       "revised_latest_utc": "2026-12-22T01:15:20Z",
-       "published_latest_utc": "2026-12-22T01:15:20Z"
+       "revised_latest_utc": "2026-12-23T01:15:20Z",
+       "published_latest_utc": "2026-12-23T01:15:20Z"
       },
       {
        "id": "2026/msrc_cve-2026-154295.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154295.json",
        "time_utc": "2026-12-22T01:15:11Z",
-       "revised_latest_utc": "2026-12-22T01:15:11Z",
-       "published_latest_utc": "2026-12-22T01:15:11Z"
+       "revised_latest_utc": "2026-12-23T01:15:11Z",
+       "published_latest_utc": "2026-12-23T01:15:11Z"
       },
       {
        "id": "2026/msrc_cve-2026-154291.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154291.json",
        "time_utc": "2026-12-22T01:14:53Z",
-       "revised_latest_utc": "2026-12-22T01:14:53Z",
-       "published_latest_utc": "2026-12-22T01:14:53Z"
+       "revised_latest_utc": "2026-12-23T01:14:53Z",
+       "published_latest_utc": "2026-12-23T01:14:53Z"
       },
       {
        "id": "2026/msrc_cve-2026-153398.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-153398.json",
        "time_utc": "2026-12-22T01:14:47Z",
-       "revised_latest_utc": "2026-12-22T01:14:47Z",
-       "published_latest_utc": "2026-12-22T01:14:47Z"
+       "revised_latest_utc": "2026-12-23T01:14:47Z",
+       "published_latest_utc": "2026-12-23T01:14:47Z"
       },
       {
        "id": "2026/msrc_cve-2026-152758.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-152758.json",
        "time_utc": "2026-12-22T01:14:42Z",
-       "revised_latest_utc": "2026-12-22T01:14:42Z",
-       "published_latest_utc": "2026-12-22T01:14:42Z"
+       "revised_latest_utc": "2026-12-23T01:14:42Z",
+       "published_latest_utc": "2026-12-23T01:14:42Z"
       },
       {
        "id": "2026/msrc_cve-2026-152363.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-152363.json",
        "time_utc": "2026-12-22T01:14:39Z",
-       "revised_latest_utc": "2026-12-22T01:14:39Z",
-       "published_latest_utc": "2026-12-22T01:14:39Z"
+       "revised_latest_utc": "2026-12-23T01:14:39Z",
+       "published_latest_utc": "2026-12-23T01:14:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-151872.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-151872.json",
        "time_utc": "2026-12-22T01:14:34Z",
-       "revised_latest_utc": "2026-12-22T01:14:34Z",
-       "published_latest_utc": "2026-12-22T01:14:34Z"
+       "revised_latest_utc": "2026-12-23T01:14:34Z",
+       "published_latest_utc": "2026-12-23T01:14:34Z"
       },
       {
        "id": "2026/msrc_cve-2026-151779.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-151779.json",
        "time_utc": "2026-12-22T01:14:30Z",
-       "revised_latest_utc": "2026-12-22T01:14:30Z",
-       "published_latest_utc": "2026-12-22T01:14:30Z"
+       "revised_latest_utc": "2026-12-23T01:14:30Z",
+       "published_latest_utc": "2026-12-23T01:14:30Z"
       },
       {
        "id": "2026/msrc_cve-2026-151701.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-151701.json",
        "time_utc": "2026-12-22T01:14:21Z",
-       "revised_latest_utc": "2026-12-22T01:14:21Z",
-       "published_latest_utc": "2026-12-22T01:14:21Z"
+       "revised_latest_utc": "2026-12-23T01:14:21Z",
+       "published_latest_utc": "2026-12-23T01:14:21Z"
       },
       {
        "id": "2026/msrc_cve-2026-150192.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-150192.json",
        "time_utc": "2026-12-22T01:14:17Z",
-       "revised_latest_utc": "2026-12-22T01:14:17Z",
-       "published_latest_utc": "2026-12-22T01:14:17Z"
+       "revised_latest_utc": "2026-12-23T01:14:17Z",
+       "published_latest_utc": "2026-12-23T01:14:17Z"
       },
       {
        "id": "2026/msrc_cve-2026-150191.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-150191.json",
        "time_utc": "2026-12-22T01:14:12Z",
-       "revised_latest_utc": "2026-12-22T01:14:12Z",
-       "published_latest_utc": "2026-12-22T01:14:12Z"
+       "revised_latest_utc": "2026-12-23T01:14:12Z",
+       "published_latest_utc": "2026-12-23T01:14:12Z"
       },
       {
        "id": "2026/msrc_cve-2026-146241.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-146241.json",
        "time_utc": "2026-12-22T01:14:08Z",
-       "revised_latest_utc": "2026-12-22T01:14:08Z",
-       "published_latest_utc": "2026-12-22T01:14:08Z"
+       "revised_latest_utc": "2026-12-23T01:14:08Z",
+       "published_latest_utc": "2026-12-23T01:14:08Z"
       },
       {
        "id": "2026/msrc_cve-2026-146085.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-146085.json",
        "time_utc": "2026-12-22T01:14:03Z",
-       "revised_latest_utc": "2026-12-22T01:14:03Z",
-       "published_latest_utc": "2026-12-22T01:14:03Z"
+       "revised_latest_utc": "2026-12-23T01:14:03Z",
+       "published_latest_utc": "2026-12-23T01:14:03Z"
       },
       {
        "id": "2026/msrc_cve-2026-145972.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-145972.json",
        "time_utc": "2026-12-22T01:13:59Z",
-       "revised_latest_utc": "2026-12-22T01:13:59Z",
-       "published_latest_utc": "2026-12-22T01:13:59Z"
+       "revised_latest_utc": "2026-12-23T01:13:59Z",
+       "published_latest_utc": "2026-12-23T01:13:59Z"
       },
       {
        "id": "2026/msrc_cve-2026-141404.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141404.json",
        "time_utc": "2026-12-22T01:13:56Z",
-       "revised_latest_utc": "2026-12-22T01:13:56Z",
-       "published_latest_utc": "2026-12-22T01:13:56Z"
+       "revised_latest_utc": "2026-12-23T01:13:56Z",
+       "published_latest_utc": "2026-12-23T01:13:56Z"
       },
       {
        "id": "2026/msrc_cve-2026-140065.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-140065.json",
        "time_utc": "2026-12-22T01:13:51Z",
-       "revised_latest_utc": "2026-12-22T01:13:51Z",
-       "published_latest_utc": "2026-12-22T01:13:51Z"
+       "revised_latest_utc": "2026-12-23T01:13:51Z",
+       "published_latest_utc": "2026-12-23T01:13:51Z"
       },
       {
        "id": "2026/msrc_cve-2026-138785.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-138785.json",
        "time_utc": "2026-12-22T01:13:46Z",
-       "revised_latest_utc": "2026-12-22T01:13:46Z",
-       "published_latest_utc": "2026-12-22T01:13:46Z"
+       "revised_latest_utc": "2026-12-23T01:13:46Z",
+       "published_latest_utc": "2026-12-23T01:13:46Z"
       },
       {
        "id": "2026/msrc_cve-2026-138782.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-138782.json",
        "time_utc": "2026-12-22T01:13:39Z",
-       "revised_latest_utc": "2026-12-22T01:13:39Z",
-       "published_latest_utc": "2026-12-22T01:13:39Z"
+       "revised_latest_utc": "2026-12-23T01:13:39Z",
+       "published_latest_utc": "2026-12-23T01:13:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-137884.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-137884.json",
        "time_utc": "2026-12-22T01:13:34Z",
-       "revised_latest_utc": "2026-12-22T01:13:34Z",
-       "published_latest_utc": "2026-12-22T01:13:34Z"
+       "revised_latest_utc": "2026-12-23T01:13:34Z",
+       "published_latest_utc": "2026-12-23T01:13:34Z"
       },
       {
        "id": "2026/msrc_cve-2026-137827.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-137827.json",
        "time_utc": "2026-12-22T01:13:29Z",
-       "revised_latest_utc": "2026-12-22T01:13:29Z",
-       "published_latest_utc": "2026-12-22T01:13:29Z"
+       "revised_latest_utc": "2026-12-23T01:13:29Z",
+       "published_latest_utc": "2026-12-23T01:13:29Z"
       },
       {
        "id": "2026/msrc_cve-2026-136280.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-136280.json",
        "time_utc": "2026-12-22T01:13:23Z",
-       "revised_latest_utc": "2026-12-22T01:13:23Z",
-       "published_latest_utc": "2026-12-22T01:13:23Z"
+       "revised_latest_utc": "2026-12-23T01:13:23Z",
+       "published_latest_utc": "2026-12-23T01:13:23Z"
       },
       {
        "id": "2026/msrc_cve-2026-135844.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-135844.json",
        "time_utc": "2026-12-22T01:13:17Z",
-       "revised_latest_utc": "2026-12-22T01:13:17Z",
-       "published_latest_utc": "2026-12-22T01:13:17Z"
+       "revised_latest_utc": "2026-12-23T01:13:17Z",
+       "published_latest_utc": "2026-12-23T01:13:17Z"
       },
       {
        "id": "2026/msrc_cve-2026-135118.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-135118.json",
        "time_utc": "2026-12-22T01:13:12Z",
-       "revised_latest_utc": "2026-12-22T01:13:12Z",
-       "published_latest_utc": "2026-12-22T01:13:12Z"
+       "revised_latest_utc": "2026-12-23T01:13:12Z",
+       "published_latest_utc": "2026-12-23T01:13:12Z"
       },
       {
        "id": "2026/msrc_cve-2026-133730.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-133730.json",
        "time_utc": "2026-12-22T01:13:07Z",
-       "revised_latest_utc": "2026-12-22T01:13:07Z",
-       "published_latest_utc": "2026-12-22T01:13:07Z"
+       "revised_latest_utc": "2026-12-23T01:13:07Z",
+       "published_latest_utc": "2026-12-23T01:13:07Z"
       },
       {
        "id": "2026/msrc_cve-2026-130902.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-130902.json",
        "time_utc": "2026-12-22T01:13:02Z",
-       "revised_latest_utc": "2026-12-22T01:13:02Z",
-       "published_latest_utc": "2026-12-22T01:13:02Z"
+       "revised_latest_utc": "2026-12-23T01:13:02Z",
+       "published_latest_utc": "2026-12-23T01:13:02Z"
       },
       {
        "id": "2026/msrc_cve-2026-13085.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-13085.json",
        "time_utc": "2026-12-22T01:12:57Z",
-       "revised_latest_utc": "2026-12-22T01:12:57Z",
-       "published_latest_utc": "2026-12-22T01:12:57Z"
+       "revised_latest_utc": "2026-12-23T01:12:57Z",
+       "published_latest_utc": "2026-12-23T01:12:57Z"
       },
       {
        "id": "2026/msrc_cve-2026-130807.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-130807.json",
        "time_utc": "2026-12-22T01:12:52Z",
-       "revised_latest_utc": "2026-12-22T01:12:52Z",
-       "published_latest_utc": "2026-12-22T01:12:52Z"
+       "revised_latest_utc": "2026-12-23T01:12:52Z",
+       "published_latest_utc": "2026-12-23T01:12:52Z"
       },
       {
        "id": "2026/msrc_cve-2026-12969.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-12969.json",
        "time_utc": "2026-12-22T01:12:48Z",
-       "revised_latest_utc": "2026-12-22T01:12:48Z",
-       "published_latest_utc": "2026-12-22T01:12:48Z"
+       "revised_latest_utc": "2026-12-23T01:12:48Z",
+       "published_latest_utc": "2026-12-23T01:12:48Z"
       },
       {
        "id": "2026/msrc_cve-2026-128881.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-128881.json",
        "time_utc": "2026-12-22T01:12:43Z",
-       "revised_latest_utc": "2026-12-22T01:12:43Z",
-       "published_latest_utc": "2026-12-22T01:12:43Z"
+       "revised_latest_utc": "2026-12-23T01:12:43Z",
+       "published_latest_utc": "2026-12-23T01:12:43Z"
       },
       {
        "id": "2026/msrc_cve-2026-128131.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-128131.json",
        "time_utc": "2026-12-22T01:12:38Z",
-       "revised_latest_utc": "2026-12-22T01:12:38Z",
-       "published_latest_utc": "2026-12-22T01:12:38Z"
+       "revised_latest_utc": "2026-12-23T01:12:38Z",
+       "published_latest_utc": "2026-12-23T01:12:38Z"
       },
       {
        "id": "2026/msrc_cve-2026-128130.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-128130.json",
        "time_utc": "2026-12-22T01:12:34Z",
-       "revised_latest_utc": "2026-12-22T01:12:34Z",
-       "published_latest_utc": "2026-12-22T01:12:34Z"
+       "revised_latest_utc": "2026-12-23T01:12:34Z",
+       "published_latest_utc": "2026-12-23T01:12:34Z"
       },
       {
        "id": "2026/msrc_cve-2026-12725.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-12725.json",
        "time_utc": "2026-12-22T01:12:28Z",
-       "revised_latest_utc": "2026-12-22T01:12:28Z",
-       "published_latest_utc": "2026-12-22T01:12:28Z"
+       "revised_latest_utc": "2026-12-23T01:12:28Z",
+       "published_latest_utc": "2026-12-23T01:12:28Z"
       },
       {
        "id": "2026/msrc_cve-2026-125701.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-125701.json",
        "time_utc": "2026-12-22T01:12:24Z",
-       "revised_latest_utc": "2026-12-22T01:12:24Z",
-       "published_latest_utc": "2026-12-22T01:12:24Z"
+       "revised_latest_utc": "2026-12-23T01:12:24Z",
+       "published_latest_utc": "2026-12-23T01:12:24Z"
       },
       {
        "id": "2026/msrc_cve-2026-125700.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-125700.json",
        "time_utc": "2026-12-22T01:12:17Z",
-       "revised_latest_utc": "2026-12-22T01:12:17Z",
-       "published_latest_utc": "2026-12-22T01:12:17Z"
+       "revised_latest_utc": "2026-12-23T01:12:17Z",
+       "published_latest_utc": "2026-12-23T01:12:17Z"
       },
       {
        "id": "2026/msrc_cve-2026-124335.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-124335.json",
        "time_utc": "2026-12-22T01:12:04Z",
-       "revised_latest_utc": "2026-12-22T01:12:04Z",
-       "published_latest_utc": "2026-12-22T01:12:04Z"
+       "revised_latest_utc": "2026-12-23T01:12:04Z",
+       "published_latest_utc": "2026-12-23T01:12:04Z"
       },
       {
        "id": "2026/msrc_cve-2026-124334.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-124334.json",
        "time_utc": "2026-12-22T01:11:50Z",
-       "revised_latest_utc": "2026-12-22T01:11:50Z",
-       "published_latest_utc": "2026-12-22T01:11:50Z"
+       "revised_latest_utc": "2026-12-23T01:11:50Z",
+       "published_latest_utc": "2026-12-23T01:11:50Z"
       },
       {
        "id": "2026/msrc_cve-2026-97058.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-97058.json",
        "time_utc": "2026-12-22T01:11:47Z",
-       "revised_latest_utc": "2026-12-22T01:11:47Z",
-       "published_latest_utc": "2026-12-22T01:11:47Z"
+       "revised_latest_utc": "2026-12-23T01:11:47Z",
+       "published_latest_utc": "2026-12-23T01:11:47Z"
       },
       {
        "id": "2026/msrc_cve-2026-124332.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-124332.json",
        "time_utc": "2026-12-22T01:11:46Z",
-       "revised_latest_utc": "2026-12-22T01:11:46Z",
-       "published_latest_utc": "2026-12-22T01:11:46Z"
+       "revised_latest_utc": "2026-12-23T01:11:46Z",
+       "published_latest_utc": "2026-12-23T01:11:46Z"
       },
       {
        "id": "2026/msrc_cve-2026-93753.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-93753.json",
        "time_utc": "2026-12-22T01:11:29Z",
-       "revised_latest_utc": "2026-12-22T01:11:29Z",
-       "published_latest_utc": "2026-12-22T01:11:29Z"
+       "revised_latest_utc": "2026-12-23T01:11:29Z",
+       "published_latest_utc": "2026-12-23T01:11:29Z"
       },
       {
        "id": "2026/msrc_cve-2026-115528.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-115528.json",
        "time_utc": "2026-12-22T01:11:22Z",
-       "revised_latest_utc": "2026-12-22T01:11:22Z",
-       "published_latest_utc": "2026-12-22T01:11:22Z"
+       "revised_latest_utc": "2026-12-23T01:11:22Z",
+       "published_latest_utc": "2026-12-23T01:11:22Z"
       },
       {
        "id": "2026/msrc_cve-2026-124215.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-124215.json",
        "time_utc": "2026-12-22T01:11:12Z",
-       "revised_latest_utc": "2026-12-22T01:11:12Z",
-       "published_latest_utc": "2026-12-22T01:11:12Z"
+       "revised_latest_utc": "2026-12-23T01:11:12Z",
+       "published_latest_utc": "2026-12-23T01:11:12Z"
       },
       {
        "id": "2026/msrc_cve-2026-122046.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-122046.json",
        "time_utc": "2026-12-22T01:11:07Z",
-       "revised_latest_utc": "2026-12-22T01:11:07Z",
-       "published_latest_utc": "2026-12-22T01:11:07Z"
+       "revised_latest_utc": "2026-12-23T01:11:07Z",
+       "published_latest_utc": "2026-12-23T01:11:07Z"
       },
       {
        "id": "2026/msrc_cve-2026-92292.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-92292.json",
        "time_utc": "2026-12-22T01:11:05Z",
-       "revised_latest_utc": "2026-12-22T01:11:05Z",
-       "published_latest_utc": "2026-12-22T01:11:05Z"
+       "revised_latest_utc": "2026-12-23T01:11:05Z",
+       "published_latest_utc": "2026-12-23T01:11:05Z"
       },
       {
        "id": "2026/msrc_cve-2026-121991.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-121991.json",
        "time_utc": "2026-12-22T01:11:02Z",
-       "revised_latest_utc": "2026-12-22T01:11:02Z",
-       "published_latest_utc": "2026-12-22T01:11:02Z"
+       "revised_latest_utc": "2026-12-23T01:11:02Z",
+       "published_latest_utc": "2026-12-23T01:11:02Z"
       },
       {
        "id": "2026/msrc_cve-2026-91978.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-91978.json",
        "time_utc": "2026-12-22T01:11:01Z",
-       "revised_latest_utc": "2026-12-22T01:11:01Z",
-       "published_latest_utc": "2026-12-22T01:11:01Z"
+       "revised_latest_utc": "2026-12-23T01:11:01Z",
+       "published_latest_utc": "2026-12-23T01:11:01Z"
       },
       {
        "id": "2026/msrc_cve-2026-111954.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111954.json",
        "time_utc": "2026-12-22T01:10:58Z",
-       "revised_latest_utc": "2026-12-22T01:10:58Z",
-       "published_latest_utc": "2026-12-22T01:10:58Z"
+       "revised_latest_utc": "2026-12-23T01:10:58Z",
+       "published_latest_utc": "2026-12-23T01:10:58Z"
       },
       {
        "id": "2026/msrc_cve-2026-121726.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-121726.json",
        "time_utc": "2026-12-22T01:10:56Z",
-       "revised_latest_utc": "2026-12-22T01:10:56Z",
-       "published_latest_utc": "2026-12-22T01:10:56Z"
+       "revised_latest_utc": "2026-12-23T01:10:56Z",
+       "published_latest_utc": "2026-12-23T01:10:56Z"
       },
       {
        "id": "2026/msrc_cve-2026-118098.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-118098.json",
        "time_utc": "2026-12-22T01:10:44Z",
-       "revised_latest_utc": "2026-12-22T01:10:44Z",
-       "published_latest_utc": "2026-12-22T01:10:44Z"
+       "revised_latest_utc": "2026-12-23T01:10:44Z",
+       "published_latest_utc": "2026-12-23T01:10:44Z"
       },
       {
        "id": "2026/msrc_cve-2026-115529.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-115529.json",
        "time_utc": "2026-12-22T01:10:39Z",
-       "revised_latest_utc": "2026-12-22T01:10:39Z",
-       "published_latest_utc": "2026-12-22T01:10:39Z"
+       "revised_latest_utc": "2026-12-23T01:10:39Z",
+       "published_latest_utc": "2026-12-23T01:10:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-111951.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111951.json",
        "time_utc": "2026-12-22T01:10:38Z",
-       "revised_latest_utc": "2026-12-22T01:10:38Z",
-       "published_latest_utc": "2026-12-22T01:10:38Z"
+       "revised_latest_utc": "2026-12-23T01:10:38Z",
+       "published_latest_utc": "2026-12-23T01:10:38Z"
       },
       {
        "id": "2026/msrc_cve-2026-111482.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111482.json",
        "time_utc": "2026-12-22T01:10:30Z",
-       "revised_latest_utc": "2026-12-22T01:10:30Z",
-       "published_latest_utc": "2026-12-22T01:10:30Z"
+       "revised_latest_utc": "2026-12-23T01:10:30Z",
+       "published_latest_utc": "2026-12-23T01:10:30Z"
       },
       {
        "id": "2026/msrc_cve-2026-71411.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-71411.json",
        "time_utc": "2026-12-22T01:10:22Z",
-       "revised_latest_utc": "2026-12-22T01:10:22Z",
-       "published_latest_utc": "2026-12-22T01:10:22Z"
+       "revised_latest_utc": "2026-12-23T01:10:22Z",
+       "published_latest_utc": "2026-12-23T01:10:22Z"
       },
       {
        "id": "2026/msrc_cve-2026-71410.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-71410.json",
        "time_utc": "2026-12-22T01:10:18Z",
-       "revised_latest_utc": "2026-12-22T01:10:18Z",
-       "published_latest_utc": "2026-12-22T01:10:18Z"
+       "revised_latest_utc": "2026-12-23T01:10:18Z",
+       "published_latest_utc": "2026-12-23T01:10:18Z"
       },
       {
        "id": "2026/msrc_cve-2026-71409.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-71409.json",
        "time_utc": "2026-12-22T01:10:14Z",
-       "revised_latest_utc": "2026-12-22T01:10:14Z",
-       "published_latest_utc": "2026-12-22T01:10:14Z"
+       "revised_latest_utc": "2026-12-23T01:10:14Z",
+       "published_latest_utc": "2026-12-23T01:10:14Z"
       },
       {
        "id": "2026/msrc_cve-2026-6507.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-6507.json",
        "time_utc": "2026-12-22T01:10:09Z",
-       "revised_latest_utc": "2026-12-22T01:10:09Z",
-       "published_latest_utc": "2026-12-22T01:10:09Z"
+       "revised_latest_utc": "2026-12-23T01:10:09Z",
+       "published_latest_utc": "2026-12-23T01:10:09Z"
       },
       {
        "id": "2026/msrc_cve-2026-111481.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111481.json",
        "time_utc": "2026-12-22T01:10:02Z",
-       "revised_latest_utc": "2026-12-22T01:10:02Z",
-       "published_latest_utc": "2026-12-22T01:10:02Z"
+       "revised_latest_utc": "2026-12-23T01:10:02Z",
+       "published_latest_utc": "2026-12-23T01:10:02Z"
       },
       {
        "id": "2026/msrc_cve-2026-58577.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-58577.json",
        "time_utc": "2026-12-22T01:09:57Z",
-       "revised_latest_utc": "2026-12-22T01:09:57Z",
-       "published_latest_utc": "2026-12-22T01:09:57Z"
+       "revised_latest_utc": "2026-12-23T01:09:57Z",
+       "published_latest_utc": "2026-12-23T01:09:57Z"
       },
       {
        "id": "2026/msrc_cve-2026-55630.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-55630.json",
        "time_utc": "2026-12-22T01:09:52Z",
-       "revised_latest_utc": "2026-12-22T01:09:52Z",
-       "published_latest_utc": "2026-12-22T01:09:52Z"
+       "revised_latest_utc": "2026-12-23T01:09:52Z",
+       "published_latest_utc": "2026-12-23T01:09:52Z"
       },
       {
        "id": "2026/msrc_cve-2026-49292.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-49292.json",
        "time_utc": "2026-12-22T01:09:48Z",
-       "revised_latest_utc": "2026-12-22T01:09:48Z",
-       "published_latest_utc": "2026-12-22T01:09:48Z"
+       "revised_latest_utc": "2026-12-23T01:09:48Z",
+       "published_latest_utc": "2026-12-23T01:09:48Z"
       },
       {
        "id": "2026/msrc_cve-2026-111480.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111480.json",
        "time_utc": "2026-12-22T01:09:46Z",
-       "revised_latest_utc": "2026-12-22T01:09:46Z",
-       "published_latest_utc": "2026-12-22T01:09:46Z"
+       "revised_latest_utc": "2026-12-23T01:09:46Z",
+       "published_latest_utc": "2026-12-23T01:09:46Z"
       },
       {
        "id": "2026/msrc_cve-2026-48526.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-48526.json",
        "time_utc": "2026-12-22T01:09:42Z",
-       "revised_latest_utc": "2026-12-22T01:09:42Z",
-       "published_latest_utc": "2026-12-22T01:09:42Z"
+       "revised_latest_utc": "2026-12-23T01:09:42Z",
+       "published_latest_utc": "2026-12-23T01:09:42Z"
       },
       {
        "id": "2026/msrc_cve-2026-111953.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111953.json",
        "time_utc": "2026-12-22T01:09:40Z",
-       "revised_latest_utc": "2026-12-22T01:09:40Z",
-       "published_latest_utc": "2026-12-22T01:09:40Z"
+       "revised_latest_utc": "2026-12-23T01:09:40Z",
+       "published_latest_utc": "2026-12-23T01:09:40Z"
       },
       {
        "id": "2026/msrc_cve-2026-48525.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-48525.json",
        "time_utc": "2026-12-22T01:09:38Z",
-       "revised_latest_utc": "2026-12-22T01:09:38Z",
-       "published_latest_utc": "2026-12-22T01:09:38Z"
+       "revised_latest_utc": "2026-12-23T01:09:38Z",
+       "published_latest_utc": "2026-12-23T01:09:38Z"
       },
       {
        "id": "2026/msrc_cve-2026-48524.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-48524.json",
        "time_utc": "2026-12-22T01:09:33Z",
-       "revised_latest_utc": "2026-12-22T01:09:33Z",
-       "published_latest_utc": "2026-12-22T01:09:33Z"
+       "revised_latest_utc": "2026-12-23T01:09:33Z",
+       "published_latest_utc": "2026-12-23T01:09:33Z"
       },
       {
        "id": "2026/msrc_cve-2026-48522.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-48522.json",
        "time_utc": "2026-12-22T01:09:27Z",
-       "revised_latest_utc": "2026-12-22T01:09:27Z",
-       "published_latest_utc": "2026-12-22T01:09:27Z"
+       "revised_latest_utc": "2026-12-23T01:09:27Z",
+       "published_latest_utc": "2026-12-23T01:09:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-147386.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-147386.json",
        "time_utc": "2026-12-22T01:09:27Z",
-       "revised_latest_utc": "2026-12-22T01:09:27Z",
-       "published_latest_utc": "2026-12-22T01:09:27Z"
+       "revised_latest_utc": "2026-12-23T01:09:27Z",
+       "published_latest_utc": "2026-12-23T01:09:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-111952.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111952.json",
        "time_utc": "2026-12-22T01:09:27Z",
-       "revised_latest_utc": "2026-12-22T01:09:27Z",
-       "published_latest_utc": "2026-12-22T01:09:27Z"
+       "revised_latest_utc": "2026-12-23T01:09:27Z",
+       "published_latest_utc": "2026-12-23T01:09:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-46728.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-46728.json",
        "time_utc": "2026-12-22T01:09:23Z",
-       "revised_latest_utc": "2026-12-22T01:09:23Z",
-       "published_latest_utc": "2026-12-22T01:09:23Z"
+       "revised_latest_utc": "2026-12-23T01:09:23Z",
+       "published_latest_utc": "2026-12-23T01:09:23Z"
       },
       {
        "id": "2026/msrc_cve-2026-147383.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-147383.json",
        "time_utc": "2026-12-22T01:09:18Z",
-       "revised_latest_utc": "2026-12-22T01:09:18Z",
-       "published_latest_utc": "2026-12-22T01:09:18Z"
+       "revised_latest_utc": "2026-12-23T01:09:18Z",
+       "published_latest_utc": "2026-12-23T01:09:18Z"
       },
       {
        "id": "2026/msrc_cve-2026-151236.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-151236.json",
        "time_utc": "2026-12-22T01:09:11Z",
-       "revised_latest_utc": "2026-12-22T01:09:11Z",
-       "published_latest_utc": "2026-12-22T01:09:11Z"
+       "revised_latest_utc": "2026-12-23T01:09:11Z",
+       "published_latest_utc": "2026-12-23T01:09:11Z"
       },
       {
        "id": "2026/msrc_cve-2026-111950.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111950.json",
        "time_utc": "2026-12-22T01:09:09Z",
-       "revised_latest_utc": "2026-12-22T01:09:09Z",
-       "published_latest_utc": "2026-12-22T01:09:09Z"
+       "revised_latest_utc": "2026-12-23T01:09:09Z",
+       "published_latest_utc": "2026-12-23T01:09:09Z"
       },
       {
        "id": "2026/msrc_cve-2026-93417.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-93417.json",
        "time_utc": "2026-12-22T01:09:06Z",
-       "revised_latest_utc": "2026-12-22T01:09:06Z",
-       "published_latest_utc": "2026-12-22T01:09:06Z"
+       "revised_latest_utc": "2026-12-23T01:09:06Z",
+       "published_latest_utc": "2026-12-23T01:09:06Z"
       },
       {
        "id": "2026/msrc_cve-2026-155448.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155448.json",
        "time_utc": "2026-12-22T01:09:01Z",
-       "revised_latest_utc": "2026-12-22T01:09:01Z",
-       "published_latest_utc": "2026-12-22T01:09:01Z"
+       "revised_latest_utc": "2026-12-23T01:09:01Z",
+       "published_latest_utc": "2026-12-23T01:09:01Z"
       },
       {
        "id": "2026/msrc_cve-2026-111878.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111878.json",
        "time_utc": "2026-12-22T01:09:00Z",
-       "revised_latest_utc": "2026-12-22T01:09:00Z",
-       "published_latest_utc": "2026-12-22T01:09:00Z"
+       "revised_latest_utc": "2026-12-23T01:09:00Z",
+       "published_latest_utc": "2026-12-23T01:09:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-111484.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111484.json",
        "time_utc": "2026-12-22T01:08:50Z",
-       "revised_latest_utc": "2026-12-22T01:08:50Z",
-       "published_latest_utc": "2026-12-22T01:08:50Z"
+       "revised_latest_utc": "2026-12-23T01:08:50Z",
+       "published_latest_utc": "2026-12-23T01:08:50Z"
       },
       {
        "id": "2026/msrc_cve-2026-3479.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-3479.json",
        "time_utc": "2026-12-22T01:08:41Z",
-       "revised_latest_utc": "2026-12-22T01:08:41Z",
-       "published_latest_utc": "2026-12-22T01:08:41Z"
+       "revised_latest_utc": "2026-12-23T01:08:41Z",
+       "published_latest_utc": "2026-12-23T01:08:41Z"
       },
       {
        "id": "2026/msrc_cve-2026-32597.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-32597.json",
        "time_utc": "2026-12-22T01:08:36Z",
-       "revised_latest_utc": "2026-12-22T01:08:36Z",
-       "published_latest_utc": "2026-12-22T01:08:36Z"
+       "revised_latest_utc": "2026-12-23T01:08:36Z",
+       "published_latest_utc": "2026-12-23T01:08:36Z"
       },
       {
        "id": "2026/msrc_cve-2026-111483.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-111483.json",
        "time_utc": "2026-12-22T01:08:34Z",
-       "revised_latest_utc": "2026-12-22T01:08:34Z",
-       "published_latest_utc": "2026-12-22T01:08:34Z"
+       "revised_latest_utc": "2026-12-23T01:08:34Z",
+       "published_latest_utc": "2026-12-23T01:08:34Z"
       },
       {
        "id": "2026/msrc_cve-2026-19552.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-19552.json",
        "time_utc": "2026-12-22T01:08:31Z",
-       "revised_latest_utc": "2026-12-22T01:08:31Z",
-       "published_latest_utc": "2026-12-22T01:08:31Z"
+       "revised_latest_utc": "2026-12-23T01:08:31Z",
+       "published_latest_utc": "2026-12-23T01:08:31Z"
       },
       {
        "id": "2026/msrc_cve-2024-45321.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2024-45321.json",
        "time_utc": "2026-12-22T01:08:29Z",
-       "revised_latest_utc": "2026-12-22T01:08:29Z",
-       "published_latest_utc": "2026-12-22T01:08:29Z"
+       "revised_latest_utc": "2026-12-23T01:08:29Z",
+       "published_latest_utc": "2026-12-23T01:08:29Z"
       },
       {
        "id": "2026/msrc_cve-2026-156550.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156550.json",
        "time_utc": "2026-12-22T01:08:27Z",
-       "revised_latest_utc": "2026-12-22T01:08:27Z",
-       "published_latest_utc": "2026-12-22T01:08:27Z"
+       "revised_latest_utc": "2026-12-23T01:08:27Z",
+       "published_latest_utc": "2026-12-23T01:08:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-156335.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156335.json",
        "time_utc": "2026-12-22T01:08:23Z",
-       "revised_latest_utc": "2026-12-22T01:08:23Z",
-       "published_latest_utc": "2026-12-22T01:08:23Z"
+       "revised_latest_utc": "2026-12-23T01:08:23Z",
+       "published_latest_utc": "2026-12-23T01:08:23Z"
       },
       {
        "id": "2026/msrc_cve-2026-16288.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-16288.json",
        "time_utc": "2026-12-22T01:08:19Z",
-       "revised_latest_utc": "2026-12-22T01:08:19Z",
-       "published_latest_utc": "2026-12-22T01:08:19Z"
+       "revised_latest_utc": "2026-12-23T01:08:19Z",
+       "published_latest_utc": "2026-12-23T01:08:19Z"
       },
       {
        "id": "2026/msrc_cve-2026-156334.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156334.json",
        "time_utc": "2026-12-22T01:08:14Z",
-       "revised_latest_utc": "2026-12-22T01:08:14Z",
-       "published_latest_utc": "2026-12-22T01:08:14Z"
+       "revised_latest_utc": "2026-12-23T01:08:14Z",
+       "published_latest_utc": "2026-12-23T01:08:14Z"
       },
       {
        "id": "2026/msrc_cve-2026-15251.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-15251.json",
        "time_utc": "2026-12-22T01:08:13Z",
-       "revised_latest_utc": "2026-12-22T01:08:13Z",
-       "published_latest_utc": "2026-12-22T01:08:13Z"
+       "revised_latest_utc": "2026-12-23T01:08:13Z",
+       "published_latest_utc": "2026-12-23T01:08:13Z"
       },
       {
        "id": "2026/msrc_cve-2026-18410.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-18410.json",
        "time_utc": "2026-12-22T01:08:06Z",
-       "revised_latest_utc": "2026-12-22T01:08:06Z",
-       "published_latest_utc": "2026-12-22T01:08:06Z"
+       "revised_latest_utc": "2026-12-23T01:08:06Z",
+       "published_latest_utc": "2026-12-23T01:08:06Z"
       },
       {
        "id": "2026/msrc_cve-2026-156333.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156333.json",
        "time_utc": "2026-12-22T01:08:05Z",
-       "revised_latest_utc": "2026-12-22T01:08:05Z",
-       "published_latest_utc": "2026-12-22T01:08:05Z"
+       "revised_latest_utc": "2026-12-23T01:08:05Z",
+       "published_latest_utc": "2026-12-23T01:08:05Z"
       },
       {
        "id": "2026/msrc_cve-2026-63320.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63320.json",
        "time_utc": "2026-12-22T01:08:00Z",
-       "revised_latest_utc": "2026-12-22T01:08:00Z",
-       "published_latest_utc": "2026-12-22T01:08:00Z"
+       "revised_latest_utc": "2026-12-23T01:08:00Z",
+       "published_latest_utc": "2026-12-23T01:08:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-156330.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156330.json",
        "time_utc": "2026-12-22T01:07:57Z",
-       "revised_latest_utc": "2026-12-22T01:07:57Z",
-       "published_latest_utc": "2026-12-22T01:07:57Z"
+       "revised_latest_utc": "2026-12-23T01:07:57Z",
+       "published_latest_utc": "2026-12-23T01:07:57Z"
       },
       {
        "id": "2026/msrc_cve-2026-66020.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-66020.json",
        "time_utc": "2026-12-22T01:07:55Z",
-       "revised_latest_utc": "2026-12-22T01:07:55Z",
-       "published_latest_utc": "2026-12-22T01:07:55Z"
+       "revised_latest_utc": "2026-12-23T01:07:55Z",
+       "published_latest_utc": "2026-12-23T01:07:55Z"
       },
       {
        "id": "2026/msrc_cve-2026-66021.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-66021.json",
        "time_utc": "2026-12-22T01:07:50Z",
-       "revised_latest_utc": "2026-12-22T01:07:50Z",
-       "published_latest_utc": "2026-12-22T01:07:50Z"
+       "revised_latest_utc": "2026-12-23T01:07:50Z",
+       "published_latest_utc": "2026-12-23T01:07:50Z"
       },
       {
        "id": "2026/msrc_cve-2026-156329.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156329.json",
        "time_utc": "2026-12-22T01:07:50Z",
-       "revised_latest_utc": "2026-12-22T01:07:50Z",
-       "published_latest_utc": "2026-12-22T01:07:50Z"
+       "revised_latest_utc": "2026-12-23T01:07:50Z",
+       "published_latest_utc": "2026-12-23T01:07:50Z"
       },
       {
        "id": "2026/msrc_cve-2026-156328.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156328.json",
        "time_utc": "2026-12-22T01:07:47Z",
-       "revised_latest_utc": "2026-12-22T01:07:47Z",
-       "published_latest_utc": "2026-12-22T01:07:47Z"
+       "revised_latest_utc": "2026-12-23T01:07:47Z",
+       "published_latest_utc": "2026-12-23T01:07:47Z"
       },
       {
        "id": "2026/msrc_cve-2026-63110.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63110.json",
        "time_utc": "2026-12-22T01:07:43Z",
-       "revised_latest_utc": "2026-12-22T01:07:43Z",
-       "published_latest_utc": "2026-12-22T01:07:43Z"
+       "revised_latest_utc": "2026-12-23T01:07:43Z",
+       "published_latest_utc": "2026-12-23T01:07:43Z"
       },
       {
        "id": "2026/msrc_cve-2026-156327.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156327.json",
        "time_utc": "2026-12-22T01:07:38Z",
-       "revised_latest_utc": "2026-12-22T01:07:38Z",
-       "published_latest_utc": "2026-12-22T01:07:38Z"
+       "revised_latest_utc": "2026-12-23T01:07:38Z",
+       "published_latest_utc": "2026-12-23T01:07:38Z"
       },
       {
        "id": "2026/msrc_cve-2026-16457.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-16457.json",
        "time_utc": "2026-12-22T01:07:37Z",
-       "revised_latest_utc": "2026-12-22T01:07:37Z",
-       "published_latest_utc": "2026-12-22T01:07:37Z"
+       "revised_latest_utc": "2026-12-23T01:07:37Z",
+       "published_latest_utc": "2026-12-23T01:07:37Z"
       },
       {
        "id": "2026/msrc_cve-2026-142127.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-142127.json",
        "time_utc": "2026-12-22T01:07:32Z",
-       "revised_latest_utc": "2026-12-22T01:07:32Z",
-       "published_latest_utc": "2026-12-22T01:07:32Z"
+       "revised_latest_utc": "2026-12-23T01:07:32Z",
+       "published_latest_utc": "2026-12-23T01:07:32Z"
       },
       {
        "id": "2026/msrc_cve-2026-156195.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156195.json",
        "time_utc": "2026-12-22T01:07:31Z",
-       "revised_latest_utc": "2026-12-22T01:07:31Z",
-       "published_latest_utc": "2026-12-22T01:07:31Z"
+       "revised_latest_utc": "2026-12-23T01:07:31Z",
+       "published_latest_utc": "2026-12-23T01:07:31Z"
       },
       {
        "id": "2026/msrc_cve-2026-156182.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156182.json",
        "time_utc": "2026-12-22T01:07:28Z",
-       "revised_latest_utc": "2026-12-22T01:07:28Z",
-       "published_latest_utc": "2026-12-22T01:07:28Z"
+       "revised_latest_utc": "2026-12-23T01:07:28Z",
+       "published_latest_utc": "2026-12-23T01:07:28Z"
       },
       {
        "id": "2026/msrc_cve-2026-65928.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-65928.json",
        "time_utc": "2026-12-22T01:07:27Z",
-       "revised_latest_utc": "2026-12-22T01:07:27Z",
-       "published_latest_utc": "2026-12-22T01:07:27Z"
+       "revised_latest_utc": "2026-12-23T01:07:27Z",
+       "published_latest_utc": "2026-12-23T01:07:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-110038.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-110038.json",
        "time_utc": "2026-12-22T01:07:26Z",
-       "revised_latest_utc": "2026-12-22T01:07:26Z",
-       "published_latest_utc": "2026-12-22T01:07:26Z"
+       "revised_latest_utc": "2026-12-23T01:07:26Z",
+       "published_latest_utc": "2026-12-23T01:07:26Z"
       },
       {
        "id": "2026/msrc_cve-2026-63322.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63322.json",
        "time_utc": "2026-12-22T01:07:22Z",
-       "revised_latest_utc": "2026-12-22T01:07:22Z",
-       "published_latest_utc": "2026-12-22T01:07:22Z"
+       "revised_latest_utc": "2026-12-23T01:07:22Z",
+       "published_latest_utc": "2026-12-23T01:07:22Z"
       },
       {
        "id": "2026/msrc_cve-2026-156150.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156150.json",
        "time_utc": "2026-12-22T01:07:20Z",
-       "revised_latest_utc": "2026-12-22T01:07:20Z",
-       "published_latest_utc": "2026-12-22T01:07:20Z"
+       "revised_latest_utc": "2026-12-23T01:07:20Z",
+       "published_latest_utc": "2026-12-23T01:07:20Z"
       },
       {
        "id": "2026/msrc_cve-2026-106165.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-106165.json",
        "time_utc": "2026-12-22T01:07:19Z",
-       "revised_latest_utc": "2026-12-22T01:07:19Z",
-       "published_latest_utc": "2026-12-22T01:07:19Z"
+       "revised_latest_utc": "2026-12-23T01:07:19Z",
+       "published_latest_utc": "2026-12-23T01:07:19Z"
       },
       {
        "id": "2026/msrc_cve-2026-66899.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-66899.json",
        "time_utc": "2026-12-22T01:07:16Z",
-       "revised_latest_utc": "2026-12-22T01:07:16Z",
-       "published_latest_utc": "2026-12-22T01:07:16Z"
+       "revised_latest_utc": "2026-12-23T01:07:16Z",
+       "published_latest_utc": "2026-12-23T01:07:16Z"
       },
       {
        "id": "2026/msrc_cve-2026-156149.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156149.json",
        "time_utc": "2026-12-22T01:07:15Z",
-       "revised_latest_utc": "2026-12-22T01:07:15Z",
-       "published_latest_utc": "2026-12-22T01:07:15Z"
+       "revised_latest_utc": "2026-12-23T01:07:15Z",
+       "published_latest_utc": "2026-12-23T01:07:15Z"
       },
       {
        "id": "2026/msrc_cve-2026-58581.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-58581.json",
        "time_utc": "2026-12-22T01:07:11Z",
-       "revised_latest_utc": "2026-12-22T01:07:11Z",
-       "published_latest_utc": "2026-12-22T01:07:11Z"
+       "revised_latest_utc": "2026-12-23T01:07:11Z",
+       "published_latest_utc": "2026-12-23T01:07:11Z"
       },
       {
        "id": "2026/msrc_cve-2026-156148.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156148.json",
        "time_utc": "2026-12-22T01:07:10Z",
-       "revised_latest_utc": "2026-12-22T01:07:10Z",
-       "published_latest_utc": "2026-12-22T01:07:10Z"
+       "revised_latest_utc": "2026-12-23T01:07:10Z",
+       "published_latest_utc": "2026-12-23T01:07:10Z"
       },
       {
        "id": "2026/msrc_cve-2026-156104.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156104.json",
        "time_utc": "2026-12-22T01:07:06Z",
-       "revised_latest_utc": "2026-12-22T01:07:06Z",
-       "published_latest_utc": "2026-12-22T01:07:06Z"
+       "revised_latest_utc": "2026-12-23T01:07:06Z",
+       "published_latest_utc": "2026-12-23T01:07:06Z"
       },
       {
        "id": "2026/msrc_cve-2026-132127.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-132127.json",
        "time_utc": "2026-12-22T01:07:05Z",
-       "revised_latest_utc": "2026-12-22T01:07:05Z",
-       "published_latest_utc": "2026-12-22T01:07:05Z"
+       "revised_latest_utc": "2026-12-23T01:07:05Z",
+       "published_latest_utc": "2026-12-23T01:07:05Z"
       },
       {
        "id": "2026/msrc_cve-2026-156103.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156103.json",
        "time_utc": "2026-12-22T01:07:03Z",
-       "revised_latest_utc": "2026-12-22T01:07:03Z",
-       "published_latest_utc": "2026-12-22T01:07:03Z"
+       "revised_latest_utc": "2026-12-23T01:07:03Z",
+       "published_latest_utc": "2026-12-23T01:07:03Z"
       },
       {
        "id": "2026/msrc_cve-2026-118490.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-118490.json",
        "time_utc": "2026-12-22T01:06:59Z",
-       "revised_latest_utc": "2026-12-22T01:06:59Z",
-       "published_latest_utc": "2026-12-22T01:06:59Z"
+       "revised_latest_utc": "2026-12-23T01:06:59Z",
+       "published_latest_utc": "2026-12-23T01:06:59Z"
       },
       {
        "id": "2026/msrc_cve-2026-156102.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156102.json",
        "time_utc": "2026-12-22T01:06:57Z",
-       "revised_latest_utc": "2026-12-22T01:06:57Z",
-       "published_latest_utc": "2026-12-22T01:06:57Z"
+       "revised_latest_utc": "2026-12-23T01:06:57Z",
+       "published_latest_utc": "2026-12-23T01:06:57Z"
       },
       {
        "id": "2026/msrc_cve-2026-102275.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-102275.json",
        "time_utc": "2026-12-22T01:06:55Z",
-       "revised_latest_utc": "2026-12-22T01:06:55Z",
-       "published_latest_utc": "2026-12-22T01:06:55Z"
+       "revised_latest_utc": "2026-12-23T01:06:55Z",
+       "published_latest_utc": "2026-12-23T01:06:55Z"
       },
       {
        "id": "2026/msrc_cve-2026-61475.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-61475.json",
        "time_utc": "2026-12-22T01:06:54Z",
-       "revised_latest_utc": "2026-12-22T01:06:54Z",
-       "published_latest_utc": "2026-12-22T01:06:54Z"
+       "revised_latest_utc": "2026-12-23T01:06:54Z",
+       "published_latest_utc": "2026-12-23T01:06:54Z"
       },
       {
        "id": "2026/msrc_cve-2026-156101.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156101.json",
        "time_utc": "2026-12-22T01:06:52Z",
-       "revised_latest_utc": "2026-12-22T01:06:52Z",
-       "published_latest_utc": "2026-12-22T01:06:52Z"
+       "revised_latest_utc": "2026-12-23T01:06:52Z",
+       "published_latest_utc": "2026-12-23T01:06:52Z"
       },
       {
        "id": "2026/msrc_cve-2026-102271.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-102271.json",
        "time_utc": "2026-12-22T01:06:48Z",
-       "revised_latest_utc": "2026-12-22T01:06:48Z",
-       "published_latest_utc": "2026-12-22T01:06:48Z"
+       "revised_latest_utc": "2026-12-23T01:06:48Z",
+       "published_latest_utc": "2026-12-23T01:06:48Z"
       },
       {
        "id": "2026/msrc_cve-2026-63109.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63109.json",
        "time_utc": "2026-12-22T01:06:48Z",
-       "revised_latest_utc": "2026-12-22T01:06:48Z",
-       "published_latest_utc": "2026-12-22T01:06:48Z"
+       "revised_latest_utc": "2026-12-23T01:06:48Z",
+       "published_latest_utc": "2026-12-23T01:06:48Z"
       },
       {
        "id": "2026/msrc_cve-2026-156100.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156100.json",
        "time_utc": "2026-12-22T01:06:47Z",
-       "revised_latest_utc": "2026-12-22T01:06:47Z",
-       "published_latest_utc": "2026-12-22T01:06:47Z"
+       "revised_latest_utc": "2026-12-23T01:06:47Z",
+       "published_latest_utc": "2026-12-23T01:06:47Z"
       },
       {
        "id": "2026/msrc_cve-2026-102270.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-102270.json",
        "time_utc": "2026-12-22T01:06:43Z",
-       "revised_latest_utc": "2026-12-22T01:06:43Z",
-       "published_latest_utc": "2026-12-22T01:06:43Z"
+       "revised_latest_utc": "2026-12-23T01:06:43Z",
+       "published_latest_utc": "2026-12-23T01:06:43Z"
       },
       {
        "id": "2026/msrc_cve-2026-61402.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-61402.json",
        "time_utc": "2026-12-22T01:06:43Z",
-       "revised_latest_utc": "2026-12-22T01:06:43Z",
-       "published_latest_utc": "2026-12-22T01:06:43Z"
+       "revised_latest_utc": "2026-12-23T01:06:43Z",
+       "published_latest_utc": "2026-12-23T01:06:43Z"
       },
       {
        "id": "2026/msrc_cve-2026-156098.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156098.json",
        "time_utc": "2026-12-22T01:06:43Z",
-       "revised_latest_utc": "2026-12-22T01:06:43Z",
-       "published_latest_utc": "2026-12-22T01:06:43Z"
+       "revised_latest_utc": "2026-12-23T01:06:43Z",
+       "published_latest_utc": "2026-12-23T01:06:43Z"
       },
       {
        "id": "2026/msrc_cve-2026-102269.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-102269.json",
        "time_utc": "2026-12-22T01:06:38Z",
-       "revised_latest_utc": "2026-12-22T01:06:38Z",
-       "published_latest_utc": "2026-12-22T01:06:38Z"
+       "revised_latest_utc": "2026-12-23T01:06:38Z",
+       "published_latest_utc": "2026-12-23T01:06:38Z"
       },
       {
        "id": "2026/msrc_cve-2026-63318.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63318.json",
        "time_utc": "2026-12-22T01:06:37Z",
-       "revised_latest_utc": "2026-12-22T01:06:37Z",
-       "published_latest_utc": "2026-12-22T01:06:37Z"
+       "revised_latest_utc": "2026-12-23T01:06:37Z",
+       "published_latest_utc": "2026-12-23T01:06:37Z"
       },
       {
        "id": "2026/msrc_cve-2026-156097.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156097.json",
        "time_utc": "2026-12-22T01:06:34Z",
-       "revised_latest_utc": "2026-12-22T01:06:34Z",
-       "published_latest_utc": "2026-12-22T01:06:34Z"
+       "revised_latest_utc": "2026-12-23T01:06:34Z",
+       "published_latest_utc": "2026-12-23T01:06:34Z"
       },
       {
        "id": "2026/msrc_cve-2026-18054.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-18054.json",
        "time_utc": "2026-12-22T01:06:33Z",
-       "revised_latest_utc": "2026-12-22T01:06:33Z",
-       "published_latest_utc": "2026-12-22T01:06:33Z"
+       "revised_latest_utc": "2026-12-23T01:06:33Z",
+       "published_latest_utc": "2026-12-23T01:06:33Z"
       },
       {
        "id": "2026/msrc_cve-2026-102268.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-102268.json",
        "time_utc": "2026-12-22T01:06:32Z",
-       "revised_latest_utc": "2026-12-22T01:06:32Z",
-       "published_latest_utc": "2026-12-22T01:06:32Z"
+       "revised_latest_utc": "2026-12-23T01:06:32Z",
+       "published_latest_utc": "2026-12-23T01:06:32Z"
       },
       {
        "id": "2026/msrc_cve-2026-156096.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156096.json",
        "time_utc": "2026-12-22T01:06:31Z",
-       "revised_latest_utc": "2026-12-22T01:06:31Z",
-       "published_latest_utc": "2026-12-22T01:06:31Z"
+       "revised_latest_utc": "2026-12-23T01:06:31Z",
+       "published_latest_utc": "2026-12-23T01:06:31Z"
       },
       {
        "id": "2026/msrc_cve-2026-102267.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-102267.json",
        "time_utc": "2026-12-22T01:06:28Z",
-       "revised_latest_utc": "2026-12-22T01:06:28Z",
-       "published_latest_utc": "2026-12-22T01:06:28Z"
+       "revised_latest_utc": "2026-12-23T01:06:28Z",
+       "published_latest_utc": "2026-12-23T01:06:28Z"
       },
       {
        "id": "2026/msrc_cve-2026-123069.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-123069.json",
        "time_utc": "2026-12-22T01:06:28Z",
-       "revised_latest_utc": "2026-12-22T01:06:28Z",
-       "published_latest_utc": "2026-12-22T01:06:28Z"
+       "revised_latest_utc": "2026-12-23T01:06:28Z",
+       "published_latest_utc": "2026-12-23T01:06:28Z"
       },
       {
        "id": "2026/msrc_cve-2026-156095.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156095.json",
        "time_utc": "2026-12-22T01:06:27Z",
-       "revised_latest_utc": "2026-12-22T01:06:27Z",
-       "published_latest_utc": "2026-12-22T01:06:27Z"
+       "revised_latest_utc": "2026-12-23T01:06:27Z",
+       "published_latest_utc": "2026-12-23T01:06:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-102265.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-102265.json",
        "time_utc": "2026-12-22T01:06:23Z",
-       "revised_latest_utc": "2026-12-22T01:06:23Z",
-       "published_latest_utc": "2026-12-22T01:06:23Z"
+       "revised_latest_utc": "2026-12-23T01:06:23Z",
+       "published_latest_utc": "2026-12-23T01:06:23Z"
       },
       {
        "id": "2026/msrc_cve-2026-16043.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-16043.json",
        "time_utc": "2026-12-22T01:06:23Z",
-       "revised_latest_utc": "2026-12-22T01:06:23Z",
-       "published_latest_utc": "2026-12-22T01:06:23Z"
+       "revised_latest_utc": "2026-12-23T01:06:23Z",
+       "published_latest_utc": "2026-12-23T01:06:23Z"
       },
       {
        "id": "2026/msrc_cve-2026-156094.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156094.json",
        "time_utc": "2026-12-22T01:06:22Z",
-       "revised_latest_utc": "2026-12-22T01:06:22Z",
-       "published_latest_utc": "2026-12-22T01:06:22Z"
+       "revised_latest_utc": "2026-12-23T01:06:22Z",
+       "published_latest_utc": "2026-12-23T01:06:22Z"
       },
       {
        "id": "2026/msrc_cve-2026-101918.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-101918.json",
        "time_utc": "2026-12-22T01:06:19Z",
-       "revised_latest_utc": "2026-12-22T01:06:19Z",
-       "published_latest_utc": "2026-12-22T01:06:19Z"
+       "revised_latest_utc": "2026-12-23T01:06:19Z",
+       "published_latest_utc": "2026-12-23T01:06:19Z"
       },
       {
        "id": "2026/msrc_cve-2026-61476.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-61476.json",
        "time_utc": "2026-12-22T01:06:18Z",
-       "revised_latest_utc": "2026-12-22T01:06:18Z",
-       "published_latest_utc": "2026-12-22T01:06:18Z"
+       "revised_latest_utc": "2026-12-23T01:06:18Z",
+       "published_latest_utc": "2026-12-23T01:06:18Z"
       },
       {
        "id": "2026/msrc_cve-2026-155940.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-155940.json",
        "time_utc": "2026-12-22T01:06:17Z",
-       "revised_latest_utc": "2026-12-22T01:06:17Z",
-       "published_latest_utc": "2026-12-22T01:06:17Z"
+       "revised_latest_utc": "2026-12-23T01:06:17Z",
+       "published_latest_utc": "2026-12-23T01:06:17Z"
       },
       {
        "id": "2026/msrc_cve-2026-101917.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-101917.json",
        "time_utc": "2026-12-22T01:06:14Z",
-       "revised_latest_utc": "2026-12-22T01:06:14Z",
-       "published_latest_utc": "2026-12-22T01:06:14Z"
+       "revised_latest_utc": "2026-12-23T01:06:14Z",
+       "published_latest_utc": "2026-12-23T01:06:14Z"
       },
       {
        "id": "2026/msrc_cve-2026-63323.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63323.json",
        "time_utc": "2026-12-22T01:06:13Z",
-       "revised_latest_utc": "2026-12-22T01:06:13Z",
-       "published_latest_utc": "2026-12-22T01:06:13Z"
+       "revised_latest_utc": "2026-12-23T01:06:13Z",
+       "published_latest_utc": "2026-12-23T01:06:13Z"
       },
       {
        "id": "2026/msrc_cve-2025-50343.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2025-50343.json",
        "time_utc": "2026-12-22T01:06:09Z",
-       "revised_latest_utc": "2026-12-22T01:06:09Z",
-       "published_latest_utc": "2026-12-22T01:06:09Z"
+       "revised_latest_utc": "2026-12-23T01:06:09Z",
+       "published_latest_utc": "2026-12-23T01:06:09Z"
       },
       {
        "id": "2026/msrc_cve-2026-18237.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-18237.json",
        "time_utc": "2026-12-22T01:06:07Z",
-       "revised_latest_utc": "2026-12-22T01:06:07Z",
-       "published_latest_utc": "2026-12-22T01:06:07Z"
+       "revised_latest_utc": "2026-12-23T01:06:07Z",
+       "published_latest_utc": "2026-12-23T01:06:07Z"
       },
       {
        "id": "2026/msrc_cve-2026-61405.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-61405.json",
        "time_utc": "2026-12-22T01:06:03Z",
-       "revised_latest_utc": "2026-12-22T01:06:03Z",
-       "published_latest_utc": "2026-12-22T01:06:03Z"
+       "revised_latest_utc": "2026-12-23T01:06:03Z",
+       "published_latest_utc": "2026-12-23T01:06:03Z"
       },
       {
        "id": "2026/msrc_cve-2026-17516.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-17516.json",
        "time_utc": "2026-12-22T01:05:58Z",
-       "revised_latest_utc": "2026-12-22T01:05:58Z",
-       "published_latest_utc": "2026-12-22T01:05:58Z"
+       "revised_latest_utc": "2026-12-23T01:05:58Z",
+       "published_latest_utc": "2026-12-23T01:05:58Z"
       },
       {
        "id": "2026/msrc_cve-2023-47466.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2023-47466.json",
        "time_utc": "2026-12-22T01:05:57Z",
-       "revised_latest_utc": "2026-12-22T01:05:57Z",
-       "published_latest_utc": "2026-12-22T01:05:57Z"
+       "revised_latest_utc": "2026-12-23T01:05:57Z",
+       "published_latest_utc": "2026-12-23T01:05:57Z"
       },
       {
        "id": "2026/msrc_cve-2026-18494.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-18494.json",
        "time_utc": "2026-12-22T01:05:54Z",
-       "revised_latest_utc": "2026-12-22T01:05:54Z",
-       "published_latest_utc": "2026-12-22T01:05:54Z"
+       "revised_latest_utc": "2026-12-23T01:05:54Z",
+       "published_latest_utc": "2026-12-23T01:05:54Z"
       },
       {
        "id": "2026/msrc_cve-2026-18204.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-18204.json",
        "time_utc": "2026-12-22T01:05:49Z",
-       "revised_latest_utc": "2026-12-22T01:05:49Z",
-       "published_latest_utc": "2026-12-22T01:05:49Z"
+       "revised_latest_utc": "2026-12-23T01:05:49Z",
+       "published_latest_utc": "2026-12-23T01:05:49Z"
       },
       {
        "id": "2026/msrc_cve-2026-63324.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63324.json",
        "time_utc": "2026-12-22T01:05:44Z",
-       "revised_latest_utc": "2026-12-22T01:05:44Z",
-       "published_latest_utc": "2026-12-22T01:05:44Z"
+       "revised_latest_utc": "2026-12-23T01:05:44Z",
+       "published_latest_utc": "2026-12-23T01:05:44Z"
       },
       {
        "id": "2026/msrc_cve-2026-63321.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63321.json",
        "time_utc": "2026-12-22T01:05:40Z",
-       "revised_latest_utc": "2026-12-22T01:05:40Z",
-       "published_latest_utc": "2026-12-22T01:05:40Z"
+       "revised_latest_utc": "2026-12-23T01:05:40Z",
+       "published_latest_utc": "2026-12-23T01:05:40Z"
       },
       {
        "id": "2026/msrc_cve-2026-15264.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-15264.json",
        "time_utc": "2026-12-22T01:05:36Z",
-       "revised_latest_utc": "2026-12-22T01:05:36Z",
-       "published_latest_utc": "2026-12-22T01:05:36Z"
+       "revised_latest_utc": "2026-12-23T01:05:36Z",
+       "published_latest_utc": "2026-12-23T01:05:36Z"
       },
       {
        "id": "2026/msrc_cve-2026-123070.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-123070.json",
        "time_utc": "2026-12-22T01:05:31Z",
-       "revised_latest_utc": "2026-12-22T01:05:31Z",
-       "published_latest_utc": "2026-12-22T01:05:31Z"
+       "revised_latest_utc": "2026-12-23T01:05:31Z",
+       "published_latest_utc": "2026-12-23T01:05:31Z"
       },
       {
        "id": "2026/msrc_cve-2026-66019.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-66019.json",
        "time_utc": "2026-12-22T01:05:26Z",
-       "revised_latest_utc": "2026-12-22T01:05:26Z",
-       "published_latest_utc": "2026-12-22T01:05:26Z"
+       "revised_latest_utc": "2026-12-23T01:05:26Z",
+       "published_latest_utc": "2026-12-23T01:05:26Z"
       },
       {
        "id": "2026/msrc_cve-2026-18609.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-18609.json",
        "time_utc": "2026-12-22T01:05:21Z",
-       "revised_latest_utc": "2026-12-22T01:05:21Z",
-       "published_latest_utc": "2026-12-22T01:05:21Z"
+       "revised_latest_utc": "2026-12-23T01:05:21Z",
+       "published_latest_utc": "2026-12-23T01:05:21Z"
       },
       {
        "id": "2026/msrc_cve-2026-58582.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-58582.json",
        "time_utc": "2026-12-22T01:05:17Z",
-       "revised_latest_utc": "2026-12-22T01:05:17Z",
-       "published_latest_utc": "2026-12-22T01:05:17Z"
+       "revised_latest_utc": "2026-12-23T01:05:17Z",
+       "published_latest_utc": "2026-12-23T01:05:17Z"
       },
       {
        "id": "2026/msrc_cve-2026-15705.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-15705.json",
        "time_utc": "2026-12-22T01:05:13Z",
-       "revised_latest_utc": "2026-12-22T01:05:13Z",
-       "published_latest_utc": "2026-12-22T01:05:13Z"
+       "revised_latest_utc": "2026-12-23T01:05:13Z",
+       "published_latest_utc": "2026-12-23T01:05:13Z"
       },
       {
        "id": "2026/msrc_cve-2026-17588.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-17588.json",
        "time_utc": "2026-12-22T01:05:05Z",
-       "revised_latest_utc": "2026-12-22T01:05:05Z",
-       "published_latest_utc": "2026-12-22T01:05:05Z"
+       "revised_latest_utc": "2026-12-23T01:05:05Z",
+       "published_latest_utc": "2026-12-23T01:05:05Z"
       },
       {
        "id": "2026/msrc_cve-2026-61406.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-61406.json",
        "time_utc": "2026-12-22T01:05:00Z",
-       "revised_latest_utc": "2026-12-22T01:05:00Z",
-       "published_latest_utc": "2026-12-22T01:05:00Z"
+       "revised_latest_utc": "2026-12-23T01:05:00Z",
+       "published_latest_utc": "2026-12-23T01:05:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-142016.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-142016.json",
        "time_utc": "2026-12-22T01:04:55Z",
-       "revised_latest_utc": "2026-12-22T01:04:55Z",
-       "published_latest_utc": "2026-12-22T01:04:55Z"
+       "revised_latest_utc": "2026-12-23T01:04:55Z",
+       "published_latest_utc": "2026-12-23T01:04:55Z"
       },
       {
        "id": "2026/msrc_cve-2026-15578.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-15578.json",
        "time_utc": "2026-12-22T01:04:50Z",
-       "revised_latest_utc": "2026-12-22T01:04:50Z",
-       "published_latest_utc": "2026-12-22T01:04:50Z"
+       "revised_latest_utc": "2026-12-23T01:04:50Z",
+       "published_latest_utc": "2026-12-23T01:04:50Z"
       },
       {
        "id": "2026/msrc_cve-2026-66022.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-66022.json",
        "time_utc": "2026-12-22T01:04:44Z",
-       "revised_latest_utc": "2026-12-22T01:04:44Z",
-       "published_latest_utc": "2026-12-22T01:04:44Z"
+       "revised_latest_utc": "2026-12-23T01:04:44Z",
+       "published_latest_utc": "2026-12-23T01:04:44Z"
       },
       {
        "id": "2026/msrc_cve-2026-61403.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-61403.json",
        "time_utc": "2026-12-22T01:04:39Z",
-       "revised_latest_utc": "2026-12-22T01:04:39Z",
-       "published_latest_utc": "2026-12-22T01:04:39Z"
+       "revised_latest_utc": "2026-12-23T01:04:39Z",
+       "published_latest_utc": "2026-12-23T01:04:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-123071.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-123071.json",
        "time_utc": "2026-12-22T01:04:35Z",
-       "revised_latest_utc": "2026-12-22T01:04:35Z",
-       "published_latest_utc": "2026-12-22T01:04:35Z"
+       "revised_latest_utc": "2026-12-23T01:04:35Z",
+       "published_latest_utc": "2026-12-23T01:04:35Z"
       },
       {
        "id": "2026/msrc_cve-2026-63319.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-63319.json",
        "time_utc": "2026-12-22T01:04:29Z",
-       "revised_latest_utc": "2026-12-22T01:04:29Z",
-       "published_latest_utc": "2026-12-22T01:04:29Z"
+       "revised_latest_utc": "2026-12-23T01:04:29Z",
+       "published_latest_utc": "2026-12-23T01:04:29Z"
       },
       {
        "id": "2026/msrc_cve-2026-16271.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-16271.json",
        "time_utc": "2026-12-22T01:04:24Z",
-       "revised_latest_utc": "2026-12-22T01:04:24Z",
-       "published_latest_utc": "2026-12-22T01:04:24Z"
+       "revised_latest_utc": "2026-12-23T01:04:24Z",
+       "published_latest_utc": "2026-12-23T01:04:24Z"
       },
       {
        "id": "2026/msrc_cve-2026-65929.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-65929.json",
        "time_utc": "2026-12-22T01:04:20Z",
-       "revised_latest_utc": "2026-12-22T01:04:20Z",
-       "published_latest_utc": "2026-12-22T01:04:20Z"
+       "revised_latest_utc": "2026-12-23T01:04:20Z",
+       "published_latest_utc": "2026-12-23T01:04:20Z"
       },
       {
        "id": "2026/msrc_cve-2026-151078.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-151078.json",
        "time_utc": "2026-12-22T01:04:15Z",
-       "revised_latest_utc": "2026-12-22T01:04:15Z",
-       "published_latest_utc": "2026-12-22T01:04:15Z"
+       "revised_latest_utc": "2026-12-23T01:04:15Z",
+       "published_latest_utc": "2026-12-23T01:04:15Z"
       },
       {
        "id": "2026/msrc_cve-2026-151077.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-151077.json",
        "time_utc": "2026-12-22T01:04:10Z",
-       "revised_latest_utc": "2026-12-22T01:04:10Z",
-       "published_latest_utc": "2026-12-22T01:04:10Z"
+       "revised_latest_utc": "2026-12-23T01:04:10Z",
+       "published_latest_utc": "2026-12-23T01:04:10Z"
       },
       {
        "id": "2026/msrc_cve-2026-154196.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154196.json",
        "time_utc": "2026-12-22T01:04:03Z",
-       "revised_latest_utc": "2026-12-22T01:04:03Z",
-       "published_latest_utc": "2026-12-22T01:04:03Z"
+       "revised_latest_utc": "2026-12-23T01:04:03Z",
+       "published_latest_utc": "2026-12-23T01:04:03Z"
       },
       {
        "id": "2026/msrc_cve-2026-154192.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154192.json",
        "time_utc": "2026-12-22T01:03:57Z",
-       "revised_latest_utc": "2026-12-22T01:03:57Z",
-       "published_latest_utc": "2026-12-22T01:03:57Z"
+       "revised_latest_utc": "2026-12-23T01:03:57Z",
+       "published_latest_utc": "2026-12-23T01:03:57Z"
       },
       {
        "id": "2026/msrc_cve-2026-154198.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154198.json",
        "time_utc": "2026-12-22T01:03:53Z",
-       "revised_latest_utc": "2026-12-22T01:03:53Z",
-       "published_latest_utc": "2026-12-22T01:03:53Z"
+       "revised_latest_utc": "2026-12-23T01:03:53Z",
+       "published_latest_utc": "2026-12-23T01:03:53Z"
       },
       {
        "id": "2026/msrc_cve-2026-148493.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-148493.json",
        "time_utc": "2026-12-22T01:03:43Z",
-       "revised_latest_utc": "2026-12-22T01:03:43Z",
-       "published_latest_utc": "2026-12-22T01:03:43Z"
+       "revised_latest_utc": "2026-12-23T01:03:43Z",
+       "published_latest_utc": "2026-12-23T01:03:43Z"
       },
       {
        "id": "2026/msrc_cve-2026-148492.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-148492.json",
        "time_utc": "2026-12-22T01:03:39Z",
-       "revised_latest_utc": "2026-12-22T01:03:39Z",
-       "published_latest_utc": "2026-12-22T01:03:39Z"
+       "revised_latest_utc": "2026-12-23T01:03:39Z",
+       "published_latest_utc": "2026-12-23T01:03:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-141906.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141906.json",
        "time_utc": "2026-12-22T00:30:02Z",
-       "revised_latest_utc": "2026-12-22T00:30:02Z",
-       "published_latest_utc": "2026-12-22T00:30:02Z"
+       "revised_latest_utc": "2026-12-23T00:30:02Z",
+       "published_latest_utc": "2026-12-23T00:30:02Z"
       },
       {
        "id": "2026/msrc_cve-2026-141900.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141900.json",
        "time_utc": "2026-12-22T00:29:53Z",
-       "revised_latest_utc": "2026-12-22T00:29:53Z",
-       "published_latest_utc": "2026-12-22T00:29:53Z"
+       "revised_latest_utc": "2026-12-23T00:29:53Z",
+       "published_latest_utc": "2026-12-23T00:29:53Z"
       },
       {
        "id": "2026/msrc_cve-2026-141891.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141891.json",
        "time_utc": "2026-12-22T00:29:46Z",
-       "revised_latest_utc": "2026-12-22T00:29:46Z",
-       "published_latest_utc": "2026-12-22T00:29:46Z"
+       "revised_latest_utc": "2026-12-23T00:29:46Z",
+       "published_latest_utc": "2026-12-23T00:29:46Z"
       },
       {
        "id": "2026/msrc_cve-2026-141889.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141889.json",
        "time_utc": "2026-12-22T00:29:39Z",
-       "revised_latest_utc": "2026-12-22T00:29:39Z",
-       "published_latest_utc": "2026-12-22T00:29:39Z"
+       "revised_latest_utc": "2026-12-23T00:29:39Z",
+       "published_latest_utc": "2026-12-23T00:29:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-141884.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141884.json",
        "time_utc": "2026-12-22T00:29:33Z",
-       "revised_latest_utc": "2026-12-22T00:29:33Z",
-       "published_latest_utc": "2026-12-22T00:29:33Z"
+       "revised_latest_utc": "2026-12-23T00:29:33Z",
+       "published_latest_utc": "2026-12-23T00:29:33Z"
       },
       {
        "id": "2026/msrc_cve-2026-141882.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141882.json",
        "time_utc": "2026-12-22T00:29:27Z",
-       "revised_latest_utc": "2026-12-22T00:29:27Z",
-       "published_latest_utc": "2026-12-22T00:29:27Z"
+       "revised_latest_utc": "2026-12-23T00:29:27Z",
+       "published_latest_utc": "2026-12-23T00:29:27Z"
       },
       {
        "id": "2026/msrc_cve-2026-141881.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141881.json",
        "time_utc": "2026-12-22T00:29:21Z",
-       "revised_latest_utc": "2026-12-22T00:29:21Z",
-       "published_latest_utc": "2026-12-22T00:29:21Z"
+       "revised_latest_utc": "2026-12-23T00:29:21Z",
+       "published_latest_utc": "2026-12-23T00:29:21Z"
       },
       {
        "id": "2026/msrc_cve-2026-141879.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141879.json",
        "time_utc": "2026-12-22T00:29:16Z",
-       "revised_latest_utc": "2026-12-22T00:29:16Z",
-       "published_latest_utc": "2026-12-22T00:29:16Z"
+       "revised_latest_utc": "2026-12-23T00:29:16Z",
+       "published_latest_utc": "2026-12-23T00:29:16Z"
       },
       {
        "id": "2026/msrc_cve-2026-141872.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141872.json",
        "time_utc": "2026-12-22T00:29:10Z",
-       "revised_latest_utc": "2026-12-22T00:29:10Z",
-       "published_latest_utc": "2026-12-22T00:29:10Z"
+       "revised_latest_utc": "2026-12-23T00:29:10Z",
+       "published_latest_utc": "2026-12-23T00:29:10Z"
       },
       {
        "id": "2026/msrc_cve-2026-141859.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141859.json",
        "time_utc": "2026-12-22T00:29:04Z",
-       "revised_latest_utc": "2026-12-22T00:29:04Z",
-       "published_latest_utc": "2026-12-22T00:29:04Z"
+       "revised_latest_utc": "2026-12-23T00:29:04Z",
+       "published_latest_utc": "2026-12-23T00:29:04Z"
       },
       {
        "id": "2026/msrc_cve-2026-141849.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141849.json",
        "time_utc": "2026-12-22T00:28:58Z",
-       "revised_latest_utc": "2026-12-22T00:28:58Z",
-       "published_latest_utc": "2026-12-22T00:28:58Z"
+       "revised_latest_utc": "2026-12-23T00:28:58Z",
+       "published_latest_utc": "2026-12-23T00:28:58Z"
       },
       {
        "id": "2026/msrc_cve-2026-141843.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141843.json",
        "time_utc": "2026-12-22T00:28:52Z",
-       "revised_latest_utc": "2026-12-22T00:28:52Z",
-       "published_latest_utc": "2026-12-22T00:28:52Z"
+       "revised_latest_utc": "2026-12-23T00:28:52Z",
+       "published_latest_utc": "2026-12-23T00:28:52Z"
       },
       {
        "id": "2026/msrc_cve-2026-141782.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141782.json",
        "time_utc": "2026-12-22T00:28:46Z",
-       "revised_latest_utc": "2026-12-22T00:28:46Z",
-       "published_latest_utc": "2026-12-22T00:28:46Z"
+       "revised_latest_utc": "2026-12-23T00:28:46Z",
+       "published_latest_utc": "2026-12-23T00:28:46Z"
       },
       {
        "id": "2026/msrc_cve-2026-141774.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141774.json",
        "time_utc": "2026-12-22T00:28:39Z",
-       "revised_latest_utc": "2026-12-22T00:28:39Z",
-       "published_latest_utc": "2026-12-22T00:28:39Z"
+       "revised_latest_utc": "2026-12-23T00:28:39Z",
+       "published_latest_utc": "2026-12-23T00:28:39Z"
       },
       {
        "id": "2026/msrc_cve-2026-141766.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141766.json",
        "time_utc": "2026-12-22T00:28:32Z",
-       "revised_latest_utc": "2026-12-22T00:28:32Z",
-       "published_latest_utc": "2026-12-22T00:28:32Z"
+       "revised_latest_utc": "2026-12-23T00:28:32Z",
+       "published_latest_utc": "2026-12-23T00:28:32Z"
       },
       {
        "id": "2026/msrc_cve-2026-141760.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141760.json",
        "time_utc": "2026-12-22T00:28:25Z",
-       "revised_latest_utc": "2026-12-22T00:28:25Z",
-       "published_latest_utc": "2026-12-22T00:28:25Z"
+       "revised_latest_utc": "2026-12-23T00:28:25Z",
+       "published_latest_utc": "2026-12-23T00:28:25Z"
       },
       {
        "id": "2026/msrc_cve-2026-141726.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141726.json",
        "time_utc": "2026-12-22T00:28:19Z",
-       "revised_latest_utc": "2026-12-22T00:28:19Z",
-       "published_latest_utc": "2026-12-22T00:28:19Z"
+       "revised_latest_utc": "2026-12-23T00:28:19Z",
+       "published_latest_utc": "2026-12-23T00:28:19Z"
       },
       {
        "id": "2026/msrc_cve-2026-141714.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141714.json",
        "time_utc": "2026-12-22T00:28:12Z",
-       "revised_latest_utc": "2026-12-22T00:28:12Z",
-       "published_latest_utc": "2026-12-22T00:28:12Z"
+       "revised_latest_utc": "2026-12-23T00:28:12Z",
+       "published_latest_utc": "2026-12-23T00:28:12Z"
       },
       {
        "id": "2026/msrc_cve-2026-141701.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141701.json",
        "time_utc": "2026-12-22T00:28:06Z",
-       "revised_latest_utc": "2026-12-22T00:28:06Z",
-       "published_latest_utc": "2026-12-22T00:28:06Z"
+       "revised_latest_utc": "2026-12-23T00:28:06Z",
+       "published_latest_utc": "2026-12-23T00:28:06Z"
       },
       {
        "id": "2026/msrc_cve-2026-141687.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-141687.json",
        "time_utc": "2026-12-22T00:28:00Z",
-       "revised_latest_utc": "2026-12-22T00:28:00Z",
-       "published_latest_utc": "2026-12-22T00:28:00Z"
+       "revised_latest_utc": "2026-12-23T00:28:00Z",
+       "published_latest_utc": "2026-12-23T00:28:00Z"
       },
       {
        "id": "2026/msrc_cve-2026-134401.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-134401.json",
        "time_utc": "2026-12-22T00:27:53Z",
-       "revised_latest_utc": "2026-12-22T00:27:53Z",
-       "published_latest_utc": "2026-12-22T00:27:53Z"
+       "revised_latest_utc": "2026-12-23T00:27:53Z",
+       "published_latest_utc": "2026-12-23T00:27:53Z"
       },
       {
        "id": "2026/msrc_cve-2026-156099.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156099.json",
        "time_utc": "2026-12-21T01:11:34Z",
-       "revised_latest_utc": "2026-12-21T01:11:34Z",
-       "published_latest_utc": "2026-12-21T01:11:34Z"
+       "revised_latest_utc": "2026-12-22T01:11:34Z",
+       "published_latest_utc": "2026-12-22T01:11:34Z"
       },
       {
        "id": "2026/msrc_cve-2026-156093.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-156093.json",
        "time_utc": "2026-12-21T01:11:08Z",
-       "revised_latest_utc": "2026-12-21T01:11:08Z",
-       "published_latest_utc": "2026-12-21T01:11:08Z"
+       "revised_latest_utc": "2026-12-22T01:11:08Z",
+       "published_latest_utc": "2026-12-22T01:11:08Z"
       },
       {
        "id": "2026/msrc_cve-2026-154626.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-154626.json",
        "time_utc": "2026-12-21T01:04:44Z",
-       "revised_latest_utc": "2026-12-21T01:04:44Z",
-       "published_latest_utc": "2026-12-21T01:04:44Z"
+       "revised_latest_utc": "2026-12-22T01:04:44Z",
+       "published_latest_utc": "2026-12-22T01:04:44Z"
       },
       {
        "id": "2026/msrc_cve-2026-150246.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-150246.json",
        "time_utc": "2026-12-21T01:03:38Z",
-       "revised_latest_utc": "2026-12-21T01:03:38Z",
-       "published_latest_utc": "2026-12-21T01:03:38Z"
+       "revised_latest_utc": "2026-12-22T01:03:38Z",
+       "published_latest_utc": "2026-12-22T01:03:38Z"
       },
       {
        "id": "2026/msrc_cve-2026-143681.json",
        "link": "https://msrc.microsoft.com/csaf/2026/msrc_cve-2026-143681.json",
        "time_utc": "2026-12-20T14:10:20Z",
-       "revised_latest_utc": "2026-12-20T14:10:20Z",
-       "published_latest_utc": "2026-12-20T14:10:20Z"
+       "revised_latest_utc": "2026-12-21T14:10:20Z",
+       "published_latest_utc": "2026-12-21T14:10:20Z"
       }
      ],
      "first_id": "2026/msrc_cve-2026-141751.json",
@@ -14107,7 +14107,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:17.251Z",
+     "head_retrieved_at": "2026-12-22T16:19:52.463Z",
      "oldest_proven": "2026-07-24T14:00:00Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -14117,15 +14117,15 @@
    "pages": [
     {
      "request_url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-     "requested_at": "2026-12-22T16:13:15.384Z",
+     "requested_at": "2026-12-22T16:19:50.810Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-     "date_header": "Tue, 22 Dec 2026 16:13:17 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:52 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:17.251Z",
+     "retrieved_at": "2026-12-22T16:19:52.463Z",
      "bytes": 1830578,
      "sha256": "5f99885ec55aae0486e69e6086f4953ee245743e5873401b25a175a5db100809",
      "kind": "rss",
@@ -14393,7 +14393,7 @@
      "pages_in_chain": 3,
      "blocker": null,
      "precision": "complete_listing",
-     "retrieved_at": "2026-12-22T16:13:17.417Z",
+     "retrieved_at": "2026-12-22T16:19:52.756Z",
      "generated_at": "2026-12-22T16:00:01Z"
     },
     "revised": {
@@ -14404,23 +14404,23 @@
      "pages_in_chain": 3,
      "blocker": null,
      "precision": "complete_listing",
-     "retrieved_at": "2026-12-22T16:13:17.417Z",
+     "retrieved_at": "2026-12-22T16:19:52.756Z",
      "generated_at": "2026-12-22T16:00:01Z"
     }
    },
    "pages": [
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml",
-     "requested_at": "2026-12-22T16:13:17.272Z",
+     "requested_at": "2026-12-22T16:19:52.480Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml",
-     "date_header": "Tue, 22 Dec 2026 16:13:17 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:52 GMT",
      "last_modified": "Tue, 22 Dec 2026 16:10:01 GMT",
      "etag": "\"1797955801\"",
      "content_type": "application/xml; charset=utf-8",
-     "age": "137",
-     "retrieved_at": "2026-12-22T16:13:17.417Z",
+     "age": "533",
+     "retrieved_at": "2026-12-22T16:19:52.756Z",
      "bytes": 475,
      "sha256": "1d05928a9f650b927a8d0d990892f3c0369440625984a61278d8b5158434dc9c",
      "kind": "sitemapindex",
@@ -14430,15 +14430,16 @@
     },
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml?page=1",
-     "requested_at": "2026-12-22T16:13:18.417Z",
+     "requested_at": "2026-12-22T16:19:53.757Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml?page=1",
-     "date_header": "Tue, 22 Dec 2026 16:13:18 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:53 GMT",
      "last_modified": "Tue, 22 Dec 2026 16:00:01 GMT",
      "etag": "\"1797955201\"",
      "content_type": "application/xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:18.884Z",
+     "age": "587",
+     "retrieved_at": "2026-12-22T16:19:54.004Z",
      "bytes": 379071,
      "sha256": "5a9d930b0da065c1a1102ecfe3305fffa6fec3df361e96186ad6d0251c4f27aa",
      "kind": "urlset",
@@ -16283,15 +16284,16 @@
     },
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml?page=2",
-     "requested_at": "2026-12-22T16:13:19.903Z",
+     "requested_at": "2026-12-22T16:19:55.020Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml?page=2",
-     "date_header": "Tue, 22 Dec 2026 16:13:20 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:55 GMT",
      "last_modified": "Tue, 22 Dec 2026 16:10:01 GMT",
      "etag": "\"1797955801\"",
      "content_type": "application/xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:20.354Z",
+     "age": "470",
+     "retrieved_at": "2026-12-22T16:19:55.263Z",
      "bytes": 130435,
      "sha256": "911809922fc1f5d3c285d02bc0455891fe7bed92144f96524233e1e92af35b6d",
      "kind": "urlset",
@@ -16311,7 +16313,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:13:20.532Z",
+     "head_retrieved_at": "2026-12-22T16:19:55.427Z",
      "oldest_proven": "2026-09-18T06:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -16320,7 +16322,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:20.532Z",
+     "head_retrieved_at": "2026-12-22T16:19:55.427Z",
      "oldest_proven": "2026-09-18T06:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -16331,15 +16333,15 @@
    "pages": [
     {
      "request_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
-     "requested_at": "2026-12-22T16:13:20.360Z",
+     "requested_at": "2026-12-22T16:19:55.269Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
-     "date_header": "Tue, 22 Dec 2026 16:13:20 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:55 GMT",
      "last_modified": null,
      "etag": "\"097cf37b39e743abb7e7316c9a6638de0f4cb7a9b1b09e17971e66ad52cec98d\"",
      "content_type": "text/plain; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:20.532Z",
+     "retrieved_at": "2026-12-22T16:19:55.427Z",
      "bytes": 11611,
      "sha256": "e12e090c9c7873e9762c1db597c34e2a35c9d7e0615a46b86248a7e8d9714c6c",
      "full_bytes": 236147,
@@ -17764,8 +17766,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:13:20.749Z",
-     "oldest_proven": "2026-12-20T16:13:20Z",
+     "head_retrieved_at": "2026-12-22T16:19:55.633Z",
+     "oldest_proven": "2026-12-20T16:19:55Z",
      "rows_in_chain": 370,
      "pages_in_chain": 1,
      "blocker": null,
@@ -17773,8 +17775,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:13:20.749Z",
-     "oldest_proven": "2026-12-20T16:13:20Z",
+     "head_retrieved_at": "2026-12-22T16:19:55.633Z",
+     "oldest_proven": "2026-12-20T16:19:55Z",
      "rows_in_chain": 305,
      "pages_in_chain": 1,
      "blocker": null,
@@ -17784,15 +17786,15 @@
    "pages": [
     {
      "request_url": "https://support.apple.com/en-us/100100",
-     "requested_at": "2026-12-22T16:13:20.534Z",
+     "requested_at": "2026-12-22T16:19:55.429Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://support.apple.com/en-us/100100",
-     "date_header": "Tue, 22 Dec 2026 16:13:20 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:19:55 GMT",
      "last_modified": "Mon, 21 Dec 2026 19:33:28 GMT",
      "etag": "\"30baf8a4205e425aaba501d77431b998--gzip\"",
      "content_type": "text/html;charset=utf-8",
-     "retrieved_at": "2026-12-22T16:13:20.749Z",
+     "retrieved_at": "2026-12-22T16:19:55.633Z",
      "bytes": 303741,
      "sha256": "4b82f758a3269cc2e7f00dcaef2d1e26aeb83b796cbc1ee35478ba879f26dd08",
      "rows": [
@@ -20392,10 +20394,10 @@
      "kind": "inventory_bundle",
      "request_url": null,
      "pages_read": 305,
-     "first_retrieved_at": "2026-12-22T16:13:20.962Z",
-     "last_retrieved_at": "2026-12-22T16:14:23.098Z",
+     "first_retrieved_at": "2026-12-22T16:19:55.808Z",
+     "last_retrieved_at": "2026-12-22T16:20:49.970Z",
      "bytes": 92862,
-     "sha256": "9fc1964bb88fe216ce06abd5b03be5c18bf55a75fa342463cc6ec5adcb3d95a0",
+     "sha256": "2097f5c974f4177df6094aa44af7cd88babf65e063a927f660b4a910b8a02357",
      "rows": [
       {
        "id": "https://support.apple.com/en-us/150281",
@@ -21937,7 +21939,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:14:23.359Z",
+     "head_retrieved_at": "2026-12-22T16:20:50.196Z",
      "oldest_proven": "2026-10-29T06:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 3,
@@ -21946,8 +21948,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:14:23.359Z",
-     "oldest_proven": "2026-12-20T16:14:23Z",
+     "head_retrieved_at": "2026-12-22T16:20:50.196Z",
+     "oldest_proven": "2026-12-20T16:20:50Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
      "blocker": null,
@@ -21957,15 +21959,15 @@
    "pages": [
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
-     "requested_at": "2026-12-22T16:14:23.099Z",
+     "requested_at": "2026-12-22T16:20:49.972Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
-     "date_header": "Tue, 22 Dec 2026 16:14:23 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:20:50 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:14:23.359Z",
+     "retrieved_at": "2026-12-22T16:20:50.196Z",
      "bytes": 1370400,
      "sha256": "835a036de13d6a86d8da32023511550c7094159844a4d97b9eaf8ec57615a6ce",
      "kind": "rss",
@@ -22094,15 +22096,15 @@
     },
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml",
-     "requested_at": "2026-12-22T16:14:24.379Z",
+     "requested_at": "2026-12-22T16:20:51.212Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml",
-     "date_header": "Tue, 22 Dec 2026 16:14:24 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:20:51 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:14:24.610Z",
+     "retrieved_at": "2026-12-22T16:20:51.324Z",
      "bytes": 729600,
      "sha256": "ae9c112761888b77a5e3b3ca58d8aa796fa3760296f042a67957fca422beea8b",
      "kind": "rss",
@@ -22231,15 +22233,15 @@
     },
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/alerts.xml",
-     "requested_at": "2026-12-22T16:14:25.622Z",
+     "requested_at": "2026-12-22T16:20:52.333Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/alerts.xml",
-     "date_header": "Tue, 22 Dec 2026 16:14:25 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:20:52 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:14:25.841Z",
+     "retrieved_at": "2026-12-22T16:20:52.397Z",
      "bytes": 131365,
      "sha256": "b8c824b2b7f84f728a61a25cd9f2cbbd030fb6b7a0716606a39167b86ff77a0a",
      "kind": "rss",
@@ -22610,10 +22612,10 @@
      "kind": "inventory_bundle",
      "request_url": null,
      "pages_read": 50,
-     "first_retrieved_at": "2026-12-22T16:14:27.221Z",
-     "last_retrieved_at": "2026-12-22T16:14:53.706Z",
+     "first_retrieved_at": "2026-12-22T16:20:53.693Z",
+     "last_retrieved_at": "2026-12-22T16:21:11.162Z",
      "bytes": 21316,
-     "sha256": "718628076d97db79d3d19dd659a1286beb79c9d1158e30bb0413c99f7954eb69",
+     "sha256": "130feb43df4adb78c3780bd0d3ce6d1f70f3b5dc4b420f2776b09a988012de01",
      "rows": [
       {
        "id": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a",
@@ -22930,8 +22932,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:14:54.273Z",
-     "oldest_proven": "2026-12-20T16:14:54Z",
+     "head_retrieved_at": "2026-12-22T16:21:11.925Z",
+     "oldest_proven": "2026-12-20T16:21:11Z",
      "rows_in_chain": 0,
      "pages_in_chain": 1,
      "blocker": null,
@@ -22940,8 +22942,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:14:54.273Z",
-     "oldest_proven": "2026-12-20T16:14:54Z",
+     "head_retrieved_at": "2026-12-22T16:21:11.925Z",
+     "oldest_proven": "2026-12-20T16:21:11Z",
      "rows_in_chain": 0,
      "pages_in_chain": 1,
      "blocker": null,
@@ -22952,15 +22954,15 @@
    "pages": [
     {
      "request_url": "https://www.csa.gov.sg/sitemap.xml",
-     "requested_at": "2026-12-22T16:14:53.706Z",
+     "requested_at": "2026-12-22T16:21:11.163Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.csa.gov.sg/sitemap.xml",
-     "date_header": "Tue, 22 Dec 2026 16:14:55 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:21:12 GMT",
      "last_modified": "Tue, 22 Dec 2026 08:04:56 GMT",
      "etag": "\"4b9fb7ffcd8fb6889964d8aa0b9298e3\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-22T16:14:54.273Z",
+     "retrieved_at": "2026-12-22T16:21:11.925Z",
      "bytes": 475703,
      "sha256": "d3ac5fa53ca777efb0939fa9ad188fb32c3f485cd3f85301afe2c9dc491d8286",
      "kind": "urlset",
@@ -22981,7 +22983,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-22T16:14:57.953Z",
+     "head_retrieved_at": "2026-12-22T16:21:15.626Z",
      "oldest_proven": "2026-12-18T17:44:07Z",
      "rows_in_chain": 6,
      "pages_in_chain": 1,
@@ -22993,7 +22995,7 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-22T16:14:57.953Z",
+     "head_retrieved_at": "2026-12-22T16:21:15.626Z",
      "oldest_proven": "2026-12-18T17:44:07Z",
      "rows_in_chain": 6,
      "pages_in_chain": 1,
@@ -23007,20 +23009,20 @@
    "pages": [
     {
      "request_url": "https://nca.gov.sa/en/cert/",
-     "requested_at": "2026-12-22T16:14:54.294Z",
+     "requested_at": "2026-12-22T16:21:11.945Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://nca.gov.sa/en/cert/",
-     "date_header": "Tue, 22 Dec 2026 16:14:56 GMT",
+     "date_header": "Tue, 22 Dec 2026 16:21:13 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/html; charset=utf-8",
-     "retrieved_at": "2026-12-22T16:14:57.953Z",
+     "retrieved_at": "2026-12-22T16:21:15.626Z",
      "bytes": 46197,
-     "sha256": "56bc84e76115af1742a1bbe31aced7c3b62eb6594e01e103a53da6ff99c7fd48",
-     "full_bytes": 506283,
-     "full_sha256": "035a682a64dc8f1219efc97de6023975e0cdea1a2e632539b2f2dccc685de196",
-     "excerpt_offset": 422364,
+     "sha256": "7fc958795978ffe1f18d3f7477e6737e8b6650167538e94968387528048f97a8",
+     "full_bytes": 506200,
+     "full_sha256": "73aadd32e35a76157e4be12025758a0137710897230e58922615b1e375f6d4e8",
+     "excerpt_offset": 421332,
      "excerpt": "exact bytes of the page's data element that holds the warnings list",
      "kind": "nca_list",
      "next": null,
@@ -23098,5 +23100,5 @@
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-22T16:14:57.970Z"
+ "run_finished_at": "2026-12-22T16:21:15.639Z"
 }
