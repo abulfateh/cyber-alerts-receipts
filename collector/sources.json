@@ -274,29 +274,39 @@
    "enabled": true
   },
   {
-   "id": "acsc_alerts_probe",
-   "check": "acsc",
-   "route": "https://www.cyber.gov.au/rss/alerts",
-   "url": "https://www.cyber.gov.au/rss/alerts",
-   "scope_note": "ASD's ACSC RSS route candidate (probe only: raw bytes kept for a format review, never credited).",
+   "id": "apple_security_releases",
+   "check": "apple_security",
+   "route": "https://support.apple.com/en-us/100100",
+   "url": "https://support.apple.com/en-us/100100",
+   "scope_note": "Apple security releases index (every release since January 2024, date only) plus every release note it links, read on every run; a note's datePublished is the date of its latest revision. Dates are bounded by date + 48 hours. Notes from before 2024 (archive pages) are outside this scope.",
    "axes": [
-    "published"
+    "published",
+    "revised"
    ],
-   "max_pages": 1,
-   "mode": "probe",
+   "mode": "apple_releases",
+   "date_bound_hours": 48,
+   "max_pages": 600,
+   "page_pause_seconds": 0.1,
    "enabled": true
   },
   {
-   "id": "acsc_advisories_probe",
-   "check": "acsc",
-   "route": "https://www.cyber.gov.au/rss/advisories",
-   "url": "https://www.cyber.gov.au/rss/advisories",
-   "scope_note": "ASD's ACSC RSS route candidate (probe only: raw bytes kept for a format review, never credited).",
-   "axes": [
-    "published"
+   "id": "cisa_feeds_pages",
+   "check": "cisa_non_kev",
+   "route": "https://www.cisa.gov/cybersecurity-advisories/",
+   "url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
+   "feeds": [
+    "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
+    "https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml",
+    "https://www.cisa.gov/cybersecurity-advisories/alerts.xml"
    ],
-   "max_pages": 1,
-   "mode": "probe",
+   "scope_note": "CISA feeds for joint cybersecurity advisories (10 newest), analysis reports (10 newest) and alerts (30 newest), date only, plus every listed item page read on every run (Last Revised or Release Date). Revisions are proven for the listed items only. ICS and ICS medical advisories are covered by cisa_csaf_ot_index.",
+   "axes": [
+    "published",
+    "revised"
+   ],
+   "mode": "cisa_feeds_and_pages",
+   "date_bound_hours": 48,
+   "page_pause_seconds": 0.2,
    "enabled": true
   }
  ]
