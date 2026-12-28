@@ -1,12 +1,12 @@
 {
  "collector_version": "1.6.0",
- "run_started_at": "2026-12-28T02:18:01.921Z",
- "github_run_id": "52204523794",
- "github_sha": "d9c5560e46c9d0f94744a53b4abea9a742a42ee9",
+ "run_started_at": "2026-12-28T02:36:40.025Z",
+ "github_run_id": "52210725034",
+ "github_sha": "8a5960c461f24b82600bf0fdec6264f44cc7840c",
  "github_event_name": "push",
  "dispatch_trigger": "hourly-dispatcher",
  "github_actor": "abulfateh",
- "tick_requested_at": "2026-12-28T01:45:43.356Z",
+ "tick_requested_at": "2026-12-28T02:36:24.236Z",
  "lookback_hours": 48,
  "sources": [
   {
@@ -17,7 +17,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:02.719Z",
+     "head_retrieved_at": "2026-12-28T02:36:41.609Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -26,7 +26,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:02.719Z",
+     "head_retrieved_at": "2026-12-28T02:36:41.609Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -37,7 +37,7 @@
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-28T02:18:01.921Z",
+     "requested_at": "2026-12-28T02:36:40.025Z",
      "redirects": [
       {
        "status": 302,
@@ -46,13 +46,13 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Mon, 28 Dec 2026 02:18:02 GMT",
-     "last_modified": "Mon, 28 Dec 2026 02:15:11 GMT",
-     "etag": "\"6b31c62f-c46d\"",
+     "date_header": "Mon, 28 Dec 2026 02:36:41 GMT",
+     "last_modified": "Mon, 28 Dec 2026 02:30:13 GMT",
+     "etag": "\"6b31c9b5-c46d\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-28T02:18:02.719Z",
+     "retrieved_at": "2026-12-28T02:36:41.609Z",
      "bytes": 50285,
-     "sha256": "5380fa91beddd434f36a8dcede20db3f6e898735ccbbb2ed9dacb01eecaa0b2e",
+     "sha256": "292c0c4ddd1db3def6141c88ed1ce665e8b76f225cdc93890214e18e5a375111",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -672,7 +672,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:02.986Z",
+     "head_retrieved_at": "2026-12-28T02:36:41.867Z",
      "oldest_proven": "2026-12-09T19:43:33Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -682,15 +682,16 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-28T02:18:02.721Z",
+     "requested_at": "2026-12-28T02:36:41.611Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Mon, 28 Dec 2026 02:18:02 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:41 GMT",
      "last_modified": "Sat, 26 Dec 2026 20:34:47 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-28T02:18:02.986Z",
+     "age": "0",
+     "retrieved_at": "2026-12-28T02:36:41.867Z",
      "bytes": 688219,
      "sha256": "a75e9d0ac5745cd1c5440f3774b88da7ec745ccc59f2ce2c1a6df90dd18ccb94",
      "kind": "atom",
@@ -887,7 +888,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-28T02:18:03.367Z",
+     "head_retrieved_at": "2026-12-28T02:36:42.102Z",
      "oldest_proven": "2026-12-09T19:43:33Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -897,15 +898,16 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-28T02:18:02.994Z",
+     "requested_at": "2026-12-28T02:36:41.875Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Mon, 28 Dec 2026 02:18:03 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:42 GMT",
      "last_modified": "Sat, 26 Dec 2026 20:34:47 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-28T02:18:03.367Z",
+     "age": "0",
+     "retrieved_at": "2026-12-28T02:36:42.102Z",
      "bytes": 688259,
      "sha256": "18bbca9da5f06a7e112c200c3f42324a0e31a881138f54657ecabaea051998a7",
      "kind": "atom",
@@ -1102,7 +1104,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:03.508Z",
+     "head_retrieved_at": "2026-12-28T02:36:42.161Z",
      "oldest_proven": "2026-07-30T15:13:40Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -1112,15 +1114,15 @@
    "pages": [
     {
      "request_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "requested_at": "2026-12-28T02:18:03.375Z",
+     "requested_at": "2026-12-28T02:36:42.110Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "date_header": "Mon, 28 Dec 2026 02:18:03 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:42 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/xml;charset=UTF-8",
-     "retrieved_at": "2026-12-28T02:18:03.508Z",
+     "retrieved_at": "2026-12-28T02:36:42.161Z",
      "bytes": 6609,
      "sha256": "e02c43c8a914cbaa5d9c08835b4f981df7c35351884b152b324f2d23ee62d41a",
      "kind": "rss",
@@ -1402,7 +1404,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:03.728Z",
+     "head_retrieved_at": "2026-12-28T02:36:42.271Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1410,7 +1412,7 @@
     },
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-28T02:18:03.728Z",
+     "head_retrieved_at": "2026-12-28T02:36:42.271Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1420,15 +1422,15 @@
    "pages": [
     {
      "request_url": "https://www.php.net/feed.atom",
-     "requested_at": "2026-12-28T02:18:03.509Z",
+     "requested_at": "2026-12-28T02:36:42.162Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.php.net/feed.atom",
-     "date_header": "Mon, 28 Dec 2026 02:18:03 GMT",
-     "last_modified": "Mon, 28 Dec 2026 01:50:18 GMT",
-     "etag": "W/\"174f44-663a7e556587e\"",
+     "date_header": "Mon, 28 Dec 2026 02:36:42 GMT",
+     "last_modified": "Mon, 28 Dec 2026 02:10:22 GMT",
+     "etag": "W/\"174f44-663a82d1439f0\"",
      "content_type": "application/atom+xml",
-     "retrieved_at": "2026-12-28T02:18:03.728Z",
+     "retrieved_at": "2026-12-28T02:36:42.271Z",
      "bytes": 1527620,
      "sha256": "d995744202ac01333d32a09e20b16267a6233a68b4e2b77da023ede19fb2c44f",
      "kind": "atom",
@@ -7792,7 +7794,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:03.899Z",
+     "head_retrieved_at": "2026-12-28T02:36:42.489Z",
      "oldest_proven": "2026-12-23T17:40:49Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -7802,18 +7804,18 @@
    "pages": [
     {
      "request_url": "https://www.bleepingcomputer.com/feed/",
-     "requested_at": "2026-12-28T02:18:03.799Z",
+     "requested_at": "2026-12-28T02:36:42.334Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.bleepingcomputer.com/feed/",
-     "date_header": "Mon, 28 Dec 2026 02:18:03 GMT",
-     "last_modified": "Mon, 28 Dec 2026 02:11:49 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:42 GMT",
+     "last_modified": "Mon, 28 Dec 2026 02:31:50 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "age": "73",
-     "retrieved_at": "2026-12-28T02:18:03.899Z",
+     "age": "291",
+     "retrieved_at": "2026-12-28T02:36:42.489Z",
      "bytes": 12876,
-     "sha256": "7d1680fa5d1f6e209837218f6bf43e606835e177260c843d68f786d7c4dae266",
+     "sha256": "25580275c02a2c7180355617f94e52c8f64dc7c3d9c4e1d57446913ecd0d6005",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -8013,7 +8015,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:04.043Z",
+     "head_retrieved_at": "2026-12-28T02:36:42.631Z",
      "oldest_proven": "2026-12-23T09:15:10Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -8023,16 +8025,16 @@
    "pages": [
     {
      "request_url": "https://www.securityweek.com/feed/",
-     "requested_at": "2026-12-28T02:18:03.900Z",
+     "requested_at": "2026-12-28T02:36:42.490Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.securityweek.com/feed/",
-     "date_header": "Mon, 28 Dec 2026 02:18:04 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:42 GMT",
      "last_modified": "Fri, 25 Dec 2026 12:33:51 GMT",
      "etag": "W/\"cccfbfa34587409718583ad4727f80d5\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "age": "540",
-     "retrieved_at": "2026-12-28T02:18:04.043Z",
+     "age": "448",
+     "retrieved_at": "2026-12-28T02:36:42.631Z",
      "bytes": 12140,
      "sha256": "b88be076db0fdbee282cb0eaabd14ba62a802ddd92cfa3793d0ce614da45fe7e",
      "kind": "rss",
@@ -8174,7 +8176,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:04.267Z",
+     "head_retrieved_at": "2026-12-28T02:36:42.874Z",
      "oldest_proven": "2026-12-21T11:30:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -8184,15 +8186,15 @@
    "pages": [
     {
      "request_url": "https://feeds.feedburner.com/TheHackersNews",
-     "requested_at": "2026-12-28T02:18:04.043Z",
+     "requested_at": "2026-12-28T02:36:42.632Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://feeds.feedburner.com/TheHackersNews",
-     "date_header": "Mon, 28 Dec 2026 02:18:04 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:42 GMT",
      "last_modified": "Mon, 28 Dec 2026 01:54:36 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:04.267Z",
+     "retrieved_at": "2026-12-28T02:36:42.874Z",
      "bytes": 59736,
      "sha256": "e96a05d97fed762eb1a5b01093247cd80a602fefe6b0d5244a970c5ec7e1cafa",
      "kind": "rss",
@@ -8814,7 +8816,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:04.341Z",
+     "head_retrieved_at": "2026-12-28T02:36:43.033Z",
      "oldest_proven": "2026-11-18T11:00:00Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -8824,16 +8826,16 @@
    "pages": [
     {
      "request_url": "https://blog.talosintelligence.com/rss/",
-     "requested_at": "2026-12-28T02:18:04.269Z",
+     "requested_at": "2026-12-28T02:36:42.876Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://blog.talosintelligence.com/rss/",
-     "date_header": "Mon, 28 Dec 2026 02:18:04 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:42 GMT",
      "last_modified": null,
      "etag": "W/\"9035b-kemePLne+qUvoIjyPTAV0omSY/E\"",
      "content_type": "application/rss+xml; charset=utf-8",
-     "age": "35526",
-     "retrieved_at": "2026-12-28T02:18:04.341Z",
+     "age": "36644",
+     "retrieved_at": "2026-12-28T02:36:43.033Z",
      "bytes": 590683,
      "sha256": "eb45904e2f2101dc07db3a48e92d0a5531c147ad063eae7ac7a9449af33d1c28",
      "kind": "rss",
@@ -9035,7 +9037,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:04.400Z",
+     "head_retrieved_at": "2026-12-28T02:36:43.193Z",
      "oldest_proven": "2026-12-01T21:45:59Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -9045,15 +9047,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/feed/",
-     "requested_at": "2026-12-28T02:18:04.346Z",
+     "requested_at": "2026-12-28T02:36:43.038Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/feed/",
-     "date_header": "Mon, 28 Dec 2026 02:18:04 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:43 GMT",
      "last_modified": "Thu, 24 Dec 2026 21:24:24 GMT",
      "etag": "\"493c8bcc0754c057004d81b0e7edb69c-gzip\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-28T02:18:04.400Z",
+     "retrieved_at": "2026-12-28T02:36:43.193Z",
      "bytes": 23865,
      "sha256": "aa33516635fe633c98eb4f334cc9ea58c7ed8cfdb21ac20c4f2208904e73378a",
      "kind": "rss",
@@ -9255,7 +9257,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:04.891Z",
+     "head_retrieved_at": "2026-12-28T02:36:43.562Z",
      "oldest_proven": "2026-10-08T04:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -9264,7 +9266,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:04.891Z",
+     "head_retrieved_at": "2026-12-28T02:36:43.562Z",
      "oldest_proven": "2026-10-08T04:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -9275,15 +9277,15 @@
    "pages": [
     {
      "request_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "requested_at": "2026-12-28T02:18:04.401Z",
+     "requested_at": "2026-12-28T02:36:43.194Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "date_header": "Mon, 28 Dec 2026 02:18:04 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:43 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/xml;charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:04.891Z",
+     "retrieved_at": "2026-12-28T02:36:43.562Z",
      "bytes": 144987,
      "sha256": "d884e06b0707169aeca22eceeae35ee8360a7fe3564750e153749f7dcf03f3de",
      "kind": "rss",
@@ -10005,7 +10007,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:05.009Z",
+     "head_retrieved_at": "2026-12-28T02:36:43.944Z",
      "oldest_proven": "2026-12-15T12:00:00Z",
      "rows_in_chain": 30,
      "pages_in_chain": 1,
@@ -10015,15 +10017,15 @@
    "pages": [
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "requested_at": "2026-12-28T02:18:04.894Z",
+     "requested_at": "2026-12-28T02:36:43.565Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "date_header": "Mon, 28 Dec 2026 02:18:04 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:43 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:05.009Z",
+     "retrieved_at": "2026-12-28T02:36:43.944Z",
      "bytes": 3007272,
      "sha256": "30fab49e2163cf5da36cfc1d2b155037f176be45c25a00f6af45486150551073",
      "kind": "rss",
@@ -10405,7 +10407,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:05.951Z",
+     "head_retrieved_at": "2026-12-28T02:36:44.721Z",
      "oldest_proven": "2026-11-12T17:20:53Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -10414,7 +10416,7 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:05.951Z",
+     "head_retrieved_at": "2026-12-28T02:36:44.721Z",
      "oldest_proven": "2026-11-12T17:20:53Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -10425,15 +10427,15 @@
    "pages": [
     {
      "request_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "requested_at": "2026-12-28T02:18:05.056Z",
+     "requested_at": "2026-12-28T02:36:43.986Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "date_header": "Mon, 28 Dec 2026 02:18:05 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:44 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:05.951Z",
+     "retrieved_at": "2026-12-28T02:36:44.721Z",
      "bytes": 10897,
      "sha256": "702d5ec5fe748ca0a3b20b35b3a576f53604cf1b26515e63aa4311e396387808",
      "kind": "rss",
@@ -10575,7 +10577,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:06.469Z",
+     "head_retrieved_at": "2026-12-28T02:36:45.295Z",
      "oldest_proven": "2026-11-20T22:00:25Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -10585,15 +10587,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=date&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "requested_at": "2026-12-28T02:18:05.952Z",
+     "requested_at": "2026-12-28T02:36:44.721Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=date&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "date_header": "Mon, 28 Dec 2026 02:18:06 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:45 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/json; charset=UTF-8",
-     "retrieved_at": "2026-12-28T02:18:06.469Z",
+     "retrieved_at": "2026-12-28T02:36:45.295Z",
      "bytes": 5161,
      "sha256": "95e59f830fb6ee48943b580b5a241ca070b0ded5998b519983a8ee2a6a65c647",
      "kind": "wp_rest",
@@ -10755,7 +10757,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-28T02:18:06.991Z",
+     "head_retrieved_at": "2026-12-28T02:36:45.880Z",
      "oldest_proven": "2026-12-17T19:49:40Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -10765,15 +10767,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "requested_at": "2026-12-28T02:18:06.469Z",
+     "requested_at": "2026-12-28T02:36:45.295Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "date_header": "Mon, 28 Dec 2026 02:18:06 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:45 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/json; charset=UTF-8",
-     "retrieved_at": "2026-12-28T02:18:06.991Z",
+     "retrieved_at": "2026-12-28T02:36:45.880Z",
      "bytes": 5326,
      "sha256": "4654aeb68988d4712e75a79f445f507f75378400cc86b701d0d626a3568fb5e5",
      "kind": "wp_rest",
@@ -10935,7 +10937,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:07.723Z",
+     "head_retrieved_at": "2026-12-28T02:36:46.345Z",
      "oldest_proven": "2026-12-09T08:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -10944,7 +10946,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:07.723Z",
+     "head_retrieved_at": "2026-12-28T02:36:46.345Z",
      "oldest_proven": "2026-12-09T08:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -10955,15 +10957,15 @@
    "pages": [
     {
      "request_url": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
-     "requested_at": "2026-12-28T02:18:06.992Z",
+     "requested_at": "2026-12-28T02:36:45.880Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
-     "date_header": "Mon, 28 Dec 2026 02:18:07 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:46 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": null,
-     "retrieved_at": "2026-12-28T02:18:07.723Z",
+     "retrieved_at": "2026-12-28T02:36:46.345Z",
      "bytes": 11175,
      "sha256": "3c8ed3ed0e2d14f955bba5b36181c1820934f1b17cc16175c26fea9dc60e374c",
      "full_bytes": 635077,
@@ -12388,7 +12390,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:08.332Z",
+     "head_retrieved_at": "2026-12-28T02:36:47.732Z",
      "oldest_proven": "2026-12-27T01:15:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -12397,7 +12399,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:08.332Z",
+     "head_retrieved_at": "2026-12-28T02:36:47.732Z",
      "oldest_proven": "2026-12-27T01:15:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -12408,15 +12410,15 @@
    "pages": [
     {
      "request_url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-     "requested_at": "2026-12-28T02:18:07.726Z",
+     "requested_at": "2026-12-28T02:36:46.348Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-     "date_header": "Mon, 28 Dec 2026 02:18:08 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:47 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": null,
-     "retrieved_at": "2026-12-28T02:18:08.332Z",
+     "retrieved_at": "2026-12-28T02:36:47.732Z",
      "bytes": 11191,
      "sha256": "2c6d505fc38a16c3a902ed782ef976a19689202a03a1cb7da29d7ec62afdcb7f",
      "full_bytes": 1917414,
@@ -13841,7 +13843,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:10.225Z",
+     "head_retrieved_at": "2026-12-28T02:36:49.383Z",
      "oldest_proven": "2026-07-24T14:00:00Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -13851,15 +13853,15 @@
    "pages": [
     {
      "request_url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-     "requested_at": "2026-12-28T02:18:08.338Z",
+     "requested_at": "2026-12-28T02:36:47.738Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-     "date_header": "Mon, 28 Dec 2026 02:18:09 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:49 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:10.225Z",
+     "retrieved_at": "2026-12-28T02:36:49.383Z",
      "bytes": 1830578,
      "sha256": "5f99885ec55aae0486e69e6086f4953ee245743e5873401b25a175a5db100809",
      "kind": "rss",
@@ -14121,42 +14123,42 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:10:01Z",
-     "oldest_proven": "2026-12-26T02:10:01Z",
+     "head_retrieved_at": "2026-12-28T02:30:01Z",
+     "oldest_proven": "2026-12-26T02:30:01Z",
      "rows_in_chain": 262,
      "pages_in_chain": 3,
      "blocker": null,
      "precision": "complete_listing",
-     "retrieved_at": "2026-12-28T02:18:10.598Z",
-     "generated_at": "2026-12-28T02:10:01Z"
+     "retrieved_at": "2026-12-28T02:36:49.488Z",
+     "generated_at": "2026-12-28T02:30:01Z"
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:10:01Z",
-     "oldest_proven": "2026-12-26T02:10:01Z",
+     "head_retrieved_at": "2026-12-28T02:30:01Z",
+     "oldest_proven": "2026-12-26T02:30:01Z",
      "rows_in_chain": 262,
      "pages_in_chain": 3,
      "blocker": null,
      "precision": "complete_listing",
-     "retrieved_at": "2026-12-28T02:18:10.598Z",
-     "generated_at": "2026-12-28T02:10:01Z"
+     "retrieved_at": "2026-12-28T02:36:49.488Z",
+     "generated_at": "2026-12-28T02:30:01Z"
     }
    },
    "pages": [
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml",
-     "requested_at": "2026-12-28T02:18:10.246Z",
+     "requested_at": "2026-12-28T02:36:49.404Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml",
-     "date_header": "Mon, 28 Dec 2026 02:18:10 GMT",
-     "last_modified": "Mon, 28 Dec 2026 02:10:01 GMT",
-     "etag": "\"1798423801\"",
+     "date_header": "Mon, 28 Dec 2026 02:36:49 GMT",
+     "last_modified": "Mon, 28 Dec 2026 02:30:01 GMT",
+     "etag": "\"1798425001\"",
      "content_type": "application/xml; charset=utf-8",
-     "age": "471",
-     "retrieved_at": "2026-12-28T02:18:10.598Z",
+     "age": "344",
+     "retrieved_at": "2026-12-28T02:36:49.488Z",
      "bytes": 475,
-     "sha256": "f60337f27a5d56af099538c34b552e16ee77284af6bb6cb5a11d815112d9d357",
+     "sha256": "a31515473d298b5d4e230edd3340b866070a5e23cccf820a09b8a1621046204f",
      "kind": "sitemapindex",
      "next": null,
      "rows": [],
@@ -14164,15 +14166,15 @@
     },
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml?page=1",
-     "requested_at": "2026-12-28T02:18:11.598Z",
+     "requested_at": "2026-12-28T02:36:50.488Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml?page=1",
-     "date_header": "Mon, 28 Dec 2026 02:18:11 GMT",
-     "last_modified": "Mon, 28 Dec 2026 02:10:01 GMT",
-     "etag": "\"1798423801\"",
+     "date_header": "Mon, 28 Dec 2026 02:36:50 GMT",
+     "last_modified": "Mon, 28 Dec 2026 02:30:01 GMT",
+     "etag": "\"1798425001\"",
      "content_type": "application/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:11.988Z",
+     "retrieved_at": "2026-12-28T02:36:50.852Z",
      "bytes": 379071,
      "sha256": "5a9d930b0da065c1a1102ecfe3305fffa6fec3df361e96186ad6d0251c4f27aa",
      "kind": "urlset",
@@ -16017,15 +16019,15 @@
     },
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml?page=2",
-     "requested_at": "2026-12-28T02:18:13.009Z",
+     "requested_at": "2026-12-28T02:36:51.872Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml?page=2",
-     "date_header": "Mon, 28 Dec 2026 02:18:13 GMT",
-     "last_modified": "Mon, 28 Dec 2026 02:10:01 GMT",
-     "etag": "\"1798423801\"",
+     "date_header": "Mon, 28 Dec 2026 02:36:52 GMT",
+     "last_modified": "Mon, 28 Dec 2026 02:30:01 GMT",
+     "etag": "\"1798425001\"",
      "content_type": "application/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:13.239Z",
+     "retrieved_at": "2026-12-28T02:36:52.237Z",
      "bytes": 130435,
      "sha256": "911809922fc1f5d3c285d02bc0455891fe7bed92144f96524233e1e92af35b6d",
      "kind": "urlset",
@@ -16045,1450 +16047,40 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:13.440Z",
-     "oldest_proven": "2026-09-18T06:00:00Z",
-     "rows_in_chain": 200,
-     "pages_in_chain": 1,
-     "blocker": null,
+     "head_retrieved_at": "2026-12-28T02:36:52.277Z",
+     "oldest_proven": null,
+     "rows_in_chain": 0,
+     "pages_in_chain": 0,
+     "blocker": "HTTP 503",
      "slack_hours": 24
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:13.440Z",
-     "oldest_proven": "2026-09-18T06:00:00Z",
-     "rows_in_chain": 200,
-     "pages_in_chain": 1,
-     "blocker": null,
+     "head_retrieved_at": "2026-12-28T02:36:52.277Z",
+     "oldest_proven": null,
+     "rows_in_chain": 0,
+     "pages_in_chain": 0,
+     "blocker": "HTTP 503",
      "slack_hours": 24
     }
    },
    "pages": [
     {
      "request_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
-     "requested_at": "2026-12-28T02:18:13.248Z",
+     "requested_at": "2026-12-28T02:36:52.245Z",
      "redirects": [],
-     "status": 200,
+     "status": 503,
      "final_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
-     "date_header": "Mon, 28 Dec 2026 02:18:13 GMT",
-     "last_modified": null,
-     "etag": "\"fe4884072d1c6fae0d9dab38f43dc8d3e12cfeaa634f73ce7ef8c4b72d94e43c\"",
-     "content_type": "text/plain; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:13.440Z",
-     "bytes": 11611,
-     "sha256": "f3e3d549576296519b871d53fbc9693d3b9e55dfdfabc4a9799ce0d711108463",
-     "full_bytes": 236147,
-     "full_sha256": "48a337dded4fcccb8868aada23aa234009fdebf86c0e6fec1f3cf863c05f71e4",
-     "excerpt": "exact prefix of the response",
-     "kind": "csv_change_index",
-     "next": null,
-     "rows": [
-      {
-       "id": "2026/icsa-26-349-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-02.json",
-       "time_utc": "2026-12-23T18:18:00Z",
-       "revised_latest_utc": "2026-12-24T18:18:00Z",
-       "published_latest_utc": "2026-12-24T18:18:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-09.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-09.json",
-       "time_utc": "2026-12-18T00:00:00Z",
-       "revised_latest_utc": "2026-12-19T00:00:00Z",
-       "published_latest_utc": "2026-12-19T00:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-351-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-351-02.json",
-       "time_utc": "2026-12-17T22:00:00Z",
-       "revised_latest_utc": "2026-12-18T22:00:00Z",
-       "published_latest_utc": "2026-12-18T22:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-351-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-351-01.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-08.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-07.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-06.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-05.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-04.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-03.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-02.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-351-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-351-01.json",
-       "time_utc": "2026-12-17T06:00:00Z",
-       "revised_latest_utc": "2026-12-18T06:00:00Z",
-       "published_latest_utc": "2026-12-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-18.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-18.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-17.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-17.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-16.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-16.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-15.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-15.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-14.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-14.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-13.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-13.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-12.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-12.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-11.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-11.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-10.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-10.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-09.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-09.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-08.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-07.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-06.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-05.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-04.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-03.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-07.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-18.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-18.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-16.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-16.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-14.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-14.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-11.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-11.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-04.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-225-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-225-08.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-209-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-209-03.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-202-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-202-06.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-202-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-202-02.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-174-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-174-03.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-071-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-071-04.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-135-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-135-01.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2022/icsa-22-104-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2022/icsa-22-104-06.json",
-       "time_utc": "2026-12-15T07:00:00Z",
-       "revised_latest_utc": "2026-12-16T07:00:00Z",
-       "published_latest_utc": "2026-12-16T07:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-349-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-349-01.json",
-       "time_utc": "2026-12-15T06:00:00Z",
-       "revised_latest_utc": "2026-12-16T06:00:00Z",
-       "published_latest_utc": "2026-12-16T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-349-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-349-01.json",
-       "time_utc": "2026-12-15T06:00:00Z",
-       "revised_latest_utc": "2026-12-16T06:00:00Z",
-       "published_latest_utc": "2026-12-16T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-344-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-01.json",
-       "time_utc": "2026-12-10T12:00:00Z",
-       "revised_latest_utc": "2026-12-11T12:00:00Z",
-       "published_latest_utc": "2026-12-11T12:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-344-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-344-01.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-335-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-335-02.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-335-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-335-01.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-344-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-06.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-344-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-05.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-344-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-04.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-344-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-03.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-344-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-02.json",
-       "time_utc": "2026-12-10T06:00:00Z",
-       "revised_latest_utc": "2026-12-11T06:00:00Z",
-       "published_latest_utc": "2026-12-11T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-09.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-09.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-08.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-07.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-06.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-05.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-04.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-03.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-03.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-316-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-316-05.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-316-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-316-04.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-316-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-316-03.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-316-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-316-02.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-316-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-316-01.json",
-       "time_utc": "2026-12-08T07:00:00Z",
-       "revised_latest_utc": "2026-12-09T07:00:00Z",
-       "published_latest_utc": "2026-12-09T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-02.json",
-       "time_utc": "2026-12-08T06:00:00Z",
-       "revised_latest_utc": "2026-12-09T06:00:00Z",
-       "published_latest_utc": "2026-12-09T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-342-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-342-01.json",
-       "time_utc": "2026-12-08T06:00:00Z",
-       "revised_latest_utc": "2026-12-09T06:00:00Z",
-       "published_latest_utc": "2026-12-09T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-335-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-335-01.json",
-       "time_utc": "2026-12-01T06:00:00Z",
-       "revised_latest_utc": "2026-12-02T06:00:00Z",
-       "published_latest_utc": "2026-12-02T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-288-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-288-02.json",
-       "time_utc": "2026-11-30T16:56:41Z",
-       "revised_latest_utc": "2026-12-01T16:56:41Z",
-       "published_latest_utc": "2026-12-01T16:56:41Z"
-      },
-      {
-       "id": "2026/icsa-26-106-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-106-02.json",
-       "time_utc": "2026-11-30T16:56:41Z",
-       "revised_latest_utc": "2026-12-01T16:56:41Z",
-       "published_latest_utc": "2026-12-01T16:56:41Z"
-      },
-      {
-       "id": "2026/icsa-26-099-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-099-02.json",
-       "time_utc": "2026-11-30T16:56:41Z",
-       "revised_latest_utc": "2026-12-01T16:56:41Z",
-       "published_latest_utc": "2026-12-01T16:56:41Z"
-      },
-      {
-       "id": "2026/icsa-26-328-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-328-02.json",
-       "time_utc": "2026-11-24T07:00:00Z",
-       "revised_latest_utc": "2026-11-25T07:00:00Z",
-       "published_latest_utc": "2026-11-25T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-328-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-328-03.json",
-       "time_utc": "2026-11-24T06:00:00Z",
-       "revised_latest_utc": "2026-11-25T06:00:00Z",
-       "published_latest_utc": "2026-11-25T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-328-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-328-01.json",
-       "time_utc": "2026-11-24T06:00:00Z",
-       "revised_latest_utc": "2026-11-25T06:00:00Z",
-       "published_latest_utc": "2026-11-25T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-323-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-323-03.json",
-       "time_utc": "2026-11-19T06:00:00Z",
-       "revised_latest_utc": "2026-11-20T06:00:00Z",
-       "published_latest_utc": "2026-11-20T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-323-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-323-02.json",
-       "time_utc": "2026-11-19T06:00:00Z",
-       "revised_latest_utc": "2026-11-20T06:00:00Z",
-       "published_latest_utc": "2026-11-20T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-323-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-323-01.json",
-       "time_utc": "2026-11-19T06:00:00Z",
-       "revised_latest_utc": "2026-11-20T06:00:00Z",
-       "published_latest_utc": "2026-11-20T06:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-079-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-079-02.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2025/icsa-25-014-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-014-02.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2024/icsa-24-347-09.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-347-09.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2024/icsa-24-347-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-347-08.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2024/icsa-24-347-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-347-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2024/icsa-24-347-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-347-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2023/icsa-23-222-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2023/icsa-23-222-04.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2023/icsa-23-222-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2023/icsa-23-222-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2023/icsa-23-143-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2023/icsa-23-143-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2023/icsa-23-138-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2023/icsa-23-138-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2023/icsa-23-096-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2023/icsa-23-096-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2021/icsma-21-007-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2021/icsma-21-007-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2021/icsa-21-208-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2021/icsa-21-208-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2020/icsa-20-282-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2020/icsa-20-282-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2020/icsa-20-219-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2020/icsa-20-219-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2019/icsa-19-155-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2019/icsa-19-155-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2019/icsa-19-073-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2019/icsa-19-073-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2019/icsa-19-015-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2019/icsa-19-015-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2018/icsa-18-347-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2018/icsa-18-347-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2018/icsa-18-289-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2018/icsa-18-289-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2018/icsa-18-095-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2018/icsa-18-095-03.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2017/icsa-17-082-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2017/icsa-17-082-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2017/icsa-17-075-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2017/icsa-17-075-01.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2017/icsa-17-045-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2017/icsa-17-045-02.json",
-       "time_utc": "2026-11-18T17:34:22Z",
-       "revised_latest_utc": "2026-11-19T17:34:22Z",
-       "published_latest_utc": "2026-11-19T17:34:22Z"
-      },
-      {
-       "id": "2025/icsa-25-140-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-140-03.json",
-       "time_utc": "2026-11-18T15:34:03Z",
-       "revised_latest_utc": "2026-11-19T15:34:03Z",
-       "published_latest_utc": "2026-11-19T15:34:03Z"
-      },
-      {
-       "id": "2026/icsa-26-321-11.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-11.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-10.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-10.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-09.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-09.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-08.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-06.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-05.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-04.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-02.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-225-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-225-06.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-134-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-134-06.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-078-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-078-05.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-226-22.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-226-22.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-226-11.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-226-11.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-226-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-226-03.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-191-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-191-06.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2024/icsa-24-347-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-347-05.json",
-       "time_utc": "2026-11-17T07:00:00Z",
-       "revised_latest_utc": "2026-11-18T07:00:00Z",
-       "published_latest_utc": "2026-11-18T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-321-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-321-01.json",
-       "time_utc": "2026-11-17T06:00:00Z",
-       "revised_latest_utc": "2026-11-18T06:00:00Z",
-       "published_latest_utc": "2026-11-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-237-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-237-03.json",
-       "time_utc": "2026-11-12T07:00:00Z",
-       "revised_latest_utc": "2026-11-13T07:00:00Z",
-       "published_latest_utc": "2026-11-13T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-155-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-155-04.json",
-       "time_utc": "2026-11-12T07:00:00Z",
-       "revised_latest_utc": "2026-11-13T07:00:00Z",
-       "published_latest_utc": "2026-11-13T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-211-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-211-07.json",
-       "time_utc": "2026-11-05T07:00:00Z",
-       "revised_latest_utc": "2026-11-06T07:00:00Z",
-       "published_latest_utc": "2026-11-06T07:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-307-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-307-01.json",
-       "time_utc": "2026-11-03T06:00:00Z",
-       "revised_latest_utc": "2026-11-04T06:00:00Z",
-       "published_latest_utc": "2026-11-04T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-302-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-302-03.json",
-       "time_utc": "2026-10-29T06:00:00Z",
-       "revised_latest_utc": "2026-10-30T06:00:00Z",
-       "published_latest_utc": "2026-10-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-302-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-302-02.json",
-       "time_utc": "2026-10-29T06:00:00Z",
-       "revised_latest_utc": "2026-10-30T06:00:00Z",
-       "published_latest_utc": "2026-10-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-302-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-302-01.json",
-       "time_utc": "2026-10-29T06:00:00Z",
-       "revised_latest_utc": "2026-10-30T06:00:00Z",
-       "published_latest_utc": "2026-10-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-300-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-300-02.json",
-       "time_utc": "2026-10-29T06:00:00Z",
-       "revised_latest_utc": "2026-10-30T06:00:00Z",
-       "published_latest_utc": "2026-10-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-258-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-258-06.json",
-       "time_utc": "2026-10-29T06:00:00Z",
-       "revised_latest_utc": "2026-10-30T06:00:00Z",
-       "published_latest_utc": "2026-10-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-125-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-125-01.json",
-       "time_utc": "2026-10-29T06:00:00Z",
-       "revised_latest_utc": "2026-10-30T06:00:00Z",
-       "published_latest_utc": "2026-10-30T06:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-275-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-275-02.json",
-       "time_utc": "2026-10-29T06:00:00Z",
-       "revised_latest_utc": "2026-10-30T06:00:00Z",
-       "published_latest_utc": "2026-10-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-300-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-300-01.json",
-       "time_utc": "2026-10-27T06:00:00Z",
-       "revised_latest_utc": "2026-10-28T06:00:00Z",
-       "published_latest_utc": "2026-10-28T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-267-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-267-02.json",
-       "time_utc": "2026-10-27T06:00:00Z",
-       "revised_latest_utc": "2026-10-28T06:00:00Z",
-       "published_latest_utc": "2026-10-28T06:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-295-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-295-01.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-17.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-17.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-15.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-15.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-13.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-13.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-12.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-12.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-10.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-10.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-09.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-09.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-08.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-07.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-06.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-05.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-04.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-03.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-02.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-295-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-295-01.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-274-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-274-06.json",
-       "time_utc": "2026-10-22T06:00:00Z",
-       "revised_latest_utc": "2026-10-23T06:00:00Z",
-       "published_latest_utc": "2026-10-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-293-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-293-05.json",
-       "time_utc": "2026-10-20T06:00:00Z",
-       "revised_latest_utc": "2026-10-21T06:00:00Z",
-       "published_latest_utc": "2026-10-21T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-293-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-293-04.json",
-       "time_utc": "2026-10-20T06:00:00Z",
-       "revised_latest_utc": "2026-10-21T06:00:00Z",
-       "published_latest_utc": "2026-10-21T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-293-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-293-03.json",
-       "time_utc": "2026-10-20T06:00:00Z",
-       "revised_latest_utc": "2026-10-21T06:00:00Z",
-       "published_latest_utc": "2026-10-21T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-293-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-293-01.json",
-       "time_utc": "2026-10-20T06:00:00Z",
-       "revised_latest_utc": "2026-10-21T06:00:00Z",
-       "published_latest_utc": "2026-10-21T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-062-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-062-03.json",
-       "time_utc": "2026-10-20T06:00:00Z",
-       "revised_latest_utc": "2026-10-21T06:00:00Z",
-       "published_latest_utc": "2026-10-21T06:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-288-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-288-02.json",
-       "time_utc": "2026-10-15T06:00:00Z",
-       "revised_latest_utc": "2026-10-16T06:00:00Z",
-       "published_latest_utc": "2026-10-16T06:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-288-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-288-01.json",
-       "time_utc": "2026-10-15T06:00:00Z",
-       "revised_latest_utc": "2026-10-16T06:00:00Z",
-       "published_latest_utc": "2026-10-16T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-288-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-288-01.json",
-       "time_utc": "2026-10-15T06:00:00Z",
-       "revised_latest_utc": "2026-10-16T06:00:00Z",
-       "published_latest_utc": "2026-10-16T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-281-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-281-01.json",
-       "time_utc": "2026-10-15T06:00:00Z",
-       "revised_latest_utc": "2026-10-16T06:00:00Z",
-       "published_latest_utc": "2026-10-16T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-280-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-280-01.json",
-       "time_utc": "2026-10-15T06:00:00Z",
-       "revised_latest_utc": "2026-10-16T06:00:00Z",
-       "published_latest_utc": "2026-10-16T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-286-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-286-02.json",
-       "time_utc": "2026-10-13T06:00:00Z",
-       "revised_latest_utc": "2026-10-14T06:00:00Z",
-       "published_latest_utc": "2026-10-14T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-286-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-286-01.json",
-       "time_utc": "2026-10-13T06:00:00Z",
-       "revised_latest_utc": "2026-10-14T06:00:00Z",
-       "published_latest_utc": "2026-10-14T06:00:00Z"
-      },
-      {
-       "id": "2026/icsma-26-223-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-223-02.json",
-       "time_utc": "2026-10-08T06:00:00Z",
-       "revised_latest_utc": "2026-10-09T06:00:00Z",
-       "published_latest_utc": "2026-10-09T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-281-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-281-03.json",
-       "time_utc": "2026-10-08T06:00:00Z",
-       "revised_latest_utc": "2026-10-09T06:00:00Z",
-       "published_latest_utc": "2026-10-09T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-281-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-281-02.json",
-       "time_utc": "2026-10-08T06:00:00Z",
-       "revised_latest_utc": "2026-10-09T06:00:00Z",
-       "published_latest_utc": "2026-10-09T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-069-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-069-02.json",
-       "time_utc": "2026-10-08T06:00:00Z",
-       "revised_latest_utc": "2026-10-09T06:00:00Z",
-       "published_latest_utc": "2026-10-09T06:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-259-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-259-02.json",
-       "time_utc": "2026-10-08T06:00:00Z",
-       "revised_latest_utc": "2026-10-09T06:00:00Z",
-       "published_latest_utc": "2026-10-09T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-279-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-279-06.json",
-       "time_utc": "2026-10-06T06:00:00Z",
-       "revised_latest_utc": "2026-10-07T06:00:00Z",
-       "published_latest_utc": "2026-10-07T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-279-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-279-05.json",
-       "time_utc": "2026-10-06T06:00:00Z",
-       "revised_latest_utc": "2026-10-07T06:00:00Z",
-       "published_latest_utc": "2026-10-07T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-279-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-279-04.json",
-       "time_utc": "2026-10-06T06:00:00Z",
-       "revised_latest_utc": "2026-10-07T06:00:00Z",
-       "published_latest_utc": "2026-10-07T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-279-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-279-03.json",
-       "time_utc": "2026-10-06T06:00:00Z",
-       "revised_latest_utc": "2026-10-07T06:00:00Z",
-       "published_latest_utc": "2026-10-07T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-279-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-279-02.json",
-       "time_utc": "2026-10-06T06:00:00Z",
-       "revised_latest_utc": "2026-10-07T06:00:00Z",
-       "published_latest_utc": "2026-10-07T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-279-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-279-01.json",
-       "time_utc": "2026-10-06T06:00:00Z",
-       "revised_latest_utc": "2026-10-07T06:00:00Z",
-       "published_latest_utc": "2026-10-07T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-274-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-274-05.json",
-       "time_utc": "2026-10-01T06:00:00Z",
-       "revised_latest_utc": "2026-10-02T06:00:00Z",
-       "published_latest_utc": "2026-10-02T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-274-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-274-04.json",
-       "time_utc": "2026-10-01T06:00:00Z",
-       "revised_latest_utc": "2026-10-02T06:00:00Z",
-       "published_latest_utc": "2026-10-02T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-274-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-274-03.json",
-       "time_utc": "2026-10-01T06:00:00Z",
-       "revised_latest_utc": "2026-10-02T06:00:00Z",
-       "published_latest_utc": "2026-10-02T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-274-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-274-02.json",
-       "time_utc": "2026-10-01T06:00:00Z",
-       "revised_latest_utc": "2026-10-02T06:00:00Z",
-       "published_latest_utc": "2026-10-02T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-274-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-274-01.json",
-       "time_utc": "2026-10-01T06:00:00Z",
-       "revised_latest_utc": "2026-10-02T06:00:00Z",
-       "published_latest_utc": "2026-10-02T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-254-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-254-01.json",
-       "time_utc": "2026-10-01T06:00:00Z",
-       "revised_latest_utc": "2026-10-02T06:00:00Z",
-       "published_latest_utc": "2026-10-02T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-272-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-272-06.json",
-       "time_utc": "2026-09-30T06:00:00Z",
-       "revised_latest_utc": "2026-10-01T06:00:00Z",
-       "published_latest_utc": "2026-10-01T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-272-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-272-07.json",
-       "time_utc": "2026-09-29T06:00:00Z",
-       "revised_latest_utc": "2026-09-30T06:00:00Z",
-       "published_latest_utc": "2026-09-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-272-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-272-05.json",
-       "time_utc": "2026-09-29T06:00:00Z",
-       "revised_latest_utc": "2026-09-30T06:00:00Z",
-       "published_latest_utc": "2026-09-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-272-04.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-272-04.json",
-       "time_utc": "2026-09-29T06:00:00Z",
-       "revised_latest_utc": "2026-09-30T06:00:00Z",
-       "published_latest_utc": "2026-09-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-272-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-272-03.json",
-       "time_utc": "2026-09-29T06:00:00Z",
-       "revised_latest_utc": "2026-09-30T06:00:00Z",
-       "published_latest_utc": "2026-09-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-272-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-272-02.json",
-       "time_utc": "2026-09-29T06:00:00Z",
-       "revised_latest_utc": "2026-09-30T06:00:00Z",
-       "published_latest_utc": "2026-09-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-272-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-272-01.json",
-       "time_utc": "2026-09-29T06:00:00Z",
-       "revised_latest_utc": "2026-09-30T06:00:00Z",
-       "published_latest_utc": "2026-09-30T06:00:00Z"
-      },
-      {
-       "id": "2025/icsa-25-168-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2025/icsa-25-168-01.json",
-       "time_utc": "2026-09-29T06:00:00Z",
-       "revised_latest_utc": "2026-09-30T06:00:00Z",
-       "published_latest_utc": "2026-09-30T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-267-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-267-01.json",
-       "time_utc": "2026-09-24T06:00:00Z",
-       "revised_latest_utc": "2026-09-25T06:00:00Z",
-       "published_latest_utc": "2026-09-25T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-258-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-258-02.json",
-       "time_utc": "2026-09-24T06:00:00Z",
-       "revised_latest_utc": "2026-09-25T06:00:00Z",
-       "published_latest_utc": "2026-09-25T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-209-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-209-02.json",
-       "time_utc": "2026-09-24T06:00:00Z",
-       "revised_latest_utc": "2026-09-25T06:00:00Z",
-       "published_latest_utc": "2026-09-25T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-09.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-09.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-08.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-08.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-07.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-06.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-05.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-03.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-03.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-02.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-02.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-265-01.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-265-01.json",
-       "time_utc": "2026-09-22T06:00:00Z",
-       "revised_latest_utc": "2026-09-23T06:00:00Z",
-       "published_latest_utc": "2026-09-23T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-260-07.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-260-07.json",
-       "time_utc": "2026-09-17T06:00:00Z",
-       "revised_latest_utc": "2026-09-18T06:00:00Z",
-       "published_latest_utc": "2026-09-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-260-06.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-260-06.json",
-       "time_utc": "2026-09-17T06:00:00Z",
-       "revised_latest_utc": "2026-09-18T06:00:00Z",
-       "published_latest_utc": "2026-09-18T06:00:00Z"
-      },
-      {
-       "id": "2026/icsa-26-260-05.json",
-       "link": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-260-05.json",
-       "time_utc": "2026-09-17T06:00:00Z",
-       "revised_latest_utc": "2026-09-18T06:00:00Z",
-       "published_latest_utc": "2026-09-18T06:00:00Z"
-      }
-     ],
-     "first_id": "2026/icsa-26-349-02.json",
-     "last_id": "2026/icsa-26-260-05.json"
+     "date_header": "Mon, 28 Dec 2026 02:36:52 GMT",
+     "retry_after": "0",
+     "error": "HTTP 503",
+     "retrieved_at": "2026-12-28T02:36:52.277Z",
+     "bytes": 0,
+     "sha256": null
     }
    ],
-   "stopped_reason": "no_next_link",
-   "declared_end": true
+   "stopped_reason": "page_error",
+   "declared_end": false
   },
   {
    "id": "apple_security_releases",
@@ -17498,8 +16090,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:13.626Z",
-     "oldest_proven": "2026-12-26T02:18:13Z",
+     "head_retrieved_at": "2026-12-28T02:36:52.505Z",
+     "oldest_proven": "2026-12-26T02:36:52Z",
      "rows_in_chain": 370,
      "pages_in_chain": 1,
      "blocker": null,
@@ -17507,8 +16099,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:13.626Z",
-     "oldest_proven": "2026-12-26T02:18:13Z",
+     "head_retrieved_at": "2026-12-28T02:36:52.505Z",
+     "oldest_proven": "2026-12-26T02:36:52Z",
      "rows_in_chain": 305,
      "pages_in_chain": 1,
      "blocker": null,
@@ -17518,15 +16110,15 @@
    "pages": [
     {
      "request_url": "https://support.apple.com/en-us/100100",
-     "requested_at": "2026-12-28T02:18:13.442Z",
+     "requested_at": "2026-12-28T02:36:52.277Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://support.apple.com/en-us/100100",
-     "date_header": "Mon, 28 Dec 2026 02:18:13 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:36:52 GMT",
      "last_modified": "Mon, 21 Dec 2026 19:33:28 GMT",
      "etag": "\"30baf8a4205e425aaba501d77431b998--gzip\"",
      "content_type": "text/html;charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:13.626Z",
+     "retrieved_at": "2026-12-28T02:36:52.505Z",
      "bytes": 303741,
      "sha256": "4b82f758a3269cc2e7f00dcaef2d1e26aeb83b796cbc1ee35478ba879f26dd08",
      "rows": [
@@ -20126,10 +18718,10 @@
      "kind": "inventory_bundle",
      "request_url": null,
      "pages_read": 305,
-     "first_retrieved_at": "2026-12-28T02:18:13.774Z",
-     "last_retrieved_at": "2026-12-28T02:18:55.980Z",
+     "first_retrieved_at": "2026-12-28T02:36:52.733Z",
+     "last_retrieved_at": "2026-12-28T02:38:03.697Z",
      "bytes": 92865,
-     "sha256": "d85a2fd58d8bb79e6434799bc258671e44d544bb749b593156a5ebb287babd42",
+     "sha256": "3c5d3d1a6e09eda2551ce5c7ca65dd20bae64028cf5788f40db93c5cfebe53ba",
      "rows": [
       {
        "id": "https://support.apple.com/en-us/150281",
@@ -21671,7 +20263,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:18:56.090Z",
+     "head_retrieved_at": "2026-12-28T02:38:03.909Z",
      "oldest_proven": "2026-10-31T06:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 3,
@@ -21680,8 +20272,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:18:56.090Z",
-     "oldest_proven": "2026-12-26T02:18:56Z",
+     "head_retrieved_at": "2026-12-28T02:38:03.909Z",
+     "oldest_proven": "2026-12-26T02:38:03Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
      "blocker": null,
@@ -21691,15 +20283,15 @@
    "pages": [
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
-     "requested_at": "2026-12-28T02:18:55.981Z",
+     "requested_at": "2026-12-28T02:38:03.699Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
-     "date_header": "Mon, 28 Dec 2026 02:18:56 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:38:03 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:56.090Z",
+     "retrieved_at": "2026-12-28T02:38:03.909Z",
      "bytes": 1370400,
      "sha256": "835a036de13d6a86d8da32023511550c7094159844a4d97b9eaf8ec57615a6ce",
      "kind": "rss",
@@ -21828,15 +20420,15 @@
     },
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml",
-     "requested_at": "2026-12-28T02:18:57.111Z",
+     "requested_at": "2026-12-28T02:38:04.928Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml",
-     "date_header": "Mon, 28 Dec 2026 02:18:57 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:38:04 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:57.197Z",
+     "retrieved_at": "2026-12-28T02:38:05.042Z",
      "bytes": 729600,
      "sha256": "ae9c112761888b77a5e3b3ca58d8aa796fa3760296f042a67957fca422beea8b",
      "kind": "rss",
@@ -21965,15 +20557,15 @@
     },
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/alerts.xml",
-     "requested_at": "2026-12-28T02:18:58.209Z",
+     "requested_at": "2026-12-28T02:38:06.052Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/alerts.xml",
-     "date_header": "Mon, 28 Dec 2026 02:18:58 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:38:06 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:18:58.278Z",
+     "retrieved_at": "2026-12-28T02:38:06.381Z",
      "bytes": 133868,
      "sha256": "8cd18749383b2f1245fed7b5992a5f57c1e577a7acf1df2482d1127427a8c8aa",
      "kind": "rss",
@@ -22344,10 +20936,10 @@
      "kind": "inventory_bundle",
      "request_url": null,
      "pages_read": 50,
-     "first_retrieved_at": "2026-12-28T02:18:59.593Z",
-     "last_retrieved_at": "2026-12-28T02:19:23.522Z",
+     "first_retrieved_at": "2026-12-28T02:38:07.756Z",
+     "last_retrieved_at": "2026-12-28T02:38:25.847Z",
      "bytes": 21317,
-     "sha256": "3fb7e8374fc6534c052829dc2bbf6232639bb98b01024c28813928a9c8b5836f",
+     "sha256": "b0afab8b3c5a776322c321742cd9fd3c0814948ae1f75365b0bceb7d35b42292",
      "rows": [
       {
        "id": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a",
@@ -22664,8 +21256,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:19:24.177Z",
-     "oldest_proven": "2026-12-26T02:19:24Z",
+     "head_retrieved_at": "2026-12-28T02:38:26.316Z",
+     "oldest_proven": "2026-12-26T02:38:26Z",
      "rows_in_chain": 0,
      "pages_in_chain": 1,
      "blocker": null,
@@ -22674,8 +21266,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:19:24.177Z",
-     "oldest_proven": "2026-12-26T02:19:24Z",
+     "head_retrieved_at": "2026-12-28T02:38:26.316Z",
+     "oldest_proven": "2026-12-26T02:38:26Z",
      "rows_in_chain": 0,
      "pages_in_chain": 1,
      "blocker": null,
@@ -22686,15 +21278,15 @@
    "pages": [
     {
      "request_url": "https://www.csa.gov.sg/sitemap.xml",
-     "requested_at": "2026-12-28T02:19:23.523Z",
+     "requested_at": "2026-12-28T02:38:25.848Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.csa.gov.sg/sitemap.xml",
-     "date_header": "Mon, 28 Dec 2026 02:19:25 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:38:27 GMT",
      "last_modified": "Wed, 23 Dec 2026 06:15:57 GMT",
      "etag": "\"c54c440d3f68994d739142d82442d5af\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-28T02:19:24.177Z",
+     "retrieved_at": "2026-12-28T02:38:26.316Z",
      "bytes": 475934,
      "sha256": "26cd1625e3f6ec89163782a1332c28f03793dd2c73a0a3ee23d0b4026b9f8cf7",
      "kind": "urlset",
@@ -22715,7 +21307,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T02:19:27.449Z",
+     "head_retrieved_at": "2026-12-28T02:38:29.372Z",
      "oldest_proven": "2026-12-21T18:50:49Z",
      "rows_in_chain": 6,
      "pages_in_chain": 1,
@@ -22727,7 +21319,7 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T02:19:27.449Z",
+     "head_retrieved_at": "2026-12-28T02:38:29.372Z",
      "oldest_proven": "2026-12-21T18:50:49Z",
      "rows_in_chain": 6,
      "pages_in_chain": 1,
@@ -22741,20 +21333,20 @@
    "pages": [
     {
      "request_url": "https://nca.gov.sa/en/cert/",
-     "requested_at": "2026-12-28T02:19:24.201Z",
+     "requested_at": "2026-12-28T02:38:26.343Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://nca.gov.sa/en/cert/",
-     "date_header": "Mon, 28 Dec 2026 02:19:25 GMT",
+     "date_header": "Mon, 28 Dec 2026 02:38:27 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/html; charset=utf-8",
-     "retrieved_at": "2026-12-28T02:19:27.449Z",
+     "retrieved_at": "2026-12-28T02:38:29.372Z",
      "bytes": 47882,
-     "sha256": "e12a26781c555fca28c9618fa525b9f52e4c4d3ad41e6b3d86237e48d377789c",
-     "full_bytes": 516188,
-     "full_sha256": "762a097c0016145b4130a35c3ab8351b5a3ef849a0830b5a8b0ab611c1f0fe8f",
-     "excerpt_offset": 427269,
+     "sha256": "4240f650f15364f113503c2d62bc6641844ac40eeb1b465389630de60004c704",
+     "full_bytes": 515996,
+     "full_sha256": "ee4220ef474f40517d2ca32931d02c0c992949b08ed701171bd7800ec6663cc7",
+     "excerpt_offset": 428082,
      "excerpt": "exact bytes of the page's data element that holds the warnings list",
      "kind": "nca_list",
      "next": null,
@@ -22832,5 +21424,5 @@
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-28T02:19:27.472Z"
+ "run_finished_at": "2026-12-28T02:38:29.390Z"
 }
