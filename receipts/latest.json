@@ -1,12 +1,12 @@
 {
  "collector_version": "1.6.0",
- "run_started_at": "2026-12-28T12:08:45.562Z",
- "github_run_id": "52286822558",
- "github_sha": "57d2ff3f1e1f213d2972b8af738dc515589f3896",
+ "run_started_at": "2026-12-28T12:42:14.763Z",
+ "github_run_id": "52297233253",
+ "github_sha": "f11a88b822380412b8ae6a2fd0f2b23e87aad500",
  "github_event_name": "push",
  "dispatch_trigger": "hourly-dispatcher",
  "github_actor": "abulfateh",
- "tick_requested_at": "2026-12-28T11:36:43.113Z",
+ "tick_requested_at": "2026-12-28T12:41:57.931Z",
  "lookback_hours": 48,
  "sources": [
   {
@@ -17,7 +17,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:08:47.262Z",
+     "head_retrieved_at": "2026-12-28T12:42:17.932Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -26,7 +26,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:47.262Z",
+     "head_retrieved_at": "2026-12-28T12:42:17.932Z",
      "oldest_proven": "2026-11-11T12:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -37,7 +37,7 @@
    "pages": [
     {
      "request_url": "https://fortiguard.fortinet.com/rss/ir.xml",
-     "requested_at": "2026-12-28T12:08:45.563Z",
+     "requested_at": "2026-12-28T12:42:14.764Z",
      "redirects": [
       {
        "status": 302,
@@ -46,13 +46,13 @@
      ],
      "status": 200,
      "final_url": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
-     "date_header": "Mon, 28 Dec 2026 12:08:47 GMT",
-     "last_modified": "Mon, 28 Dec 2026 12:00:14 GMT",
-     "etag": "\"6b324f4e-c6f2\"",
+     "date_header": "Mon, 28 Dec 2026 12:42:17 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:30:10 GMT",
+     "etag": "\"6b325652-c6f2\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-28T12:08:47.262Z",
+     "retrieved_at": "2026-12-28T12:42:17.932Z",
      "bytes": 50930,
-     "sha256": "7cec90970d7e346a2599adbdb35d7bc49d336dc03e5ce8e97f14759b1ca236c1",
+     "sha256": "5ab52cbb063af7423b996d5abd1d974e16c40a6f79a675a6e3b538d989f4cab1",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -672,7 +672,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:47.443Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.140Z",
      "oldest_proven": "2026-12-09T19:43:33Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -682,16 +682,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "requested_at": "2026-12-28T12:08:47.264Z",
+     "requested_at": "2026-12-28T12:42:17.934Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false",
-     "date_header": "Mon, 28 Dec 2026 12:08:47 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
      "last_modified": "Mon, 28 Dec 2026 06:52:04 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "age": "0",
-     "retrieved_at": "2026-12-28T12:08:47.443Z",
+     "retrieved_at": "2026-12-28T12:42:18.140Z",
      "bytes": 688219,
      "sha256": "b5064cf5d50f03da6aa236ae4a9bd4614627b9fa08fd40aafa18b2e52e4b513f",
      "kind": "atom",
@@ -888,7 +887,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-28T12:08:47.617Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.267Z",
      "oldest_proven": "2026-12-09T19:43:33Z",
      "rows_in_chain": 25,
      "pages_in_chain": 1,
@@ -898,15 +897,15 @@
    "pages": [
     {
      "request_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "requested_at": "2026-12-28T12:08:47.451Z",
+     "requested_at": "2026-12-28T12:42:18.147Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://chromereleases.googleblog.com/feeds/posts/default?redirect=false&orderby=updated",
-     "date_header": "Mon, 28 Dec 2026 12:08:47 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
      "last_modified": "Mon, 28 Dec 2026 06:52:04 GMT",
      "etag": null,
      "content_type": "application/atom+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-28T12:08:47.617Z",
+     "retrieved_at": "2026-12-28T12:42:18.267Z",
      "bytes": 688259,
      "sha256": "d20f37ebc671170e340c54185f27f1165465184a81cda88b489c3e5f1112b871",
      "kind": "atom",
@@ -1103,7 +1102,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:47.687Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.348Z",
      "oldest_proven": "2026-07-30T15:13:40Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -1113,15 +1112,15 @@
    "pages": [
     {
      "request_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "requested_at": "2026-12-28T12:08:47.624Z",
+     "requested_at": "2026-12-28T12:42:18.274Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://news-web.php.net/group.php?group=php.announce&format=rss",
-     "date_header": "Mon, 28 Dec 2026 12:08:47 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/xml;charset=UTF-8",
-     "retrieved_at": "2026-12-28T12:08:47.687Z",
+     "retrieved_at": "2026-12-28T12:42:18.348Z",
      "bytes": 6609,
      "sha256": "e02c43c8a914cbaa5d9c08835b4f981df7c35351884b152b324f2d23ee62d41a",
      "kind": "rss",
@@ -1403,7 +1402,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:47.724Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.417Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1411,7 +1410,7 @@
     },
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-28T12:08:47.724Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.417Z",
      "oldest_proven": "2015-01-06T18:15:50Z",
      "rows_in_chain": 906,
      "pages_in_chain": 1,
@@ -1421,15 +1420,15 @@
    "pages": [
     {
      "request_url": "https://www.php.net/feed.atom",
-     "requested_at": "2026-12-28T12:08:47.688Z",
+     "requested_at": "2026-12-28T12:42:18.349Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.php.net/feed.atom",
-     "date_header": "Mon, 28 Dec 2026 12:08:47 GMT",
-     "last_modified": "Mon, 28 Dec 2026 11:40:21 GMT",
-     "etag": "W/\"174f44-663b0237ff714\"",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:10:25 GMT",
+     "etag": "W/\"174f44-663b08f0bd94f\"",
      "content_type": "application/atom+xml",
-     "retrieved_at": "2026-12-28T12:08:47.724Z",
+     "retrieved_at": "2026-12-28T12:42:18.417Z",
      "bytes": 1527620,
      "sha256": "d995744202ac01333d32a09e20b16267a6233a68b4e2b77da023ede19fb2c44f",
      "kind": "atom",
@@ -7793,8 +7792,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:47.862Z",
-     "oldest_proven": "2026-12-23T17:40:49Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.539Z",
+     "oldest_proven": "2026-12-23T18:33:14Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
      "blocker": null
@@ -7803,21 +7802,33 @@
    "pages": [
     {
      "request_url": "https://www.bleepingcomputer.com/feed/",
-     "requested_at": "2026-12-28T12:08:47.786Z",
+     "requested_at": "2026-12-28T12:42:18.484Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.bleepingcomputer.com/feed/",
-     "date_header": "Mon, 28 Dec 2026 12:08:47 GMT",
-     "last_modified": "Mon, 28 Dec 2026 11:59:22 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:33:43 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "age": "265",
-     "retrieved_at": "2026-12-28T12:08:47.862Z",
-     "bytes": 12876,
-     "sha256": "624c73e131fcb0e9157fb420d29363ae34c846785c185bde0838d4b7639fbcd5",
+     "age": "215",
+     "retrieved_at": "2026-12-28T12:42:18.539Z",
+     "bytes": 12837,
+     "sha256": "c1c4e8bbe480eab471e6045169d05739203ec61baa7715e3729b8df09aac3f76",
      "kind": "rss",
      "next": null,
      "rows": [
+      {
+       "id": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+       "title": "Academic publishing giant Springer Nature hit by cyberattack",
+       "link": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+       "published": "2026-12-28T12:23:41Z",
+       "updated": null,
+       "published_local_date": "2026-12-28",
+       "revised_count": 0,
+       "revised_date": null,
+       "revised_latest_utc": null,
+       "published_latest_utc": "2026-12-29T12:00:00Z"
+      },
       {
        "id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
        "title": "Vodafone data breach exposes banking details of some UK customers",
@@ -7985,22 +7996,10 @@
        "revised_date": null,
        "revised_latest_utc": null,
        "published_latest_utc": "2026-12-24T12:00:00Z"
-      },
-      {
-       "id": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-       "title": "DigiCert, Barnes & Noble sites compromised to steal credit cards",
-       "link": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
-       "published": "2026-12-23T17:40:49Z",
-       "updated": null,
-       "published_local_date": "2026-12-23",
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": "2026-12-24T12:00:00Z"
       }
      ],
-     "first_id": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-     "last_id": "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/"
+     "first_id": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+     "last_id": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
     }
    ],
    "stopped_reason": "no_next_link",
@@ -8014,8 +8013,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:47.943Z",
-     "oldest_proven": "2026-12-24T08:59:53Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.620Z",
+     "oldest_proven": "2026-12-24T12:19:04Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
      "blocker": null
@@ -8024,21 +8023,33 @@
    "pages": [
     {
      "request_url": "https://www.securityweek.com/feed/",
-     "requested_at": "2026-12-28T12:08:47.862Z",
+     "requested_at": "2026-12-28T12:42:18.540Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.securityweek.com/feed/",
-     "date_header": "Mon, 28 Dec 2026 12:08:47 GMT",
-     "last_modified": "Mon, 28 Dec 2026 09:57:28 GMT",
-     "etag": "W/\"33aa9853e2f38ac94c43f14e8cd46ee0\"",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:17:39 GMT",
+     "etag": "W/\"cada35d4fb5e29febe3984a31f41951f\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "age": "170",
-     "retrieved_at": "2026-12-28T12:08:47.943Z",
-     "bytes": 12205,
-     "sha256": "d3a5ec0d14e204dfba480dc467a158c3cd60dc59d1f045b758a0a2f33823764d",
+     "age": "76",
+     "retrieved_at": "2026-12-28T12:42:18.620Z",
+     "bytes": 12111,
+     "sha256": "c162cf0fb6e912c81c1c15d0ae30eaaa35fbd2b6efe5ee28687eece287a090fd",
      "kind": "rss",
      "next": null,
      "rows": [
+      {
+       "id": "https://www.securityweek.com/?p=51739",
+       "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+       "link": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+       "published": "2026-12-28T12:15:22Z",
+       "updated": null,
+       "published_local_date": "2026-12-28",
+       "revised_count": 0,
+       "revised_date": null,
+       "revised_latest_utc": null,
+       "published_latest_utc": "2026-12-29T12:00:00Z"
+      },
       {
        "id": "https://www.securityweek.com/?p=51731",
        "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
@@ -8146,22 +8157,10 @@
        "revised_date": null,
        "revised_latest_utc": null,
        "published_latest_utc": "2026-12-25T12:00:00Z"
-      },
-      {
-       "id": "https://www.securityweek.com/?p=51704",
-       "title": "Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal",
-       "link": "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/",
-       "published": "2026-12-24T08:59:53Z",
-       "updated": null,
-       "published_local_date": "2026-12-24",
-       "revised_count": 0,
-       "revised_date": null,
-       "revised_latest_utc": null,
-       "published_latest_utc": "2026-12-25T12:00:00Z"
       }
      ],
-     "first_id": "https://www.securityweek.com/?p=51731",
-     "last_id": "https://www.securityweek.com/?p=51704"
+     "first_id": "https://www.securityweek.com/?p=51739",
+     "last_id": "https://www.securityweek.com/?p=51711"
     }
    ],
    "stopped_reason": "no_next_link",
@@ -8175,7 +8174,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:48.240Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.890Z",
      "oldest_proven": "2026-12-21T17:56:57Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -8185,17 +8184,17 @@
    "pages": [
     {
      "request_url": "https://feeds.feedburner.com/TheHackersNews",
-     "requested_at": "2026-12-28T12:08:47.944Z",
+     "requested_at": "2026-12-28T12:42:18.621Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://feeds.feedburner.com/TheHackersNews",
-     "date_header": "Mon, 28 Dec 2026 12:08:48 GMT",
-     "last_modified": "Mon, 28 Dec 2026 11:29:03 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:28:12 GMT",
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:08:48.240Z",
+     "retrieved_at": "2026-12-28T12:42:18.890Z",
      "bytes": 59776,
-     "sha256": "b2f6da46d7e2ab8ce93543f566935f106e3a5c5cfffbb14ecc7bcd4f6b5626d4",
+     "sha256": "e18d16f17e1289f953058e81736db6ef7b9913ae82b56c298e8957ea854009b1",
      "kind": "rss",
      "next": null,
      "rows": [
@@ -8815,7 +8814,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:48.335Z",
+     "head_retrieved_at": "2026-12-28T12:42:18.930Z",
      "oldest_proven": "2026-11-18T11:00:00Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -8825,16 +8824,16 @@
    "pages": [
     {
      "request_url": "https://blog.talosintelligence.com/rss/",
-     "requested_at": "2026-12-28T12:08:48.241Z",
+     "requested_at": "2026-12-28T12:42:18.891Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://blog.talosintelligence.com/rss/",
-     "date_header": "Mon, 28 Dec 2026 12:08:48 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:18 GMT",
      "last_modified": null,
      "etag": "W/\"9035b-kemePLne+qUvoIjyPTAV0omSY/E\"",
      "content_type": "application/rss+xml; charset=utf-8",
-     "age": "70969",
-     "retrieved_at": "2026-12-28T12:08:48.335Z",
+     "age": "72980",
+     "retrieved_at": "2026-12-28T12:42:18.930Z",
      "bytes": 590683,
      "sha256": "eb45904e2f2101dc07db3a48e92d0a5531c147ad063eae7ac7a9449af33d1c28",
      "kind": "rss",
@@ -9036,7 +9035,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:48.417Z",
+     "head_retrieved_at": "2026-12-28T12:42:19.031Z",
      "oldest_proven": "2026-12-01T21:45:59Z",
      "rows_in_chain": 15,
      "pages_in_chain": 1,
@@ -9046,15 +9045,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/feed/",
-     "requested_at": "2026-12-28T12:08:48.340Z",
+     "requested_at": "2026-12-28T12:42:18.933Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/feed/",
-     "date_header": "Mon, 28 Dec 2026 12:08:48 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:19 GMT",
      "last_modified": "Thu, 24 Dec 2026 21:24:24 GMT",
      "etag": "\"493c8bcc0754c057004d81b0e7edb69c-gzip\"",
      "content_type": "application/rss+xml; charset=UTF-8",
-     "retrieved_at": "2026-12-28T12:08:48.417Z",
+     "retrieved_at": "2026-12-28T12:42:19.031Z",
      "bytes": 23865,
      "sha256": "aa33516635fe633c98eb4f334cc9ea58c7ed8cfdb21ac20c4f2208904e73378a",
      "kind": "rss",
@@ -9256,7 +9255,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:08:48.856Z",
+     "head_retrieved_at": "2026-12-28T12:42:19.468Z",
      "oldest_proven": "2026-10-08T04:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -9265,7 +9264,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:48.856Z",
+     "head_retrieved_at": "2026-12-28T12:42:19.468Z",
      "oldest_proven": "2026-10-08T04:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
@@ -9276,15 +9275,15 @@
    "pages": [
     {
      "request_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "requested_at": "2026-12-28T12:08:48.418Z",
+     "requested_at": "2026-12-28T12:42:19.032Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
-     "date_header": "Mon, 28 Dec 2026 12:08:48 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:19 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/xml;charset=utf-8",
-     "retrieved_at": "2026-12-28T12:08:48.856Z",
+     "retrieved_at": "2026-12-28T12:42:19.468Z",
      "bytes": 144987,
      "sha256": "d884e06b0707169aeca22eceeae35ee8360a7fe3564750e153749f7dcf03f3de",
      "kind": "rss",
@@ -10006,7 +10005,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:48.923Z",
+     "head_retrieved_at": "2026-12-28T12:42:19.544Z",
      "oldest_proven": "2026-12-15T12:00:00Z",
      "rows_in_chain": 30,
      "pages_in_chain": 1,
@@ -10016,15 +10015,15 @@
    "pages": [
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "requested_at": "2026-12-28T12:08:48.859Z",
+     "requested_at": "2026-12-28T12:42:19.471Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
-     "date_header": "Mon, 28 Dec 2026 12:08:48 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:19 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:08:48.923Z",
+     "retrieved_at": "2026-12-28T12:42:19.544Z",
      "bytes": 3007272,
      "sha256": "30fab49e2163cf5da36cfc1d2b155037f176be45c25a00f6af45486150551073",
      "kind": "rss",
@@ -10406,7 +10405,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:49.524Z",
+     "head_retrieved_at": "2026-12-28T12:42:20.160Z",
      "oldest_proven": "2026-11-12T17:20:53Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -10415,7 +10414,7 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:08:49.524Z",
+     "head_retrieved_at": "2026-12-28T12:42:20.160Z",
      "oldest_proven": "2026-11-12T17:20:53Z",
      "rows_in_chain": 10,
      "pages_in_chain": 1,
@@ -10426,15 +10425,15 @@
    "pages": [
     {
      "request_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "requested_at": "2026-12-28T12:08:48.966Z",
+     "requested_at": "2026-12-28T12:42:19.586Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://cert.europa.eu/publications/security-advisories-rss",
-     "date_header": "Mon, 28 Dec 2026 12:08:49 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:20 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:08:49.524Z",
+     "retrieved_at": "2026-12-28T12:42:20.160Z",
      "bytes": 10897,
      "sha256": "702d5ec5fe748ca0a3b20b35b3a576f53604cf1b26515e63aa4311e396387808",
      "kind": "rss",
@@ -10576,7 +10575,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:50.023Z",
+     "head_retrieved_at": "2026-12-28T12:42:20.804Z",
      "oldest_proven": "2026-11-20T22:00:25Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -10586,15 +10585,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=date&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "requested_at": "2026-12-28T12:08:49.525Z",
+     "requested_at": "2026-12-28T12:42:20.161Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=date&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "date_header": "Mon, 28 Dec 2026 12:08:50 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:20 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/json; charset=UTF-8",
-     "retrieved_at": "2026-12-28T12:08:50.023Z",
+     "retrieved_at": "2026-12-28T12:42:20.804Z",
      "bytes": 5161,
      "sha256": "95e59f830fb6ee48943b580b5a241ca070b0ded5998b519983a8ee2a6a65c647",
      "kind": "wp_rest",
@@ -10756,7 +10755,7 @@
    "axes": {
     "updated": {
      "axis": "updated",
-     "head_retrieved_at": "2026-12-28T12:08:50.579Z",
+     "head_retrieved_at": "2026-12-28T12:42:21.297Z",
      "oldest_proven": "2026-12-17T19:49:40Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -10766,15 +10765,15 @@
    "pages": [
     {
      "request_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "requested_at": "2026-12-28T12:08:50.024Z",
+     "requested_at": "2026-12-28T12:42:20.805Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://unit42.paloaltonetworks.com/wp-json/wp/v2/posts?orderby=modified&order=desc&per_page=20&_fields=id,date_gmt,modified_gmt,link,title",
-     "date_header": "Mon, 28 Dec 2026 12:08:50 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:21 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/json; charset=UTF-8",
-     "retrieved_at": "2026-12-28T12:08:50.579Z",
+     "retrieved_at": "2026-12-28T12:42:21.297Z",
      "bytes": 5326,
      "sha256": "4654aeb68988d4712e75a79f445f507f75378400cc86b701d0d626a3568fb5e5",
      "kind": "wp_rest",
@@ -10936,7 +10935,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:08:50.974Z",
+     "head_retrieved_at": "2026-12-28T12:42:21.683Z",
      "oldest_proven": "2026-12-09T08:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -10945,7 +10944,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:50.974Z",
+     "head_retrieved_at": "2026-12-28T12:42:21.683Z",
      "oldest_proven": "2026-12-09T08:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -10956,15 +10955,15 @@
    "pages": [
     {
      "request_url": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
-     "requested_at": "2026-12-28T12:08:50.579Z",
+     "requested_at": "2026-12-28T12:42:21.297Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://msrc.microsoft.com/csaf/advisories/changes.csv",
-     "date_header": "Mon, 28 Dec 2026 12:08:50 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:21 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": null,
-     "retrieved_at": "2026-12-28T12:08:50.974Z",
+     "retrieved_at": "2026-12-28T12:42:21.683Z",
      "bytes": 11175,
      "sha256": "3c8ed3ed0e2d14f955bba5b36181c1820934f1b17cc16175c26fea9dc60e374c",
      "full_bytes": 635077,
@@ -12389,7 +12388,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:08:51.303Z",
+     "head_retrieved_at": "2026-12-28T12:42:22.288Z",
      "oldest_proven": "2026-12-27T01:15:07Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -12398,7 +12397,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:51.303Z",
+     "head_retrieved_at": "2026-12-28T12:42:22.288Z",
      "oldest_proven": "2026-12-27T01:15:07Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -12409,15 +12408,15 @@
    "pages": [
     {
      "request_url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-     "requested_at": "2026-12-28T12:08:50.977Z",
+     "requested_at": "2026-12-28T12:42:21.686Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://msrc.microsoft.com/csaf/vex/changes.csv",
-     "date_header": "Mon, 28 Dec 2026 12:08:51 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:22 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": null,
-     "retrieved_at": "2026-12-28T12:08:51.303Z",
+     "retrieved_at": "2026-12-28T12:42:22.288Z",
      "bytes": 11191,
      "sha256": "5cd4dd5e7db610455bcb8cb1b2f74c34485e7ae2ac8f9e36f6b7082f95753088",
      "full_bytes": 1917638,
@@ -13842,7 +13841,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:52.980Z",
+     "head_retrieved_at": "2026-12-28T12:42:24.172Z",
      "oldest_proven": "2026-07-24T14:00:00Z",
      "rows_in_chain": 20,
      "pages_in_chain": 1,
@@ -13852,15 +13851,15 @@
    "pages": [
     {
      "request_url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-     "requested_at": "2026-12-28T12:08:51.308Z",
+     "requested_at": "2026-12-28T12:42:22.293Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
-     "date_header": "Mon, 28 Dec 2026 12:08:52 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:24 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:08:52.980Z",
+     "retrieved_at": "2026-12-28T12:42:24.172Z",
      "bytes": 1830578,
      "sha256": "5f99885ec55aae0486e69e6086f4953ee245743e5873401b25a175a5db100809",
      "kind": "rss",
@@ -14122,42 +14121,42 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:00:01Z",
-     "oldest_proven": "2026-12-26T12:00:01Z",
+     "head_retrieved_at": "2026-12-28T12:40:01Z",
+     "oldest_proven": "2026-12-26T12:40:01Z",
      "rows_in_chain": 262,
      "pages_in_chain": 3,
      "blocker": null,
      "precision": "complete_listing",
-     "retrieved_at": "2026-12-28T12:08:53.120Z",
-     "generated_at": "2026-12-28T12:00:01Z"
+     "retrieved_at": "2026-12-28T12:42:24.265Z",
+     "generated_at": "2026-12-28T12:40:01Z"
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:00:01Z",
-     "oldest_proven": "2026-12-26T12:00:01Z",
+     "head_retrieved_at": "2026-12-28T12:40:01Z",
+     "oldest_proven": "2026-12-26T12:40:01Z",
      "rows_in_chain": 262,
      "pages_in_chain": 3,
      "blocker": null,
      "precision": "complete_listing",
-     "retrieved_at": "2026-12-28T12:08:53.120Z",
-     "generated_at": "2026-12-28T12:00:01Z"
+     "retrieved_at": "2026-12-28T12:42:24.265Z",
+     "generated_at": "2026-12-28T12:40:01Z"
     }
    },
    "pages": [
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml",
-     "requested_at": "2026-12-28T12:08:53.003Z",
+     "requested_at": "2026-12-28T12:42:24.192Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml",
-     "date_header": "Mon, 28 Dec 2026 12:08:53 GMT",
-     "last_modified": "Mon, 28 Dec 2026 12:00:01 GMT",
-     "etag": "\"1798459201\"",
+     "date_header": "Mon, 28 Dec 2026 12:42:24 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:40:01 GMT",
+     "etag": "\"1798461601\"",
      "content_type": "application/xml; charset=utf-8",
-     "age": "498",
-     "retrieved_at": "2026-12-28T12:08:53.120Z",
+     "age": "98",
+     "retrieved_at": "2026-12-28T12:42:24.265Z",
      "bytes": 475,
-     "sha256": "50d62b3fa075082928dd29d22c6c19cc651834c46e1b14d68a4c2e8732087cfd",
+     "sha256": "3350df6f0fb45799e53291c100bfa0ad2ca4caaeec3b1cc0d5840964a7a63506",
      "kind": "sitemapindex",
      "next": null,
      "rows": [],
@@ -14165,16 +14164,15 @@
     },
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml?page=1",
-     "requested_at": "2026-12-28T12:08:54.121Z",
+     "requested_at": "2026-12-28T12:42:25.266Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml?page=1",
-     "date_header": "Mon, 28 Dec 2026 12:08:54 GMT",
-     "last_modified": "Mon, 28 Dec 2026 12:00:01 GMT",
-     "etag": "\"1798459201\"",
+     "date_header": "Mon, 28 Dec 2026 12:42:25 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:40:01 GMT",
+     "etag": "\"1798461601\"",
      "content_type": "application/xml; charset=utf-8",
-     "age": "498",
-     "retrieved_at": "2026-12-28T12:08:54.164Z",
+     "retrieved_at": "2026-12-28T12:42:25.395Z",
      "bytes": 379071,
      "sha256": "5a9d930b0da065c1a1102ecfe3305fffa6fec3df361e96186ad6d0251c4f27aa",
      "kind": "urlset",
@@ -16019,16 +16017,15 @@
     },
     {
      "request_url": "https://www.ncsc.gov.uk/sitemap.xml?page=2",
-     "requested_at": "2026-12-28T12:08:55.182Z",
+     "requested_at": "2026-12-28T12:42:26.415Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.ncsc.gov.uk/sitemap.xml?page=2",
-     "date_header": "Mon, 28 Dec 2026 12:08:55 GMT",
-     "last_modified": "Mon, 28 Dec 2026 12:00:01 GMT",
-     "etag": "\"1798459201\"",
+     "date_header": "Mon, 28 Dec 2026 12:42:26 GMT",
+     "last_modified": "Mon, 28 Dec 2026 12:40:01 GMT",
+     "etag": "\"1798461601\"",
      "content_type": "application/xml; charset=utf-8",
-     "age": "499",
-     "retrieved_at": "2026-12-28T12:08:55.218Z",
+     "retrieved_at": "2026-12-28T12:42:26.741Z",
      "bytes": 130435,
      "sha256": "911809922fc1f5d3c285d02bc0455891fe7bed92144f96524233e1e92af35b6d",
      "kind": "urlset",
@@ -16048,7 +16045,7 @@
    "axes": {
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:08:55.266Z",
+     "head_retrieved_at": "2026-12-28T12:42:26.764Z",
      "oldest_proven": "2026-09-18T06:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -16057,7 +16054,7 @@
     },
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:55.266Z",
+     "head_retrieved_at": "2026-12-28T12:42:26.764Z",
      "oldest_proven": "2026-09-18T06:00:00Z",
      "rows_in_chain": 200,
      "pages_in_chain": 1,
@@ -16068,15 +16065,15 @@
    "pages": [
     {
      "request_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
-     "requested_at": "2026-12-28T12:08:55.224Z",
+     "requested_at": "2026-12-28T12:42:26.749Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv",
-     "date_header": "Mon, 28 Dec 2026 12:08:55 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:26 GMT",
      "last_modified": null,
      "etag": "\"fe4884072d1c6fae0d9dab38f43dc8d3e12cfeaa634f73ce7ef8c4b72d94e43c\"",
      "content_type": "text/plain; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:08:55.266Z",
+     "retrieved_at": "2026-12-28T12:42:26.764Z",
      "bytes": 11611,
      "sha256": "f3e3d549576296519b871d53fbc9693d3b9e55dfdfabc4a9799ce0d711108463",
      "full_bytes": 236147,
@@ -17501,8 +17498,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:08:55.315Z",
-     "oldest_proven": "2026-12-26T12:08:55Z",
+     "head_retrieved_at": "2026-12-28T12:42:26.815Z",
+     "oldest_proven": "2026-12-26T12:42:26Z",
      "rows_in_chain": 370,
      "pages_in_chain": 1,
      "blocker": null,
@@ -17510,8 +17507,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:08:55.315Z",
-     "oldest_proven": "2026-12-26T12:08:55Z",
+     "head_retrieved_at": "2026-12-28T12:42:26.815Z",
+     "oldest_proven": "2026-12-26T12:42:26Z",
      "rows_in_chain": 305,
      "pages_in_chain": 1,
      "blocker": null,
@@ -17521,15 +17518,15 @@
    "pages": [
     {
      "request_url": "https://support.apple.com/en-us/100100",
-     "requested_at": "2026-12-28T12:08:55.268Z",
+     "requested_at": "2026-12-28T12:42:26.765Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://support.apple.com/en-us/100100",
-     "date_header": "Mon, 28 Dec 2026 12:08:55 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:42:26 GMT",
      "last_modified": "Mon, 21 Dec 2026 19:33:28 GMT",
      "etag": "\"30baf8a4205e425aaba501d77431b998--gzip\"",
      "content_type": "text/html;charset=utf-8",
-     "retrieved_at": "2026-12-28T12:08:55.315Z",
+     "retrieved_at": "2026-12-28T12:42:26.815Z",
      "bytes": 303741,
      "sha256": "4b82f758a3269cc2e7f00dcaef2d1e26aeb83b796cbc1ee35478ba879f26dd08",
      "rows": [
@@ -20129,10 +20126,10 @@
      "kind": "inventory_bundle",
      "request_url": null,
      "pages_read": 305,
-     "first_retrieved_at": "2026-12-28T12:08:55.451Z",
-     "last_retrieved_at": "2026-12-28T12:09:34.173Z",
+     "first_retrieved_at": "2026-12-28T12:42:26.946Z",
+     "last_retrieved_at": "2026-12-28T12:43:04.094Z",
      "bytes": 92869,
-     "sha256": "efbb503235b5a01e4d5c7d6ac7c7ddc855c5c69693d92ec3b88955cc046b859c",
+     "sha256": "ae081ca712f31c366292e824a8d0b41bbe400250b4a67d4c79dd758ab8b99586",
      "rows": [
       {
        "id": "https://support.apple.com/en-us/150281",
@@ -21674,7 +21671,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:09:34.245Z",
+     "head_retrieved_at": "2026-12-28T12:43:04.329Z",
      "oldest_proven": "2026-10-31T06:00:00Z",
      "rows_in_chain": 50,
      "pages_in_chain": 3,
@@ -21683,8 +21680,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:09:34.245Z",
-     "oldest_proven": "2026-12-26T12:09:34Z",
+     "head_retrieved_at": "2026-12-28T12:43:04.329Z",
+     "oldest_proven": "2026-12-26T12:43:04Z",
      "rows_in_chain": 50,
      "pages_in_chain": 1,
      "blocker": null,
@@ -21694,15 +21691,15 @@
    "pages": [
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
-     "requested_at": "2026-12-28T12:09:34.175Z",
+     "requested_at": "2026-12-28T12:43:04.095Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/cybersecurity-advisories.xml",
-     "date_header": "Mon, 28 Dec 2026 12:09:34 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:43:04 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:09:34.245Z",
+     "retrieved_at": "2026-12-28T12:43:04.329Z",
      "bytes": 1370400,
      "sha256": "835a036de13d6a86d8da32023511550c7094159844a4d97b9eaf8ec57615a6ce",
      "kind": "rss",
@@ -21831,15 +21828,15 @@
     },
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml",
-     "requested_at": "2026-12-28T12:09:35.265Z",
+     "requested_at": "2026-12-28T12:43:05.348Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/analysis-reports.xml",
-     "date_header": "Mon, 28 Dec 2026 12:09:35 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:43:05 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:09:35.308Z",
+     "retrieved_at": "2026-12-28T12:43:05.394Z",
      "bytes": 729600,
      "sha256": "ae9c112761888b77a5e3b3ca58d8aa796fa3760296f042a67957fca422beea8b",
      "kind": "rss",
@@ -21968,15 +21965,15 @@
     },
     {
      "request_url": "https://www.cisa.gov/cybersecurity-advisories/alerts.xml",
-     "requested_at": "2026-12-28T12:09:36.319Z",
+     "requested_at": "2026-12-28T12:43:06.405Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.cisa.gov/cybersecurity-advisories/alerts.xml",
-     "date_header": "Mon, 28 Dec 2026 12:09:36 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:43:06 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "application/rss+xml; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:09:36.362Z",
+     "retrieved_at": "2026-12-28T12:43:06.428Z",
      "bytes": 133868,
      "sha256": "8cd18749383b2f1245fed7b5992a5f57c1e577a7acf1df2482d1127427a8c8aa",
      "kind": "rss",
@@ -22347,10 +22344,10 @@
      "kind": "inventory_bundle",
      "request_url": null,
      "pages_read": 50,
-     "first_retrieved_at": "2026-12-28T12:09:37.589Z",
-     "last_retrieved_at": "2026-12-28T12:09:49.323Z",
+     "first_retrieved_at": "2026-12-28T12:43:07.677Z",
+     "last_retrieved_at": "2026-12-28T12:43:48.733Z",
      "bytes": 21317,
-     "sha256": "4a265cc250c9b9c2f47b1d45ab1ce1f5a4625f44510ec39cd096e13f95615041",
+     "sha256": "6be393bfe2f1830cac2a94d42b35bf2e96c7377dd698ef7f178b60790df832da",
      "rows": [
       {
        "id": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a",
@@ -22667,8 +22664,8 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:09:50.197Z",
-     "oldest_proven": "2026-12-26T12:09:50Z",
+     "head_retrieved_at": "2026-12-28T12:43:49.083Z",
+     "oldest_proven": "2026-12-26T12:43:49Z",
      "rows_in_chain": 1,
      "pages_in_chain": 1,
      "blocker": null,
@@ -22677,8 +22674,8 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:09:50.197Z",
-     "oldest_proven": "2026-12-26T12:09:50Z",
+     "head_retrieved_at": "2026-12-28T12:43:49.083Z",
+     "oldest_proven": "2026-12-26T12:43:49Z",
      "rows_in_chain": 1,
      "pages_in_chain": 1,
      "blocker": null,
@@ -22689,15 +22686,15 @@
    "pages": [
     {
      "request_url": "https://www.csa.gov.sg/sitemap.xml",
-     "requested_at": "2026-12-28T12:09:49.323Z",
+     "requested_at": "2026-12-28T12:43:48.734Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://www.csa.gov.sg/sitemap.xml",
-     "date_header": "Mon, 28 Dec 2026 12:09:51 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:43:49 GMT",
      "last_modified": "Mon, 28 Dec 2026 09:33:05 GMT",
      "etag": "\"92cf9754a3973ce8a4ab84fde7751b8a\"",
      "content_type": "text/xml",
-     "retrieved_at": "2026-12-28T12:09:50.197Z",
+     "retrieved_at": "2026-12-28T12:43:49.083Z",
      "bytes": 476071,
      "sha256": "092675fac68387cfda2cf7d6bfe2799bc1dc2b94f309ededaf0738a0fd14ae23",
      "kind": "urlset",
@@ -22726,7 +22723,7 @@
    "axes": {
     "published": {
      "axis": "published",
-     "head_retrieved_at": "2026-12-28T12:10:12.006Z",
+     "head_retrieved_at": "2026-12-28T12:43:51.819Z",
      "oldest_proven": "2026-12-21T18:50:49Z",
      "rows_in_chain": 6,
      "pages_in_chain": 1,
@@ -22738,7 +22735,7 @@
     },
     "revised": {
      "axis": "revised",
-     "head_retrieved_at": "2026-12-28T12:10:12.006Z",
+     "head_retrieved_at": "2026-12-28T12:43:51.819Z",
      "oldest_proven": "2026-12-21T18:50:49Z",
      "rows_in_chain": 6,
      "pages_in_chain": 1,
@@ -22752,20 +22749,20 @@
    "pages": [
     {
      "request_url": "https://nca.gov.sa/en/cert/",
-     "requested_at": "2026-12-28T12:09:50.219Z",
+     "requested_at": "2026-12-28T12:43:49.107Z",
      "redirects": [],
      "status": 200,
      "final_url": "https://nca.gov.sa/en/cert/",
-     "date_header": "Mon, 28 Dec 2026 12:09:53 GMT",
+     "date_header": "Mon, 28 Dec 2026 12:43:50 GMT",
      "last_modified": null,
      "etag": null,
      "content_type": "text/html; charset=utf-8",
-     "retrieved_at": "2026-12-28T12:10:12.006Z",
+     "retrieved_at": "2026-12-28T12:43:51.819Z",
      "bytes": 47882,
-     "sha256": "b4881e4c7b4116d87b65a2413d984dce7421051a66bb93062d3ea8070cfa814f",
-     "full_bytes": 516014,
-     "full_sha256": "0e9a1319579c9d59c2ada34fdeb70b5829cbf4796bcf215bb15bbd399616fea0",
-     "excerpt_offset": 428100,
+     "sha256": "33ac96e485b1253d5d6ff2ef7e1517f7317ce101969e7fa75f832df763f27236",
+     "full_bytes": 515947,
+     "full_sha256": "e6ff035b57d21cf94e2da61ab3902ac41317d41b3ba9d43340051702c05328d9",
+     "excerpt_offset": 428797,
      "excerpt": "exact bytes of the page's data element that holds the warnings list",
      "kind": "nca_list",
      "next": null,
@@ -22843,5 +22840,5 @@
    "declared_end": false
   }
  ],
- "run_finished_at": "2026-12-28T12:10:12.022Z"
+ "run_finished_at": "2026-12-28T12:43:51.836Z"
 }
